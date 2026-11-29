@@ -7,17 +7,17 @@ A scene keeps its objects on screen until it ends (DIRECTOR-NOTES 3), so a line 
 ## Chapter: NINE DAYS
 
 ### L0 · 0.0 s
-SEE: Chicago map pin drops; a flat car factory comes on with its belt running and a half-built Ford Explorer; the belt judders to a stop and the green lamp turns red on 'stopped'. Ribbon MAY 2025.
-PROP: map [built], car-factory [CUSTOM ep004.car-factory]
-TIMING: May@0.4 Chicago@2.8 factory@2.0 stopped@3.2
-SOUND: whoosh, tick, slam
+SEE: Cold open on the paradox. A flat car factory is already running, belt moving, a half-built Ford Explorer on it. One small grey magnet pops in, alone, on the left. On 'stopped' the belt judders to a stop and the green lamp turns red. Chicago pin on 'Chicago'.
+PROP: magnet [CUSTOM ep004.magnet], car-factory [CUSTOM ep004.car-factory], map [built]
+TIMING: magnet@0.6 stopped@1.3 Ford@1.8 Chicago@2.6   (estimate: re-time after ch00 is re-recorded)
+SOUND: tick, slam
 SRC: Ford / CBS News (Chicago Explorer plant idled about a week, May 2025)
 
-### L1 · 5.9 s
-SEE: Close on the stalled belt: one grey magnet sits in a small crate. A licence form lands beside it, a stamp hovers over it but does not come down, WAITING flashes on the form.
-PROP: magnet [CUSTOM ep004.magnet], licence-form [CUSTOM ep004.licence-form]
-TIMING: magnet@7.9 waiting@8.7 licence@10.8
-SOUND: tick, paper, stamp
+### L1 · 3.6 s
+SEE: The magnet stays where it was. Ribbon MAY 2025 on 'May'. China pin on 'China'. A licence form lands beside the magnet, a stamp hovers over it but does not come down, WAITING shows on the form.
+PROP: magnet [CUSTOM ep004.magnet], licence-form [CUSTOM ep004.licence-form], ribbon [built]
+TIMING: May@4.4 magnet@5.6 China@6.6 licence@8.6   (estimate)
+SOUND: tick, paper
 SRC: Ford CEO Jim Farley, CBS News / Mining.com, June 2025
 
 ### L2 · 12.2 s

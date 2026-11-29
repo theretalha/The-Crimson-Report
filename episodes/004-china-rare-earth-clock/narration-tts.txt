@@ -18,9 +18,9 @@ Generate one CHAPTER at a time. Do not paste the [CHAPTER] lines.
 
 [CHAPTER 0 — NINE DAYS]
 
-In May 2025, a car factory in Chicago stopped building the Ford Explorer.
+One small magnet stopped a Ford factory in Chicago.
 
-The reason was one small magnet, stuck waiting for a Chinese export licence.
+That was May 2025. The magnet was stuck in China, waiting for an export licence.
 
 Now China has set a new date. The tenth of January. <short pause>
 

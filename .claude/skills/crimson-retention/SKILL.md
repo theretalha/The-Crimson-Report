@@ -31,7 +31,11 @@ A line that names a new physical thing (tanker, cable, missile battery, wafer) i
 
 ### 2. Open loops every 60-90 seconds
 Plant an unanswered mystery or contradiction at least every 60-90 seconds, and pay each one off later, so there is always one thing the viewer is waiting to learn.
-- Cold open (0-20 s): plant loop 1 inside the first three lines.
+- Cold open: **line 1 is the paradox or the stakes** (inside 5 s, DIRECTOR-NOTES 28). Not atmosphere, not a date, not background.
+  Bad: "In May 2025, a car factory in Chicago stopped building the Ford Explorer." (the why arrives 6 s later)
+  Good: "One small magnet stopped a Ford factory in Chicago." (the contradiction is the first sentence)
+- Plant loop 1 on line 1 or 2 (`script_lint.py` warns after 8 s, errors after 25 s).
+- Shorts: the first words are the claim and frame 0 shows the conflict with its on-screen text. No intro pause, logo or ambience.
 - Pay one loop off right when you plant the next ("That answers the boxes. It doesn't answer who signed the order.").
 - Never leave a loop open with no payoff, except the last one, which is the "nobody can say for sure" closer.
 - Write the loops into `episodes/<NNN-slug>/retention-map.md` (format in AGENTS.md). `tools/script_lint.py` checks the gaps.
@@ -58,6 +62,8 @@ Plant an unanswered mystery or contradiction at least every 60-90 seconds, and p
 6. Only then write `shot-list.md` (1:1 with the lines), `edit-sheet.md`, `shorts-package.md`, `youtube-metadata.md`.
 
 ## Self-check before you hand over
+- Does line 1 state the contradiction? Would a stranger scrolling past stop within 5 seconds?
+- Does every number or comparison get a chart, split screen or pull-quote (not only a paper card)?
 - Could a viewer with the sound off follow the story from the pictures alone?
 - Is there an open loop in every 90-second window?
 - Is any line only an opinion or a summary? Delete it or give it an object.

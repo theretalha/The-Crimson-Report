@@ -58,3 +58,27 @@ Same list is also saved in Claude memory (feedback notes for this repo).
 21. Assets: `tools/fetch_assets.py` (run on the laptop) reads the todo tables and downloads free-licence Wikimedia Commons / Pexels material into `public/assets/epNNN/`, with placeholders so renders never fail.
 22. Pipeline: `EP <num>: <topic>` (stage 1, stop for manual TTS) -> `audio ready` (stage 2) -> `render` (stage 3: custom props, gates, keyframe stills, STOP for approval before any full render). See AGENTS.md.
 23. EP 003 and Curio are frozen: do not edit episodes/003-*, src/data/ep003*, src/stickman/.
+
+## Channel audit lessons (Nov 29, 2026, YouTube Studio data + Ask Studio audit, first 5 uploads)
+Data (28 days): 1,007 impressions, 72 views, CTR 0.89% (Nvidia long-form: 0 clicks from 330 suggested impressions),
+51% of views from Search (top query "the economist cover 2027"), Shorts stayed-to-watch 0-36%, 1 returning viewer, 0 subscribers.
+Devices: 50% mobile, 35% computer, 14% TV but TV = 59% of watch time. Retention curves, countries and swipe graphs are still locked (too few views).
+26. PACKAGING IS THE BOTTLENECK. A thumbnail shows ONE concrete object that is the story (chip, dossier stamp, magnet, tanker),
+    2-4 big words in ONE line (phones are half the audience), crimson and cream, high-contrast face if a person is shown.
+    Title and thumbnail tell the same story; never make a geopolitics story look like an HR/layoff story ("FIRED. REHIRED.").
+    Ship 3 thumbnail+title pairs per video and run YouTube "Test & compare".
+27. SEARCH PHRASE IN THE TITLE. Search brings half our views: the title's first 40 characters carry the phrase people type
+    (for example "rare earth", "China", "export controls", "Nvidia chips"). Curiosity comes after the phrase, never instead of it.
+28. THE PARADOX IN THE FIRST SENTENCE. Long-form: line 1 states the contradiction or the stakes (inside 5 s); no slow atmosphere,
+    no logo, no scene-setting first. The first open loop is planted on line 1 or 2. Shorts: frame 0 shows the conflict and
+    its on-screen text, the claim is the first words; no intro pause, no logo, no ambience. Target stayed-to-watch above 60%.
+29. NO BARE FLASHES. Between scenes the dark grid backdrop always stays under the cut, with a soft whoosh or paper sound on the
+    change; never a blank white or grey frame (seen at 8:10 in the Nvidia video).
+30. NUMBERS AND COMPARISONS NEED A PICTURE. A line with a percentage, a price or two sides being compared gets a chart, a split
+    screen or an animated pull-quote of that number; long stretches of static paper cards are banned (seen at 7:29-7:50).
+31. ONE TOPIC CLUSTER FIRST. The next 4-6 episodes stay in "tech war and supply chains" (chips, rare earths, export controls,
+    AI hardware) so a viewer of one video has a reason to watch the next. End screens link inside the cluster.
+32. These YouTube-audit rules (26-31) apply to EVERY future episode from Stage 0 to packaging (owner, Nov 29, 2026).
+    Thumbnail style the owner likes: a person's real photo in high-contrast black and white with a SMALL crimson
+    documentary bar over the eyes only (about the width of the glasses, not the forehead); reference
+    `studio/src/ThumbsRepack.tsx` RepackR1. The Nvidia repackage itself is not uploaded; it is a reference only.

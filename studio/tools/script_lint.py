@@ -106,6 +106,7 @@ def main():
         if not opens: E.append('retention-map.md has no OPEN loops')
         else:
             if T[opens[0]] > 25: E.append(f'first open loop at {T[opens[0]]:.0f} s (must be inside the first 25 s)')
+            elif T[opens[0]] > 8: W.append(f'first open loop at {T[opens[0]]:.0f} s: put the paradox on line 1 or 2 (DIRECTOR-NOTES 28)')
             for x, y in zip(opens, opens[1:]):
                 if T[y] - T[x] > 90: E.append(f'no new open loop between {T[x]:.0f} s and {T[y]:.0f} s ({T[y] - T[x]:.0f} s gap, max 90)')
             if total - T[opens[-1]] > 90: W.append(f'last open loop at {T[opens[-1]]:.0f} s, video ends {total:.0f} s: plant one more near the end')

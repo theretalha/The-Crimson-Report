@@ -1,5 +1,7 @@
 # EP 004 retention map (L = narration line, 0-based, as in shot-list.md)
 
+L0 | OPEN | How does one small magnet stop a whole Ford factory?
+L1 | CLOSE L0 | It was stuck in China, waiting for an export licence.
 L4 | OPEN | Why do both governments circle the same nine days?
 L8 | OPEN | What is being rationed?
 L12 | CLOSE L8 | Neodymium, praseodymium and dysprosium magnets.

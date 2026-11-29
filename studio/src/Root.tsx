@@ -8,6 +8,7 @@ import {buildEp003} from './data/ep003';
 import {StyleTest} from './pro/StyleTest';
 import {ProbeSelfTest} from './components/ProbeSelfTest';
 import {ThumbA, ThumbB, ThumbB2, ThumbC} from './Thumbs';
+import {RepackR1, RepackR2, RepackR3} from './ThumbsRepack';
 import {CurioTest, CurioTest2} from './stickman/CurioTest';
 import {CurioFilm} from './stickman/CurioFilm';
 import {SHORTS_EP003} from './data/shorts-ep003';
@@ -41,6 +42,10 @@ export const Root: React.FC = () => (
     <Composition id="EP000" component={Episode} durationInFrames={totalFrames(buildEp000())} fps={FPS} width={W} height={H} defaultProps={{scenes: buildEp000(), sfx: false}} />
     <Composition id="Example-CustomProp" component={Episode} durationInFrames={totalFrames(EXAMPLE_CUSTOM)} fps={FPS} width={W} height={H} defaultProps={{scenes: EXAMPLE_CUSTOM, sfx: false}} />
     <Composition id="Thumb-C" component={ThumbC} durationInFrames={1} fps={FPS} width={W} height={H} />
+    {/* Nvidia video repackage (Nov 29, 2026 audit): new thumbnails for Test & compare */}
+    <Composition id="Repack-R1" component={RepackR1} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Repack-R2" component={RepackR2} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Repack-R3" component={RepackR3} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="ProbeSelfTest" component={ProbeSelfTest} durationInFrames={10} fps={FPS} width={W} height={H} />
     <Composition id="StyleTest" component={StyleTest} durationInFrames={120} fps={FPS} width={W} height={H} />
     {/* Long video: 1920x1080 */}
