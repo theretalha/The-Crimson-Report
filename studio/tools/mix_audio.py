@@ -12,8 +12,8 @@ What it does (and why):
           heartbeat and a clashing note, cream = lighter with a glassy pad.
   DUCK    the bed sinks under the narrator (measured from the voice itself) and swells back in pauses.
   HITS    sized by importance, not one-per-cut:
-            chapter start      riser -> drop-out -> braam
-            big reveal / twist riser -> drop-out -> impact (+ braam), and the bed swells
+            chapter start      drop-out -> braam (no riser: owner ban)
+            big reveal / twist drop-out -> impact (+ braam), and the bed swells after the hit (no riser)
             mood turns crimson impact
             photo card         shutter + typewriter name tag     news clip   paper + marker swipe
             dots / cards / pins  tuned ticks that climb in pitch (D minor)
@@ -226,7 +226,6 @@ def main():
             return cache[key]
         if kind == "impact": x = K.impact(1 + p.get("v", 0) % 2)
         elif kind == "braam": x = K.braam()
-        elif kind == "riser": x = K.riser(p["d"], 3 + int(p["d"] * 10))
         elif kind == "whoosh": x = K.whoosh(p.get("v", 0))
         elif kind == "tick": x = K.tick(p["f"])
         elif kind == "ping": x = K.ping(p["f"])
@@ -359,7 +358,7 @@ def main():
     print(f"voice speech level {V_db:.1f} dBFS | peak before limiter {peak:.2f} -> after {float(np.abs(out).max()):.2f}")
     print(f"bed vs voice  sub {mean_db(sub[pause]) - mean_db(vo[speech]):+.1f} dB   low {mean_db(low[pause]) - mean_db(vo[speech]):+.1f} dB   (reference: -1.2 / -2.7 | old mix: -20.2 / -33.5)")
     print("events:", dict(cnt), "| total", sum(cnt.values()), f"= one every {total / sum(cnt.values()):.1f}s")
-    print(f"big moments (riser->drop->hit): {len(dips)} | bed swells: {len(swells)}")
+    print(f"big moments (drop->hit, no riser): {len(dips)} | bed swells: {len(swells)}")
     print("->", a.out)
 
 

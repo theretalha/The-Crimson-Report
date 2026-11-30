@@ -41,6 +41,7 @@ def load_lines(narr_path):
         if m:
             chapter, started = f'{int(m.group(1)):02d} / {m.group(2)}', True
             continue
+        if started and s and re.match(r'^\[SOUNDBITE\s+[\w-]+\s*\]$', s, re.I): continue   # a real person's clip, not a narration line (tools/soundbites.py)
         if started and s:
             s = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()   # TTS tags (<short pause>) are not words
             if s: out.append({'chapter': chapter, 'text': s})
@@ -229,7 +230,7 @@ def item_evidence(it, rules):
         return f"building:{k}", R['by_kind'].get(k, R['by_kind']['office']), 'generic'
     if it['p'] == 'card':
         if it.get('kind') in ('photo', 'person'):
-            toks = [t for t in re.findall(r"[A-Za-z]{3,}", it.get('name') or '')]
+            toks = [t for t in re.findall(r"[A-Za-z]{2,}", it.get('name') or '')]   # 2+ letters so short names (XI) count
             return f"card:{it.get('name')}", ('|'.join(re.escape(t) for t in toks) if toks else None), 'name'
         if it.get('kind') == 'building':
             k = it.get('text') or 'office'
@@ -253,6 +254,17 @@ def check_items(cues, analysis, rules, custom):
                 what = 'custom prop' if role == 'custom' else 'name card' if role == 'name' else 'generic prop'
                 issues.append({'rule': 'R-REUSE', 'at': round(c['start'], 1), 'line': c.get('line'),
                                'msg': f"{what} '{name}' is on screen but the narration never says {ev.split('|')[:5]}. Build a custom prop for what the line really names, or remove it"})
+            # REAL PICTURE FIRST (DIRECTOR-NOTES 24): a named person is a photo card, never a silhouette; ILLUSTRATION only as suspense
+            sil = it['p'] == 'person' or (it['p'] == 'card' and it.get('kind') == 'person')
+            words = ' '.join(str(it.get(k) or '') for k in ('name', 'role', 'label'))
+            if not it.get('suspense'):
+                if re.search(r'\bILLUSTRATION\b', words, re.I):
+                    issues.append({'rule': 'R-REALPIC', 'at': round(c['start'], 1), 'line': c.get('line'),
+                                   'msg': f"'{it.get('name')}' is labelled ILLUSTRATION: that label is only for suspense before a name is spoken (set suspense: true), otherwise show the real photo or a plain role"})
+                toks = re.findall(r"[A-Za-z]{3,}", it.get('name') or '')
+                if sil and len(toks) >= 2 and all(re.search(r'\b' + t.capitalize() + r'\b', text) for t in toks):
+                    issues.append({'rule': 'R-REALPIC', 'at': round(c['start'], 1), 'line': c.get('line'),
+                                   'msg': f"named person '{it.get('name')}' is a silhouette: real picture first. Fetch the photo (assets-todo.md) and use card kind 'photo'"})
         # custom-demand words in this line must be drawn by a custom prop (checked once per line, on its first scene)
     seen = set()
     by_line = collections.defaultdict(list)
@@ -389,6 +401,16 @@ def main():
     if a.cues:
         cues = json.load(open(a.cues))['cues']
         issues, stats = validate(cues, analysis, rules, custom)
+    # SOUNDBITES (DIRECTOR-NOTES 45): free licence, no network upload, 2-10 s, exact words for subtitles, max 10, never back to back
+    try:
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location('soundbites', pathlib.Path(__file__).resolve().parent / 'soundbites.py'); SB = _iu.module_from_spec(_sp); _sp.loader.exec_module(SB)
+        _marks = SB.markers(pathlib.Path(a.narration).read_text(encoding='utf-8'))
+        if _marks:
+            _todo = pathlib.Path(a.narration).parent / 'assets-todo.md'
+            _E, _ = SB.check_rows(_marks, SB.table(_todo.read_text(encoding='utf-8') if _todo.exists() else ''))
+            issues += [{'rule': 'R-SOUNDBITE', 'at': 0, 'msg': e} for e in _E]
+    except FileNotFoundError: pass
     if a.shotlist:
         issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom, load_plan(pathlib.Path(a.shotlist).parent / 'custom-props.md'))
     demand = prop_demand(analysis, props)

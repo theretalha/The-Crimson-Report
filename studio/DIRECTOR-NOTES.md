@@ -59,6 +59,20 @@ Same list is also saved in Claude memory (feedback notes for this repo).
 22. Pipeline: `EP <num>: <topic>` (stage 1, stop for manual TTS) -> `audio ready` (stage 2) -> `render` (stage 3: custom props, gates, keyframe stills, STOP for approval before any full render). See AGENTS.md.
 23. EP 003 and Curio are frozen: do not edit episodes/003-*, src/data/ep003*, src/stickman/.
 
+## Real picture first (Nov 27, 2026, owner instruction)
+24. REAL PICTURE FIRST FOR PEOPLE. Every PERSON the narration names is shown with a REAL free-licence photo
+    (tools/fetch_assets.py: Wikimedia Commons, official public-domain government portraits) as a photo card with a name tape and the credit line.
+    For now this rule covers people only (owner, Nov 27, 2026): places, buildings, vehicles and objects stay drawn (custom props) as before.
+    The "ILLUSTRATION" silhouette (no face) is ONLY a suspense device: the narration describes a person before saying the name. The real photo
+    appears on the line that speaks the name. Never label a named, findable person ILLUSTRATION. Generic groups ("analysts", "a defense contractor")
+    get a silhouette with a plain role, not the word ILLUSTRATION.
+    Stage 1 assets-todo.md must list a photo for EVERY named person in the script. director.py --strict enforces it (R-REALPIC).
+
+## No risers, ever (Nov 28, 2026, owner instruction)
+25. Remove riser SFX now and in every future episode. Banned: risers, rising whooshes, upward sweeps or any build before a hit.
+    riser() is deleted from tools/sfx_kit.py, the whoosh only plays its falling and wide variants, mix_audio.py has no riser branch,
+    and props may not declare 'riser' (registry.ts throws, stage.py check fails). Hits land clean: drop-out, then impact or braam.
+
 ## Channel audit lessons (Nov 29, 2026, YouTube Studio data + Ask Studio audit, first 5 uploads)
 Data (28 days): 1,007 impressions, 72 views, CTR 0.89% (Nvidia long-form: 0 clicks from 330 suggested impressions),
 51% of views from Search (top query "the economist cover 2027"), Shorts stayed-to-watch 0-36%, 1 returning viewer, 0 subscribers.
@@ -82,3 +96,37 @@ Devices: 50% mobile, 35% computer, 14% TV but TV = 59% of watch time. Retention 
     Thumbnail style the owner likes: a person's real photo in high-contrast black and white with a SMALL crimson
     documentary bar over the eyes only (about the width of the glasses, not the forehead); reference
     `studio/src/ThumbsRepack.tsx` RepackR1. The Nvidia repackage itself is not uploaded; it is a reference only.
+
+## Viewer-experience advice (Nov 29, 2026, owner relayed YouTube Studio AI advice; apply to every future episode)
+These are editing and storytelling rules for retention. They do not change discovery, so they sit beside 26-32, not above them.
+33. SFX NEVER IRRITATE. SFX sit 18-24 dB under the narration (voice peaks -1 to -3 dB). If a hit startles on headphones it is too loud.
+    Low-pass whooshes and paper shuffles at 8-10 kHz (soft tape/dossier feel); no piercing digital hits or shutter clicks.
+34. SFX PUNCTUATE, NEVER DECORATE. A sound only on a meaningful change: a stamp, a key document reveal, a map zoom.
+    Routine text slides and soft transitions stay silent (note 29's soft change sound is the only exception).
+35. NEVER THE SAME SOUND TWICE IN A ROW. Keep 4-5 variations of every foley kind (whoosh, paper, tick, slam ...) and rotate them.
+36. CONFLICT AND MOTIVE, NOT TIMELINE. Frame events as a dilemma with an adversary ("Washington gave Nvidia an impossible
+    ultimatum ...") instead of "regulations were enacted in October". Still balanced and hedged (AGENTS.md section 0).
+37. OPEN LOOP BEFORE EVERY DENSE SECTION. Before background or analysis, pose a question only answered later
+    ("to understand why the shipment was flagged, look at a meeting nine months earlier"). Recorded in retention-map.md.
+38. PERSONAL STAKES. Say what a person or company stood to lose: market cap, a job, a power struggle, prison under export law.
+39. 4-6 SECOND RULE. The screen is never fully static for more than 5 s: slow push, highlight pan, split screen, a new element.
+40. CHECKPOINTS AT ~3:00 AND ~6:00. A 5 s animated dossier tracker ("PIECE 1 OF 3: THE CARGO") resets attention and shows progress.
+41. ON-SCREEN QUESTION BEFORE A REVEAL. Show a binary or multiple-choice prompt ("LOOPHOLE OR STATE OPERATION?") before the
+    evidence, so the viewer forms an opinion first. Both options must be fair (balanced rule).
+42. REDACTION REVEALS. Never show a whole article or document at once: black out or blur ~90% and move a highlighter or
+    magnifier box over the one sentence being read. Never invent document text (show a real quote, hedged, with source).
+43. ROUTE ANIMATION FOR SUPPLY CHAINS. Smuggling, shipping and embargo bypasses get animated dotted route lines on a dark
+    textured map with a moving container/ship, not just company logos.
+44. SPLIT DATA COMPARISONS. Specs and money get high-contrast side-by-side panels: big numerals, crimson vs slate.
+
+## Soundbites: real voices (Nov 30, 2026, owner instruction, from the reference "Which Country Gets Hurt Most If the AI Bubble Pops")
+45. SOUNDBITES. When a real person said the line, let them say it: 3-8 s clips of their own voice, about one every 60-90 s,
+    6-10 per episode (max 10), never back to back. The narrator sets it up ("Here's how the Treasury Secretary put it") and may
+    name the speaker right after (a small reveal). Subtitles always show the EXACT words (official transcript; for another language
+    an official translation, never ours). Give each side of an argument its own voice (balance rule).
+    LICENCE: public domain or free licence only: US government video (White House, Treasury, State, Pentagon/DVIDS, Federal
+    Reserve, NASA), Wikimedia Commons, Kremlin.ru (CC BY 4.0), archive.org PD. NEVER a TV network or a channel's YouTube upload
+    (CNN, NBC, CNBC, Reuters, Bloomberg ...): Content ID claims. A CEO on a network interview stays a photo + quote card.
+    How: `[SOUNDBITE id]` line in narration-tts.txt + a Soundbites table in assets-todo.md (format: tools/soundbites.py header).
+    `soundbites.py fetch` trims the clip, align_ep.py opens the gap and drops the clip voice in at the narrator's loudness (the mix
+    ducks under it), `withSoundbites()` (src/data/soundbites.ts) shows it in the framed `soundbite` prop. Gate: director R-SOUNDBITE.

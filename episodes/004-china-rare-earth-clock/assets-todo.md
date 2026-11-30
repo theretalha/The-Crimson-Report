@@ -10,14 +10,16 @@ Already in the repo (do not fetch again): `public/flags/flag-us.svg`, `public/fl
 |---|---|---|
 | `pentagon.jpg` | search "Pentagon aerial view Arlington" | public domain (US government), check |
 | `mountain-pass-mine.jpg` | search "Mountain Pass rare earth mine California" | check licence |
-| `lynas-kuantan.jpg` | search "Lynas Kuantan Malaysia" | check licence |
 | `f35a.jpg` | search "F-35A Lightning II in flight" | public domain (US Air Force), check |
-| `ford-chicago-assembly.jpg` | search "Ford Chicago Assembly Plant" | check licence |
 | `white-house.jpg` | File:North Façade White House.JPG | public domain |
-| `china-commerce-ministry.jpg` | search "Ministry of Commerce of the People's Republic of China building Beijing" | check licence |
+| `china-commerce-ministry.jpg` | File:Ministry of Commerce of China (20210527180200).jpg | CC BY-SA 4.0 |
 | `dysprosium-oxide.jpg` | search "dysprosium oxide powder" | check licence |
 | `rare-earth-oxides.jpg` | search "rare earth oxides samples" | check licence |
 | `ndfeb-magnet.jpg` | search "neodymium magnet" | check licence |
+| `jim-farley.jpg` | File:Jim Farley portrait photo, 2024 (cropped).jpg | check licence |
+| `scott-bessent.jpg` | File:Official portrait of Treasury Secretary Scott Bessent (borderless) (cropped).jpg | public domain (US government) |
+
+Not on Commons as a free photo (checked Nov 27, 2026), so these stay drawn props: Ford Chicago Assembly Plant (the only Commons photo used for it is the Michigan plant), Lynas plant in Kuantan.
 
 ## 2. Flags and maps -> `studio/public/flags/`
 | Save as | Wikimedia file title | Licence |

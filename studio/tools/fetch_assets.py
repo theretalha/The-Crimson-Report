@@ -51,9 +51,19 @@ def http_get(url, headers=None, binary=False, tries=4):
             raise
 
 
+ENWIKI = 'https://en.wikipedia.org/w/api.php'   # fallback: some ISPs reset commons.wikimedia.org, but enwiki serves Commons file info too
+
+
+def api_get(q):
+    """Commons API, falling back to the English Wikipedia API (same Commons files via the shared repository) if Commons is unreachable."""
+    try: return http_get(COMMONS + '?' + urllib.parse.urlencode(q))
+    except (urllib.error.URLError, ConnectionError, OSError):
+        return http_get(ENWIKI + '?' + urllib.parse.urlencode(q))
+
+
 def commons_info(title, width=1600):
     q = {'action': 'query', 'format': 'json', 'titles': title, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|mime|size', 'iiurlwidth': width}
-    pages = http_get(COMMONS + '?' + urllib.parse.urlencode(q)).get('query', {}).get('pages', {})
+    pages = api_get(q).get('query', {}).get('pages', {})
     for p in pages.values():
         ii = (p.get('imageinfo') or [None])[0]
         if ii: return ii
@@ -62,7 +72,12 @@ def commons_info(title, width=1600):
 
 def commons_search(text, limit=6):
     q = {'action': 'query', 'format': 'json', 'list': 'search', 'srnamespace': 6, 'srsearch': text, 'srlimit': limit}
-    return [h['title'] for h in http_get(COMMONS + '?' + urllib.parse.urlencode(q)).get('query', {}).get('search', [])]
+    try: return [h['title'] for h in http_get(COMMONS + '?' + urllib.parse.urlencode(q)).get('query', {}).get('search', [])]
+    except (urllib.error.URLError, ConnectionError, OSError):
+        # Commons unreachable: search Wikipedia articles and use each article's lead image (a Commons file)
+        qa = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': text, 'gsrlimit': limit, 'prop': 'pageimages', 'piprop': 'name'}
+        pages = sorted(http_get(ENWIKI + '?' + urllib.parse.urlencode(qa)).get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
+        return ['File:' + p['pageimage'] for p in pages if p.get('pageimage')]
 
 
 # ---------------------------------------------------------------- parsing ASSETS-TODO.md

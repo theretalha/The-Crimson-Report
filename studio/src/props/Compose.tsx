@@ -8,9 +8,12 @@ import {BuildingArt, NameTape, PersonArt, Sign, type BuildingKind} from './art';
 import {Money, CoinStack, Route, Letter, Phone, Scales, Door, Table, Crowd, Rack, Crates} from './art2';
 import type {Ev} from '../templates/Recipes';
 import {CUSTOM, isCustom} from './custom';
+import {Compare} from './Compare';
+import {Soundbite} from './Soundbite';
 
 // The scene composer: a scene is a list of items placed on the 1920x1080 stage; each item appears on the narrated word `at`.
-// This is what the director's shot list compiles to. Items: board, card, building, person, string, calendar, tag, stamp, icon, arrow, chair, text.
+// This is what the director's shot list compiles to. Items: board, card, building, person, string, calendar, tag, stamp, icon, arrow, chair, text,
+// compare (split data panels for numbers and comparisons, DIRECTOR-NOTES 30/44; see Compare.tsx).
 export type Item = {
   id?: string; p: string; x: number; y: number; at?: string | number; lead?: number; r?: number; s?: number; hold?: boolean;
   // card
@@ -24,6 +27,10 @@ export type Item = {
   w?: number; h?: number; size?: number; lit?: boolean; icon?: string; away?: string | number;
   // stage-2 props
   n?: number; lines?: string[]; hl?: number[]; strike?: number[]; header?: string; a?: string; b?: string; blocked?: boolean; left?: string; right?: string; tilt?: number; hands?: number; total?: number; slots?: number; missing?: number[]; sealed?: boolean; imgsrc?: string;
+  // compare (split data panels): right side lands on the word `then`
+  vals?: number[]; nums?: string[]; labels?: string[]; hot?: number; then?: string | number;
+  // soundbite (a real person's clip, src/props/Soundbite.tsx): picture starts `vstart` s after the item appears
+  licence?: string; vstart?: number;
 };
 type S = {caption: string; speak?: number; seconds: number; items: Item[]; mood?: string};
 const DEFAULT_S: Record<string, number> = {letter: 1.3, stack: 1.9, rack: 1.4, crates: 1.25, table: 1.5, door: 1.2, crowd: 1.35, phone: 1.1, scales: 1.15, route: 1.1, money: 1};
@@ -36,7 +43,7 @@ const at = (s: S, word: string | number | undefined, lead = 0) => {
   const frac = i < 0 ? 0 : i / s.caption.length;
   return Math.max(0, frac * (s.speak ?? s.seconds * 0.9) + lead);
 };
-const HERO = ['card', 'building', 'person', 'chair', 'calendar', 'crates', 'rack', 'phone', 'letter', 'scales', 'route', 'door', 'table', 'crowd', 'stack', 'money', 'icon'];
+const HERO = ['card', 'building', 'person', 'chair', 'calendar', 'crates', 'rack', 'phone', 'letter', 'scales', 'route', 'door', 'table', 'crowd', 'stack', 'money', 'icon', 'compare', 'soundbite'];
 const isHero = (p: string) => HERO.includes(p) || !!CUSTOM[p]?.hero; // custom props (src/props/custom/epNNN) can be hero pictures too
 // Director rule R-EMPTY: the FIRST real picture of every scene is on screen within 0.25 s; later items keep their word timing.
 const tOf = (s: S, it: Item) => {
@@ -131,6 +138,8 @@ export const COMPOSE = {
       else if (it.p === 'crowd') for (let k = 0; k < 6; k++) ev.push({t: t + k * 0.2, kind: 'tick', db: -22, f: 880 * Math.pow(1.122, k)});
       else if (it.p === 'rack') ev.push({t, kind: 'paper', db: -16}, {t: t + 0.7, kind: 'ping', db: -16, f: 523.3});
       else if (it.p === 'crates') ev.push({t, kind: 'paper', db: -15}, {t: t + 0.25, kind: 'paper', db: -17, v: 1});
+      else if (it.p === 'soundbite') ev.push({t, kind: 'paper', db: -21});   // only the frame's arrival: no SFX while the person speaks (note 45)
+      else if (it.p === 'compare') ev.push({t, kind: 'tick', db: -19, f: 784}, {t: Math.max(t + 0.3, at(s, it.then)), kind: 'slam', db: -13});
       else if (CUSTOM[it.p]) ev.push(...CUSTOM[it.p].events(t, it));
     });
     return ev;
@@ -138,8 +147,8 @@ export const COMPOSE = {
   Comp: ({scene}: {scene: S}) => {
     const f = useCurrentFrame();
     const {fps, width: VW, height: VH} = useVideoConfig();
-    const svgItems = scene.items.filter((i) => ['board', 'card', 'building', 'person', 'string', 'calendar', 'tag', 'chair', 'text', 'money', 'stack', 'route', 'letter', 'phone', 'scales', 'door', 'table', 'crowd', 'rack', 'crates', 'ribbon'].includes(i.p) || isCustom(i.p));
-    const htmlItems = scene.items.filter((i) => ['stamp', 'icon', 'arrow'].includes(i.p));
+    const svgItems = scene.items.filter((i) => ['board', 'card', 'building', 'person', 'string', 'calendar', 'tag', 'chair', 'text', 'money', 'stack', 'route', 'letter', 'phone', 'scales', 'door', 'table', 'crowd', 'rack', 'crates', 'ribbon', 'compare'].includes(i.p) || isCustom(i.p));
+    const htmlItems = scene.items.filter((i) => ['stamp', 'icon', 'arrow', 'soundbite'].includes(i.p));
     return (
       <AbsoluteFill style={{transform: `scale(${scene.seconds >= 4 ? 1 + 0.055 * Math.min(1, f / Math.max(1, scene.seconds * FPS)) : 1})`, transformOrigin: '50% 58%'}}>
         <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{position: 'absolute', inset: 0}}>
@@ -202,6 +211,7 @@ export const COMPOSE = {
                 {it.p === 'rack' && <Rack f={f} t0={t0} slots={it.slots} missing={it.missing} label={it.label} />}
                 {it.p === 'crates' && <Crates f={f} t0={t0} n={it.n} sealed={it.sealed} />}
                 {CUSTOM[it.p] && React.createElement(CUSTOM[it.p].Comp, {f, t0, fg, it})}
+                {it.p === 'compare' && <Compare f={f} t0={t0} t1={Math.max(t0 + 9, fr(at(scene, it.then)))} fg={fg} vals={it.vals ?? [1, 1]} nums={it.nums ?? []} labels={it.labels ?? []} hot={it.hot} />}
                 {it.p === 'ribbon' && (
                   <g transform={`translate(${(1 - prog1(f, t0, 14)) * 700} 0)`}>
                     <rect x={-((it.text ?? '').length * 14.5 + 56)} y={-25} width={(it.text ?? '').length * 14.5 + 56} height={50} fill={KC.crimson} stroke={INK} strokeWidth={4} />
@@ -221,6 +231,7 @@ export const COMPOSE = {
         </svg>
         {htmlItems.map((it, k) => {
           const d = fr(tOf(scene, it));
+          if (it.p === 'soundbite') return <Soundbite key={k} it={it} delay={d} seconds={scene.seconds} />;
           if (it.p === 'stamp') return <RubberStamp key={k} text={it.text ?? ''} x={VH > VW ? it.x * (1920 / VW) : it.x} y={VH > VW ? (it.y - (VH - (VW * 1080) / 1920) / 2) * (1920 / VW) : it.y} rotate={it.r ?? -8} delay={d} size={(it.size ?? 120) * (VH > VW ? 1.1 * (1920 / VW) : 1)} color={it.color ?? KC.crimson} clean />;
           if (it.p === 'icon') return <div key={k} style={{position: 'absolute', left: it.x - (it.size ?? 220) / 2, top: it.y - (it.size ?? 220) / 2}}><ProIcon name={it.icon ?? 'search'} size={it.size ?? 220} delay={d} light={scene.mood === 'facts'} plate={false} /></div>;
           return <HandArrow key={k} from={[it.x, it.y]} to={[it.x2 ?? it.x, it.y2 ?? it.y]} delay={d} duration={14} color={it.color ?? KC.crimson} strokeWidth={9} />;

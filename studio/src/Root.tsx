@@ -15,6 +15,11 @@ import {SHORTS_EP003} from './data/shorts-ep003';
 import {SHORT_T1} from './data/short-t1';
 import {EXAMPLE_CUSTOM} from './data/example-custom';
 import {build as buildEp000} from './data/ep000';
+import {build as buildEp004} from './data/ep004';
+import {ShortStyleDemo, DEMO_FRAMES} from './demo/ShortStyleDemo';
+import {SOUNDBITE_DEMO} from './demo/SoundbiteDemo';
+
+const EP004 = buildEp004();
 
 const EP003 = buildEp003();
 import {FPS, H, W} from './theme';
@@ -39,6 +44,8 @@ export const Root: React.FC = () => (
     <Composition id="Short-EP003-3" component={Episode} durationInFrames={totalFrames(SHORTS_EP003[3].scenes)} fps={FPS} width={H} height={W} defaultProps={{scenes: SHORTS_EP003[3].scenes, sfx: false}} />
     <Composition id="Short-EP003-4" component={Episode} durationInFrames={totalFrames(SHORTS_EP003[4].scenes)} fps={FPS} width={H} height={W} defaultProps={{scenes: SHORTS_EP003[4].scenes, sfx: false}} />
     <Composition id="Short-T1" component={Episode} durationInFrames={totalFrames(SHORT_T1.scenes)} fps={FPS} width={H} height={W} defaultProps={{scenes: SHORT_T1.scenes, sfx: false}} />
+    {/* EP 004: China's rare earth clock */}
+    <Composition id="EP004" component={Episode} durationInFrames={totalFrames(EP004)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP004, audio: 'audio/ep004-mix.wav', sfx: false}} />
     <Composition id="EP000" component={Episode} durationInFrames={totalFrames(buildEp000())} fps={FPS} width={W} height={H} defaultProps={{scenes: buildEp000(), sfx: false}} />
     <Composition id="Example-CustomProp" component={Episode} durationInFrames={totalFrames(EXAMPLE_CUSTOM)} fps={FPS} width={W} height={H} defaultProps={{scenes: EXAMPLE_CUSTOM, sfx: false}} />
     <Composition id="Thumb-C" component={ThumbC} durationInFrames={1} fps={FPS} width={W} height={H} />
@@ -48,6 +55,8 @@ export const Root: React.FC = () => (
     <Composition id="Repack-R3" component={RepackR3} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="ProbeSelfTest" component={ProbeSelfTest} durationInFrames={10} fps={FPS} width={W} height={H} />
     <Composition id="StyleTest" component={StyleTest} durationInFrames={120} fps={FPS} width={W} height={H} />
+    <Composition id="Demo-ShortStyle" component={ShortStyleDemo} durationInFrames={DEMO_FRAMES} fps={FPS} width={H} height={W} />
+    <Composition id="Demo-Soundbite" component={Episode} durationInFrames={totalFrames(SOUNDBITE_DEMO)} fps={FPS} width={W} height={H} defaultProps={{scenes: SOUNDBITE_DEMO, sfx: false}} />
     {/* Long video: 1920x1080 */}
     <Composition id="EP002-Hook" component={Episode} durationInFrames={totalFrames(EP002_HOOK)}
       fps={FPS} width={W} height={H} defaultProps={{scenes: EP002_HOOK}} />

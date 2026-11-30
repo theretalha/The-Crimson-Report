@@ -27,15 +27,15 @@ if (!num || !/^\d{3}$/.test(num)) { console.error('usage: npx tsx tools/export-e
     const first = R?.firstReveal ? +R.firstReveal(s).toFixed(2) : null;
     const items = s.template === 'recipe' && s.recipe === 'compose'
       ? (s.items ?? []).map((it: any) => ({
-          p: it.p, kind: it.kind ?? null, name: it.name ?? null, text: it.text ?? null, label: it.label ?? null, at: it.at ?? null,
+          p: it.p, kind: it.kind ?? null, name: it.name ?? null, role: it.role ?? null, suspense: !!it.suspense, text: it.text ?? null, label: it.label ?? null, at: it.at ?? null,
           custom: CUSTOM[it.p] ? {id: it.p, evidence: CUSTOM[it.p].evidence, describes: CUSTOM[it.p].describes} : null,
         }))
       : [];
-    // keyframe for the approval stills: 1.4 s after the scene's last custom prop appears, else 60 % through the scene
+    // keyframe for the approval stills: late in the line (85 % of the speech + 0.6 s, at least 1.4 s after the first picture) so word-timed props are on screen; else 60 % through the scene
     const startF = Math.round(t * FPS);
     const durF = Math.max(1, Math.round(s.seconds * FPS));
     const hasCustom = items.some((x: any) => x.custom);
-    const keyframe = startF + Math.min(durF - 1, hasCustom ? Math.round((first ?? 0.25) * FPS + 1.4 * FPS) : Math.round(durF * 0.6));
+    const keyframe = startF + Math.min(durF - 1, hasCustom ? Math.round(Math.max((first ?? 0.25) + 1.4, 0.85 * (s.speak ?? s.seconds * 0.9) + 0.6) * FPS) : Math.round(durF * 0.6));
     const cue = {
       i, firstReveal: first, start: +t.toFixed(3), dur: +s.seconds.toFixed(3), template: s.template, mood: s.mood, chapter: s.chapter,
       fx: s.fx ?? null, line: s.line, part: s.part, n, glitch: !!s.glitch, caption: s.caption ?? '', source: s.source ?? null, title: s.title ?? null, items, keyframe, hasCustom,

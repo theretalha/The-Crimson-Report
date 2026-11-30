@@ -34,6 +34,8 @@
     "arrow":    {"role": "neutral"},
     "ribbon":   {"role": "neutral"},
     "text":     {"role": "neutral"},
+    "compare":  {"role": "neutral"},
+    "soundbite": {"role": "neutral"},
     "icon":     {"role": "neutral"}
   },
   "allegation_re": "\\b(spy|spies|espionage|affair|bribe\\w*|smuggl\\w*|fraud\\w*|illegal\\w*|laundering|embezzl\\w*|corrupt\\w*|secret deal|accus\\w*|alleg\\w*|crime|criminal|scandal|cover-?up|leak\\w*|sabotag\\w*|assassinat\\w*)\\b",

@@ -10,6 +10,7 @@ def run(*cmd, expect=0):
     if (r.returncode == 0) != (expect == 0): sys.exit(f'FAILED (exit {r.returncode}): {" ".join(cmd)}')
 run(PY, 'tools/test_director_rules.py')
 run(PY, 'tools/fetch_assets.py', '--selftest')
+run(PY, 'tools/soundbites.py', '--selftest')
 run(PY, 'tools/script_lint.py', 'tools/fixtures/lint_good')
 run(PY, 'tools/script_lint.py', 'tools/fixtures/lint_bad', expect=1)
 run(NPX, 'tsc', '--noEmit', '-p', '.')

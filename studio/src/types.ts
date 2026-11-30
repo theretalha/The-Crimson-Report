@@ -46,4 +46,5 @@ type Base = {
   line?: number; // narration line this scene belongs to (used to find the pause before it)
   part?: number; // which visual of that line (0 = first)
   note?: string; // retention technique (only shown in the annotated version)
+  backdrop?: 'radar' | 'strata'; // optional scene background (components/Backdrops.tsx); omitted = classic grid
 };

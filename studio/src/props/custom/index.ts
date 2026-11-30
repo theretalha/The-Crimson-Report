@@ -2,4 +2,5 @@
 // To add an episode: create src/props/custom/epNNN/index.ts that calls register(...) per prop, then add ONE import line below.
 export {CUSTOM, isCustom, register} from './registry';
 import './_example';
+import './ep004';
 // <<EPISODES>>

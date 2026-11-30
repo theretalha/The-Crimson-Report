@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT_BODY, FONT_HEAD, FONT_MONO, MOODS} from '../theme';
 import type {Scene} from '../types';
+import {Backdrop} from './Backdrops';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -36,11 +37,15 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
 
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 60% 55%, ${m.bg} 0%, ${m.bg2} 100%)`, overflow: 'hidden'}}>
-      {/* faint grid */}
-      <AbsoluteFill style={{
-        backgroundImage: `linear-gradient(${m.line} 2px, transparent 2px), linear-gradient(90deg, ${m.line} 2px, transparent 2px)`,
-        backgroundSize: '80px 80px', transform: `scale(${push})`,
-      }} />
+      {/* opt-in backdrop (newer episodes); without one: the classic faint grid, unchanged */}
+      {scene.backdrop ? (
+        <AbsoluteFill style={{transform: `scale(${push})`}}><Backdrop kind={scene.backdrop} mood={scene.mood} f={startFrame + f} /></AbsoluteFill>
+      ) : (
+        <AbsoluteFill style={{
+          backgroundImage: `linear-gradient(${m.line} 2px, transparent 2px), linear-gradient(90deg, ${m.line} 2px, transparent 2px)`,
+          backgroundSize: '80px 80px', transform: `scale(${push})`,
+        }} />
+      )}
 
       {/* main visual */}
       <AbsoluteFill style={{transform: `translate(${dx}px, ${dy}px) scale(${push * interpolate(punch, [0, 1], [1.08, 1])})`, opacity: interpolate(f, [0, 3], [0, 1], clamp)}}>

@@ -10,7 +10,9 @@ Episode documents live in `episodes/NNN-slug/`. This file is the contract for ev
 - Read `studio/DIRECTOR-BRAIN.md`, `studio/DIRECTOR-NOTES.md`, `studio/TTS-TAGS.md` before building. The owner's feedback there outranks your taste.
 - Owner rules that stay: authentic and balanced (not US-favouring), hedge every allegation, no sexual detail, never invent documents or photos, 2D done professionally, no AI-image shortcut, no risers, no constant hum, **never re-render the whole video for a small change**.
 
-## 1. Zero irrelevant prop reuse + mandatory custom props
+## 1. Real picture first, then zero irrelevant prop reuse + mandatory custom props
+**Real picture first for people (owner rule, DIRECTOR-NOTES 24):** every named PERSON gets their REAL free-licence photo (photo card `{p: 'card', kind: 'photo', src, name, role}` with the credit in the scene source). For now places and objects stay drawn. The `ILLUSTRATION` silhouette is only for suspense before a name is spoken (`suspense: true`); never for a named person we can find. Stage 1 `assets-todo.md` lists a photo for every named person. Enforced by `director.py --strict` rule `R-REALPIC`.
+
 **Banned ("kaam chori"):** forcing a scene into an existing prop (`crates`, `rack`, `building`, a generic card, an icon) when that object is NOT physically named in the narration line. A prop on screen must be something the line says.
 
 **Mandatory:** when a line names a specific physical object, mechanism or action that no built-in prop draws (naval blockade, destroyer, oil tanker, submarine cable, missile battery, semiconductor wafer, pipeline ...), you MUST code a new custom prop for that scene.
@@ -66,14 +68,14 @@ Research, then write everything, then **stop for manual Google AI Studio TTS**.
    HEDGE: ACCORDING TO REPORTS   (required on allegation lines)
    ```
    Every picture-word gets a prop that is really that thing; things no built-in prop draws get `[CUSTOM epNNN.slug]`. No `[NEW]`.
-5. `edit-sheet.md` (chapters, planned timecodes, moods), `shorts-package.md` (each Short has its OWN 25-30 s script: hook, build, payoff, own TTS; titles, descriptions, Pakistan-time schedule), `youtube-metadata.md` (title options, description, chapters, tags, corrections section), `assets-todo.md` (parseable tables), thumbnails/titles in `packaging.md` (3 thumbnail+title pairs for Test & compare; search phrase in the first 40 title characters; 2-4 thumbnail words; DIRECTOR-NOTES 26-31).
+5. `edit-sheet.md` (chapters, planned timecodes, moods), `shorts-package.md` (each Short has its OWN 25-30 s script: hook, build, payoff, own TTS; titles, descriptions, Pakistan-time schedule), `youtube-metadata.md` (title options, description, chapters, tags, corrections section), `assets-todo.md` (parseable tables, including the **Soundbites** table for every `[SOUNDBITE id]` line: real people in their own voice, free-licence sources only, DIRECTOR-NOTES 45; check with `python3 tools/soundbites.py check NNN`), thumbnails/titles in `packaging.md` (3 thumbnail+title pairs for Test & compare; search phrase in the first 40 title characters; 2-4 thumbnail words; DIRECTOR-NOTES 26-31).
 6. Gate: `python3 tools/director.py --narration ../episodes/NNN-slug/narration-tts.txt --shotlist ../episodes/NNN-slug/shot-list.md --ep NNN --strict --allow R-CUSTOM-MISSING` must show no other violation.
    Custom Prop Plan: list every planned custom prop in `episodes/NNN-slug/custom-props.md` as a table row `| epNNN.slug | evidence regex | what it draws |` (escape `|` inside the regex as `\|`). `director.py` reads it next to the shot list, so the evidence words of props that are not coded yet are still checked (R-REUSE, R-NOCUSTOM). Stage 3 codes each prop with the same `evidence`.
-7. **Stop.** Tell the owner: generate TTS per chapter (and per Short), save WAVs in `studio/audio-in/epNNN/` (`ch00.wav`, `ch01.wav`...), then say `audio ready`.
+7. **Stop.** Write the paste-ready files with `python3 tools/soundbites.py tts NNN` (they leave out the `[SOUNDBITE]` lines). Tell the owner: generate TTS per chapter (and per Short), save WAVs in `studio/audio-in/epNNN/` (`ch00.wav`, `ch01.wav`...), then say `audio ready`.
 
 ### Stage 2: owner says `audio ready`
 Needs on the machine that runs it: Python 3.9+ with `pip install -r studio/requirements.txt` (numpy, scipy), `ffmpeg` on PATH, Node 20+ (`npm install`).
-`python3 tools/stage.py audio NNN` runs `align_ep.py` (word timing -> `src/data/epNNN-timing.json`, joined `public/audio/epNNN.wav`), `fetch_assets.py` (on the laptop; elsewhere placeholders are made) and `mix_audio.py` (evolving chord-pad bed, no pulse, no hum, no risers; master two-pass to **-14 LUFS**, TP -1.5). Then update the timecodes in `shot-list.md` from the timing file, report counts (lines, minutes, assets fetched vs placeholders) and wait for `render`.
+`python3 tools/stage.py audio NNN` runs `soundbites.py fetch` (trims each soundbite clip; laptop), `align_ep.py` (opens a gap for each soundbite and drops its voice in) (word timing -> `src/data/epNNN-timing.json`, joined `public/audio/epNNN.wav`), `fetch_assets.py` (on the laptop; elsewhere placeholders are made) and `mix_audio.py` (evolving chord-pad bed, no pulse, no hum, no risers; master two-pass to **-14 LUFS**, TP -1.5). Then update the timecodes in `shot-list.md` from the timing file, report counts (lines, minutes, assets fetched vs placeholders) and wait for `render`.
 
 ### Stage 3: owner says `render`
 1. Code every custom prop the shot list names, in `studio/src/props/custom/epNNN/` (section 1), register the import, and write `src/data/epNNN.ts` + the `EPNNN` composition in `src/Root.tsx` (from the shot list; never reuse a prop whose evidence words the line lacks).

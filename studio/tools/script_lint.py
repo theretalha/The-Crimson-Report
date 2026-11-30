@@ -33,6 +33,7 @@ def lines_of(path):
         s = raw.strip()
         m = re.match(r'\[CHAPTER\s+(\d+)\s*[—-]\s*(.*)\]', s)
         if m: chapter, started = m.group(2), True; continue
+        if started and s and re.match(r'^\[SOUNDBITE\s+[\w-]+\s*\]$', s, re.I): continue   # soundbite marker (tools/soundbites.py), not narration
         if started and s: out.append({'chapter': chapter, 'text': s})
     return out
 
