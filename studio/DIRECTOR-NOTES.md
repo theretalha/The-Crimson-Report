@@ -130,3 +130,18 @@ These are editing and storytelling rules for retention. They do not change disco
     How: `[SOUNDBITE id]` line in narration-tts.txt + a Soundbites table in assets-todo.md (format: tools/soundbites.py header).
     `soundbites.py fetch` trims the clip, align_ep.py opens the gap and drops the clip voice in at the narrator's loudness (the mix
     ducks under it), `withSoundbites()` (src/data/soundbites.ts) shows it in the framed `soundbite` prop. Gate: director R-SOUNDBITE.
+
+## Second channel audit (Dec 1, 2026, YouTube Studio data: 1,029 impressions, 77 views, 0 subs, CTR 0.9%, AVD 0:07 of 11:04, Shorts stayed-to-watch 31.6%)
+The owner had EP 004 rebuilt from scratch on these rules. They come on top of 26-45.
+46. THE TWIST IN THE FIRST 5 SECONDS. Viewers left at 0:07. Line 1 is the biggest twist or the viewer's stake in ONE sentence,
+    in the present tense. No anecdote, place or year before it. The anecdote comes after the twist as proof. Line 2 plants the
+    open loop. By 0:15 the viewer must know the topic, the stake and the question.
+47. VOICE CADENCE IS NEVER FLAT. In every 5 sentences at least one is 5 words or fewer. Never 3 sentences in a row of similar
+    length (within 3 words). A `<long pause>` goes right before every reveal or key number; a short punch line follows it.
+    The style box asks Charon to vary pace and lift on questions, not to read every line with the same falling tone.
+48. NO BURNT-IN BOTTOM CAPTIONS ON LONG-FORM. Top headers plus word-by-word captions compete for the eye. Long-form uses the
+    SRT on YouTube for captions; the screen keeps only small labels beside the drawing. Exceptions: soundbite subtitles
+    (exact words, rule 45) and Shorts (captions stay).
+49. THUMBNAIL = ONE RECOGNIZABLE SUBJECT. A real face (rule 32 style: black and white with a small crimson eyes bar) or an
+    object a stranger names in one second (a car, a missile, a phone). An abstract prop (grey magnet, boxes, rings) is
+    not enough. 2-3 words that open a question the title does not answer. One visual style per channel: the 2D dossier look.

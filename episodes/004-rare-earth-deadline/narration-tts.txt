@@ -1,0 +1,321 @@
+THE CRIMSON FORECAST — EP 004 (rebuilt Dec 1, 2026) — "America's Rare Earth Deadline: 9 Days Before China's"
+NARRATION ONLY — paste into Google AI Studio (Generate speech), one chapter per run
+Target: ~11 min (~1,600 words)
+
+=====================================================================
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+
+Read this like a calm, serious investigative documentary narrator talking to one person.
+Slightly low voice. Do NOT read every line with the same falling tone.
+Vary the pace: slow down and lower your voice on short lines, move a little faster through explanations.
+Lift slightly on questions. Land short punch lines firmly, then let the silence sit.
+Pause briefly at every line break. Obey the tags in angle brackets as pauses
+or soft delivery, and do not read them aloud.
+Stress numbers and dates. Never sound excited, gossipy or salesy.
+
+VOICE: Charon (informative). Backup: Orus (firm).
+Generate one CHAPTER at a time. Do not paste the [CHAPTER] lines.
+=====================================================================
+
+
+[CHAPTER 0 — THE SWITCH]
+
+On January first, America bars Chinese rare earths from the magnets in its new weapons.
+
+Nine days later, China's pause on its toughest export controls runs out. <short pause>
+
+Washington is turning away the one supplier it can't replace.
+
+Just as Beijing gets the switch back.
+
+Who blinks first? <long pause>
+
+That switch has stopped a car factory before.
+
+In May 2025, Ford's Explorer assembly line in Chicago stood still for about seven days.
+
+The missing part? A magnet.
+
+It sat in China, waiting for a licence.
+
+Now Trump and Xi are both expected in Miami for the G20, on December fourteenth.
+
+What they say there could decide January.
+
+
+[CHAPTER 1 — THE METAL]
+
+First, what's being rationed.
+
+Spin a magnet inside copper coils, and you've got an electric motor.
+
+The best magnets need rare earths. There are seventeen on the periodic table.
+
+Most aren't rare at all. You could mine them on every continent.
+
+The hard part is the refining. Chemically, they're almost twins.
+
+Two of them, neodymium and praseodymium, make the strongest permanent magnets we can build.
+
+Add a pinch of dysprosium, and the magnet survives the heat inside a motor. <short pause>
+
+Without it, a hot motor starts to lose its pull.
+
+That's why they're everywhere.
+
+One data review puts about one and a half kilos of magnet in the average electric car.
+
+Wind turbines use them by the tonne.
+
+And then there's the fighter jet.
+
+You've probably heard an F-35 carries four hundred seventeen kilos of rare earths.
+
+Here's the catch.
+
+That number traces back to one Pentagon report from 2012. <short pause>
+
+The report's never been made public.
+
+Nobody outside can check it.
+
+What anyone can check is who makes the magnets.
+
+That's China.
+
+
+[CHAPTER 2 — THE GRIP]
+
+In 2024, China mined about sixty-one percent of the world's major rare earths.
+
+That's a lot. <long pause>
+
+China processed about ninety-one percent.
+
+How does China control more than it mines?
+
+It owns the middle.
+
+Ore comes out of mines in Australia, Myanmar and California.
+
+Then it goes to a separation plant, with hundreds of mixing tanks in a row.
+
+It's slow, messy chemistry.
+
+For decades, Western companies were happy to leave the processing plants to China.
+
+The powders come out one metal at a time.
+
+Most are in China.
+
+Even America's own mine, Mountain Pass in California, shipped its ore to China until April 2025.
+
+For heavy ones like dysprosium, one industry estimate puts China near ninety-nine percent.
+
+That's the grip.
+
+Outside China, the biggest effort is an Australian company, Lynas, at its plant in Malaysia.
+
+It separated its first dysprosium in May 2025.
+
+In the first three months of 2026, it made about eight tonnes of dysprosium and terbium.
+
+In 2024, China shipped about fourteen tonnes of those two to Japan. <short pause>
+
+Every month.
+
+The alternative is tiny.
+
+And in April 2025, Beijing showed what that means.
+
+
+[CHAPTER 3 — THE LICENCE]
+
+That April, China put a licence on seven medium and heavy rare earths, and their magnets.
+
+Nothing was banned. Every shipment just needed a stamp.
+
+The licences didn't come fast.
+
+Ford's chief executive, Jim Farley, said approvals were trickling out one at a time.
+
+He said Ford was living hand to mouth. <short pause>
+
+Then Chicago stopped.
+
+In Japan, Suzuki halted the Swift assembly line from May twenty-sixth.
+
+In June, Europe's parts makers said some of their assembly lines had stopped too.
+
+Then, in October 2025, Beijing drew a much bigger line. <long pause>
+
+Any product, made anywhere, with a tenth of a percent of Chinese rare earths inside.
+
+It'd need a Chinese licence.
+
+That could reach an electric car built in Germany.
+
+The next day, Trump threatened a hundred percent tariffs. Stocks fell.
+
+Beijing said the scope was limited, and promised to make licences easier.
+
+Washington called it economic coercion against every country.
+
+Then came Busan.
+
+Twenty-one days later, Trump and Xi sat down in Busan, South Korea.
+
+China agreed to suspend that October rule for one year.
+
+Washington froze a blacklist rule.
+
+But the April licences stayed.
+
+The stamp didn't move.
+
+So did the magnets flow again?
+
+
+[CHAPTER 4 — THE CUSTOMS DATA]
+
+Chinese customs records show what actually left the docks.
+
+The Washington think tank CSIS went through ten months of them after Busan.
+
+Total exports fell just two and a half percent.
+
+Barely a dip.
+
+But shipments to America and Japan, added together, fell fifty-eight percent. <long pause>
+
+Most reports skipped the next part.
+
+Split them. Nearly all of it fell on Japan.
+
+Shipments to Japan fell from about a thousand tonnes to about three hundred twenty-six.
+
+America bought about the same, around a hundred seventy tonnes.
+
+So the controls squeezed Tokyo.
+
+Why squeeze Tokyo and spare Washington?
+
+Look at the timing.
+
+In January 2026, after a row with Tokyo over Taiwan, China banned dual-use exports to Japan's military users.
+
+Japan's dysprosium imports fell eighty-two percent in the first half of the year.
+
+Tokyo's been here before.
+
+In 2010, during a fight over islands, Chinese rare earth shipments to Japan reportedly stalled.
+
+After that, Japan invested in Lynas.
+
+Beijing says today's rules target military use and protect its national security. <short pause>
+
+Tokyo called them unacceptable.
+
+A trade monitor, Global Trade Alert, argues China kept its word overall.
+
+Both are true.
+
+Beijing's controls pick their targets.
+
+And from January first, Washington wants its weapons free of Chinese rare earths entirely.
+
+
+[CHAPTER 5 — AMERICA'S DEADLINE]
+
+The rule is in the Pentagon's purchase rules, called DFARS.
+
+On new contracts from January first, defense contractors can't deliver magnets made with material mined or refined in China.
+
+Magnets from Russia, Iran and North Korea are banned too.
+
+Washington set it in 2021. <short pause>
+
+Contractors have reportedly asked the White House for a second delay. None had come by mid-November.
+
+So where do the new magnets come from?
+
+In July 2025, the Pentagon took a four hundred million dollar stake in MP Materials.
+
+MP runs that Mountain Pass mine in California.
+
+The deal guarantees MP at least a hundred and ten dollars a kilo for its neodymium and praseodymium. <short pause>
+
+For ten years.
+
+One analysis put the Chinese price under sixty at the time.
+
+MP's big new magnet plant is due to start up in 2028.
+
+At full size, it's meant to make about ten thousand tonnes of magnets a year.
+
+That's well after January.
+
+In Utah, Energy Fuels runs one of the few American mills that can separate rare earths.
+
+This month, it's pausing rare earths to run a million pounds of uranium instead.
+
+Now look at the price tags.
+
+On October thirtieth, dysprosium oxide in North America cost about four thousand one hundred dollars a kilo. <short pause>
+
+Europe has it worse.
+
+Benchmark says buyers in Europe pay about sixteen times the price inside China.
+
+That's what China's grip costs everyone else.
+
+If you want the January tenth result the day it lands, subscribe. We'll be covering it.
+
+
+[CHAPTER 6 — THREE ENDINGS]
+
+So here's the calendar.
+
+January first, the Pentagon rule. January tenth, China's pause runs out.
+
+And Miami comes first.
+
+Ending one: another delay.
+
+Beijing just did that with a separate pause. On November twenty-fourth, it stretched its gallium and germanium pause to late January.
+
+That keeps the truce alive, and keeps the stamp in Beijing's hand.
+
+Prices outside China could cool a little.
+
+Ending two. <long pause>
+
+The pause lapses.
+
+The October controls come back, tenth of a percent test and all.
+
+Carmakers in Europe and Asia could need Chinese paperwork for parts that were never built in China.
+
+Dysprosium prices would likely jump again.
+
+Ending three is quieter.
+
+Nothing changes on paper. The licences keep moving, slower for some countries than for others.
+
+The customs reports say that's already happening.
+
+Beijing calls its export controls a normal security tool, like America's own chip controls.
+
+Washington says that tool is aimed at its allies.
+
+Both have a case.
+
+Either way, the magnets America wants to buy without China don't exist at scale yet.
+
+Not by January.
+
+On January first, the Pentagon finds out how many of those magnets it's really missing.
+
+Nine days later, Beijing decides how much that matters. <long pause>
+
+<whispers> And outside two governments, nobody knows which way that goes.

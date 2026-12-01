@@ -87,6 +87,11 @@ def main():
     if short / max(1, sents_n) > 0.25: W.append(f'{short} of {sents_n} sentences are 3 words or fewer: keep punch lines rare')
     if contr_lines / len(lines) < 0.3: W.append(f'only {contr_lines}/{len(lines)} lines use contractions (target 30%+): read it aloud, it sounds stiff')
     if expanded / len(lines) > 0.25: W.append(f'{expanded} lines use expanded forms (do not / it is): contract them')
+    # cadence (DIRECTOR-NOTES 47): a short sentence (<= 5 words) in every window of 5, never 3 in a row of similar length (within 3 words)
+    flat = [k for k in range(len(sent_lens) - 4) if min(sent_lens[k:k + 5]) > 5]
+    if flat: W.append(f'cadence: {len(flat)} runs of 5 sentences with none of 5 words or fewer (first at sentence {flat[0]}): add a punch line (DIRECTOR-NOTES 47)')
+    same = [k for k in range(len(sent_lens) - 2) if max(sent_lens[k:k + 3]) - min(sent_lens[k:k + 3]) <= 3 and min(sent_lens[k:k + 3]) > 5]
+    if same: W.append(f'cadence: {len(same)} runs of 3 sentences of similar length (first at sentence {same[0]}): vary the rhythm (DIRECTOR-NOTES 47)')
     if tags_n / max(1, sents_n) > 0.5: W.append(f'{tags_n} tags for {sents_n} sentences: use about one tag per 2-3 sentences')
     if pictureless and len(pictureless) / len(lines) > 0.15: E.append(f'{len(pictureless)}/{len(lines)} lines name nothing a camera could see (lines {pictureless[:12]}): rewrite with a physical object or action')
     elif pictureless: W.append(f'lines with no picture-word: {pictureless[:12]}')
