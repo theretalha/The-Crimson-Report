@@ -7,7 +7,7 @@ import {PREVIEW} from './data/preview';
 import {buildEp003} from './data/ep003';
 import {StyleTest} from './pro/StyleTest';
 import {ProbeSelfTest} from './components/ProbeSelfTest';
-import {ThumbA, ThumbB, ThumbB2, ThumbC} from './Thumbs';
+import {ThumbA, ThumbB, ThumbB2, ThumbC, ThumbD, ThumbD2} from './Thumbs';
 import {RepackR1, RepackR2, RepackR3} from './ThumbsRepack';
 import {ThumbE6A, ThumbE6B, ThumbE6C} from './ThumbsEp006';
 import {THUMBS_SHORTS_EP006} from './ThumbsShortsEp006';
@@ -87,6 +87,8 @@ export const Root: React.FC = () => (
     <Composition id="EP008" component={Episode} durationInFrames={totalFrames(EP008)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP008, audio: 'audio/ep008-mix.wav', sfx: false}} />
     <Composition id="EP009" component={Episode} durationInFrames={totalFrames(EP009)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP009, audio: 'audio/ep009-mix.wav', sfx: false}} />
     <Composition id="EP006" component={Episode} durationInFrames={totalFrames(EP006)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP006, audio: 'audio/ep006-mix.wav', sfx: false}} />
+    <Composition id="Thumb-D2" component={ThumbD2} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-D" component={ThumbD} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="EP000" component={Episode} durationInFrames={totalFrames(buildEp000())} fps={FPS} width={W} height={H} defaultProps={{scenes: buildEp000(), sfx: false}} />
     <Composition id="Example-CustomProp" component={Episode} durationInFrames={totalFrames(EXAMPLE_CUSTOM)} fps={FPS} width={W} height={H} defaultProps={{scenes: EXAMPLE_CUSTOM, sfx: false}} />
     <Composition id="Example-MatchCut" component={Episode} durationInFrames={totalFrames(EXAMPLE_MATCHCUT)} fps={FPS} width={W} height={H} defaultProps={{scenes: EXAMPLE_MATCHCUT, sfx: false}} />
