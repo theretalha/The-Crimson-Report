@@ -1,5 +1,8 @@
-# Heavy renders / media: keep the records (scripts, data, timing, docs), not the videos
+config.bat
+node_modules
 node_modules/
+
+# Heavy renders / media: keep the records (scripts, data, timing, docs), not the videos
 studio/out/
 studio/audio-in/
 studio/public/audio/
