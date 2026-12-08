@@ -9,6 +9,7 @@ import {ChartT} from './templates/StockChart';
 import {RecipeT} from './templates/Recipes';
 import {EntityMapT} from './templates/EntityMap';
 import {IconPlusT, StatPlusT, TimelineCardsT, TitlePlusT} from './templates/Upgraded';
+import {SCENE_COMPONENTS} from './scenes';
 import {FPS} from './theme';
 import type {Scene} from './types';
 
@@ -26,6 +27,7 @@ const Body: React.FC<{scene: Scene}> = ({scene}) => {
   const {width, height} = useVideoConfig();
   const land = width > height; // the upgraded templates are for 16:9; Shorts keep the older ones
   switch (scene.template) {
+    case 'component': { const C = SCENE_COMPONENTS[(scene as any).component]; return C ? <C scene={scene} /> : null; }
     case 'title': return land ? <TitlePlusT scene={scene} /> : <TitleT scene={scene} />;
     case 'icon': return land ? <IconPlusT scene={scene} /> : <IconT scene={scene} />;
     case 'quote': return <QuoteT scene={scene} />;

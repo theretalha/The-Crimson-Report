@@ -1,0 +1,72 @@
+[
+ {
+  "text": "On November thirtieth, Europe's trade ministers got on a video call and told Washington to back off.",
+  "start": 0.0,
+  "speechEnd": 5.4,
+  "next": 6.1,
+  "conf": 0.94
+ },
+ {
+  "text": "Their message was one sentence.",
+  "start": 6.1,
+  "speechEnd": 7.44,
+  "next": 8.14,
+  "conf": 1.0
+ },
+ {
+  "text": "Controls between allies must be agreed, not imposed.",
+  "start": 8.14,
+  "speechEnd": 11.3,
+  "next": 12.46,
+  "conf": 1.0
+ },
+ {
+  "text": "Four days earlier, a Dutch minister had stood up in parliament and said America is not the boss of Veldhoven.",
+  "start": 12.46,
+  "speechEnd": 17.78,
+  "next": 19.16,
+  "conf": 0.95
+ },
+ {
+  "text": "Veldhoven is a small Dutch town.",
+  "start": 19.16,
+  "speechEnd": 20.26,
+  "next": 20.96,
+  "conf": 0.83
+ },
+ {
+  "text": "One company there, ASML, builds the machines that print the world's most advanced chips.",
+  "start": 20.96,
+  "speechEnd": 25.96,
+  "next": 26.82,
+  "conf": 1.0
+ },
+ {
+  "text": "Now a U.S. bill could give the Netherlands a hundred fifty days to match American rules.",
+  "start": 26.82,
+  "speechEnd": 30.92,
+  "next": 31.62,
+  "conf": 0.81
+ },
+ {
+  "text": "If it doesn't, Washington could apply its own export law to Dutch companies.",
+  "start": 31.62,
+  "speechEnd": 35.36,
+  "next": 36.42,
+  "conf": 1.0
+ },
+ {
+  "text": "Here's what that shows.",
+  "start": 36.42,
+  "speechEnd": 37.14,
+  "next": 37.86,
+  "conf": 1.0
+ },
+ {
+  "text": "When one town builds the machine everyone needs, even allies stop being polite.",
+  "start": 37.86,
+  "speechEnd": 42.26,
+  "next": 43.08,
+  "conf": 1.0
+ }
+]

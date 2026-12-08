@@ -1,0 +1,9 @@
+Meet the chip China is betting on. Huawei's Ascend. Huawei isn't new to this fight. The US put it on a trade blacklist back in 2019. A year later, Taiwan's TSMC had to stop making chips for it. <short pause>
+
+That could've ended Huawei's chip plans. It didn't. Huawei moved production to SMIC, China's biggest chip factory. And the money is starting to show. Huawei reportedly expects about twelve billion dollars from AI chips this year.
+
+That's up from about seven and a half billion in 2025. <short pause> It's small next to Nvidia. But every dollar comes from a market Nvidia can't reach. Huawei's roadmap put its newest chip, the Ascend 950, into production this year. A bigger version built for training is due before the year ends. Another follows in 2027.
+
+So how does a weaker chip compete? One Ascend chip can't match Nvidia's best. So Huawei doesn't fight one on one. It wires thousands of them together into one giant cluster. It calls that a SuperPoD.
+
+Huawei says the whole cluster can rival Nvidia's biggest systems. <short pause> It burns more power to get there. China has power to spare. That answers what goes into the racks. But can Huawei make enough of them?

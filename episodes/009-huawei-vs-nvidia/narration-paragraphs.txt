@@ -1,0 +1,86 @@
+EP 009 narration in paste paragraphs (3-5 sentences). Paste each chapter from tts/chNN.txt; [SOUNDBITE huang-smuggled] plays after "...hardware does slip through." in chapter 5.
+
+[CHAPTER 0 - THE MONEY MOVES]
+China's three biggest tech companies are reportedly moving billions of dollars away from Nvidia. And Washington's own rules may be the reason Huawei gets that money. <long pause> So did America just hand its rival a customer list?
+
+Nvidia's chief, Jensen Huang, says his share of China's AI chip market was once about ninety-five percent. Today he puts it at zero. <short pause> That's the world's biggest AI chipmaker, locked out of the second-biggest AI market on Earth. Now that money is moving. It's heading somewhere else.
+
+To Huawei, to smaller Chinese chip startups, and to chips these giants design themselves. But there's a problem nobody in Beijing can wish away. China still can't make enough of those chips. <long pause> To see why that matters, start with one budget inside Tencent.
+
+
+[CHAPTER 1 - THE BUDGET]
+On December second, Reuters published an exclusive. It cites four people familiar with the plans. Start with Tencent. It's the company behind WeChat. Reuters' sources say it had planned to spend at least thirty billion yuan on Nvidia chips in 2027.
+
+That's about four point two billion dollars, from one buyer, in one year. <short pause> Now, reportedly, up to half of that money could move to Chinese suppliers. So who gets it?
+
+Huawei stays Tencent's biggest domestic supplier, according to the report. And shares of Enflame, a Tencent-backed chip startup, jumped about twenty percent on the news. Now look up the coast to Hangzhou. Alibaba had set aside even more, the report says. Part of that is moving to T-Head. That's Alibaba's own chip unit.
+
+ByteDance, the owner of TikTok, is reportedly designing its own chips too. It's also buying from Huawei and from Cambricon, a chip designer in Beijing. Here's what the report doesn't say. <short pause> The amounts aren't final. The three companies didn't respond, and Nvidia declined to comment.
+
+So this is a plan described by sources. It isn't a signed purchase order. But why would three of the richest buyers on Earth walk away from the best chips money can buy? <long pause> The answer starts in Malaysia.
+
+
+[CHAPTER 2 - THE RENTED ROUTE]
+For years, Chinese firms had a simple workaround. They couldn't buy Nvidia's best chips. But they could rent them. Data centers in Malaysia and Singapore filled their racks with Nvidia servers. A Chinese company could log in from Shenzhen and use them like its own.
+
+The chips never left Malaysia. Only the work crossed the sea. It was legal. <short pause> Until last month. On November nineteenth, Washington closed that door.
+
+A new Commerce Department rule now covers data centers anywhere in the world. If they serve a company headquartered in China above a set computing limit, they need a US license. Existing deals get ninety days. That deadline is February seventeenth, 2027. <short pause> The same rule adds five countries that now need a license for these chips.
+
+Malaysia, Singapore, Thailand, Indonesia and Brazil. That's the rented route, shut. And buying was never simple either. In December 2025, President Trump allowed sales of Nvidia's H200 chip to approved Chinese buyers. The US government would take a twenty-five percent cut of each sale.
+
+Beijing reportedly approved more than four hundred thousand of them. <short pause> But according to reports, ByteDance and Tencent each received only around ten thousand. Approved on paper. Barely delivered. So why would buyers with approvals in hand take so few? <long pause> The answer isn't in Washington.
+
+
+[CHAPTER 3 - BEIJING'S ORDERS]
+In September 2025, China's internet regulator reportedly sent big tech firms a message. According to the Financial Times, the order was simple. Stop buying and testing one Nvidia chip made for China. That chip was designed to fit inside American rules. Beijing didn't want it anyway.
+
+Two months later, Reuters reported a second order. <short pause> New data centers built with state money must use only Chinese AI chips. Think about what that means. Two governments that agree on almost nothing are pushing the same way. Washington limits what Nvidia sells. Beijing limits what its firms buy.
+
+Reports say Beijing's H200 approvals also came with conditions that were never fully settled. For a buyer planning a data center, that's hard to bet on. That explains the missing H200s. It doesn't explain the next step. If Nvidia's out, what goes into those racks instead? <long pause>
+
+
+[CHAPTER 4 - THE CHALLENGER]
+Meet the chip China is betting on. Huawei's Ascend. Huawei isn't new to this fight. The US put it on a trade blacklist back in 2019. A year later, Taiwan's TSMC had to stop making chips for it. <short pause>
+
+That could've ended Huawei's chip plans. It didn't. Huawei moved production to SMIC, China's biggest chip factory. And the money is starting to show. Huawei reportedly expects about twelve billion dollars from AI chips this year.
+
+That's up from about seven and a half billion in 2025. <short pause> It's small next to Nvidia. But every dollar comes from a market Nvidia can't reach. Huawei's roadmap put its newest chip, the Ascend 950, into production this year. A bigger version built for training is due before the year ends. Another follows in 2027.
+
+So how does a weaker chip compete? One Ascend chip can't match Nvidia's best. So Huawei doesn't fight one on one. It wires thousands of them together into one giant cluster. It calls that a SuperPoD.
+
+Huawei says the whole cluster can rival Nvidia's biggest systems. <short pause> It burns more power to get there. China has power to spare. That answers what goes into the racks. But can Huawei make enough of them?
+
+
+[CHAPTER 5 - THE CATCH]
+Here's the catch. <short pause> Every AI chip needs a special kind of memory stacked right beside it. It's called HBM. Without it, the chip waits for data and sits idle. The US blocked exports of that memory to China in December 2024.
+
+China's memory makers? Still catching up. And the shortage is already showing up in prices. Huawei and Cambricon reportedly raised their chip prices as memory costs climbed. According to TrendForce, some of that memory has reportedly been smuggled in, hidden inside server packages.
+
+On December third, Nvidia's own chief told senators that hardware does slip through.
+
+<whispers> How much? Nobody outside the trade can say. One research group, Epoch AI, has tried to measure the gap. It estimates Huawei will make less than four percent of Nvidia's AI computing power this year. <short pause> Four percent. That's the gap these new budgets have to cross.
+
+And memory isn't the only wall. SMIC can't buy the most advanced Dutch chipmaking machines. They're barred from China. So Huawei's chips are made the harder way, with more steps and, reportedly, more chips thrown away. Then there's the software. <short pause>
+
+Nvidia launched CUDA in 2007. That's nearly twenty years of software built around it. In August 2025, DeepSeek reportedly tried training a new model on Huawei chips and fell back to Nvidia. Can Chinese AI even run on Chinese chips? <long pause>
+
+A Huawei-led team says yes. It says it ran the final training stage of a DeepSeek model on more than a thousand Ascend chips. That's the team's own claim. Nobody outside has tested it yet. Even Reuters' sources say China's own supply can't keep pace with what these companies want. So is this switch a win for Washington, or for Huawei?
+
+
+[CHAPTER 6 - TWO READINGS]
+There are two fair readings. The first comes from export-control hawks in Washington. The rules work, they say. Chinese firms are being pushed onto slower, scarcer chips. Reuters' sources back part of that. China's total AI spending is expected to slow.
+
+If your goal is to slow China's AI, that's what success looks like. <long pause> The second comes from Nvidia. In November 2025, Huang said China is nanoseconds behind America in AI. His argument is simple. Every chip Nvidia can't sell there becomes an order for Huawei.
+
+In June, Huang said Nvidia still hadn't made money from H200 sales in China. Its own forecast now assumes zero data center sales there. <short pause> And the prize keeps growing. Morgan Stanley expects China's AI chip market to reach about sixty-seven billion dollars by 2030. It estimates about eighty-six percent of that would go to Chinese suppliers.
+
+Both can be true. The rules may slow China today and build its suppliers for tomorrow. That's the trade-off Washington is living with.
+
+
+[CHAPTER 7 - WHAT TO WATCH]
+So who's winning? <whispers> Right now, nobody can say for sure. But three things will tell us more. First, February seventeenth. That's when rented Nvidia servers abroad need their US licenses.
+
+Watch whether data centers in Malaysia get approvals, or turn their Chinese clients away. Second, Huawei's bigger training chip. Does it ship on time, and with enough memory? <short pause> Third, Tencent's 2027 budget. Does half really move, or does it drift back to Nvidia?
+
+Back to Shenzhen. Four billion dollars, waiting on chips China can't yet make enough of. <long pause> Washington built a wall to slow China down. Whether it also built Huawei's best customer list is something nobody can see yet.

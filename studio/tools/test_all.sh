@@ -3,6 +3,7 @@
 set -e
 python3 tools/test_director_rules.py
 python3 tools/fetch_assets.py --selftest
+python3 tools/soundbites.py --selftest
 python3 tools/script_lint.py tools/fixtures/lint_good
 if python3 tools/script_lint.py tools/fixtures/lint_bad >/dev/null; then echo "lint_bad should FAIL"; exit 1; else echo "script_lint rejects the bad fixture: OK"; fi
 npx tsc --noEmit -p .

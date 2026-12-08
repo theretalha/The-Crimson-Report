@@ -1,0 +1,15 @@
+By the end of the hearing, there was no single answer that resolved every question. Huang acknowledged his affair. He admitted he had been unfaithful to his wife. He acknowledged that he had not shared the sexual nature of the relationship when his company's earlier public statement described his interactions with Alice as normal.
+
+He denied providing her with confidential information. He said he did not believe she was a Chinese spy. And he maintained that NVIDIA did not knowingly sell restricted chips to customers it believed would divert them to China. But the committee was left with difficult questions.
+
+What did NVIDIA know about Megaspeed? How effectively could the company monitor the final destinations of its chips? Were the company's internal controls strong enough? And did the CEO provide his board with the information it needed to assess potential risks?
+
+These are not small questions. NVIDIA is one of the central companies in the global AI economy. Its technology supports the infrastructure behind an enormous range of modern computing systems. And the United States is trying to protect its advantage in an increasingly competitive technological environment.
+
+That is why this hearing matters. The personal scandal attracted attention. But the larger issue is the relationship between private corporate power and public national security. A CEO can build a company worth hundreds of billions of dollars.
+
+He can influence the direction of an entire industry. He can become one of the most important figures in the global technology race. But none of that removes the need for transparency, oversight, and accountability. And perhaps that is the most important lesson from this hearing.
+
+The future of artificial intelligence will not be determined by chips alone. It will also be determined by the people, companies, governments, and institutions responsible for controlling them. Because in the AI race, a private business decision can become a national security question. And a personal relationship can expose weaknesses that a billion-dollar company never expected to confront.
+
+The question now is not whether NVIDIA can build the next generation of AI technology. It is whether the systems surrounding that technology are strong enough to protect it. This is The Crimson Forecast. And the next chapter of the AI race is only beginning.

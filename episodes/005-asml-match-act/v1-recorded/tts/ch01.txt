@@ -1,0 +1,41 @@
+Step onto ASML's cleanroom floor in Veldhoven.
+
+You won't find finished chips sitting on a shelf here.
+
+You'll see the EUV scanner. <short pause>
+
+That EUV cabinet stands as tall as a city bus.
+
+Inside the frame, a nozzle fires fifty thousand molten tin droplets every second.
+
+Lasers blast each droplet twice. <short pause>
+
+That flash heats tin into plasma hotter than the sun.
+
+It glows at thirteen point five nanometers.
+
+Glass lenses swallow that beam.
+
+So curved mirrors from Germany's Carl Zeiss bounce the light onto a spinning silicon wafer.
+
+Circuits print onto that wafer. <long pause>
+
+A new High-NA EUV system costs around three hundred eighty million dollars.
+
+Only ASML builds them.
+
+How can an American bill order ASML around inside Europe? <long pause>
+
+Unbolt the light box.
+
+In twenty thirteen, ASML bought a San Diego laser firm called Cymer.
+
+Cymer builds that plasma source. <short pause>
+
+Because US hardware sits inside the frame, Washington claims legal reach under the Foreign Direct Product Rule.
+
+Commerce officials can dictate where foreign tools go, or who services them.
+
+Washington asked The Hague to block EUV shipments to China.
+
+The Dutch blocked that licence.

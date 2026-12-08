@@ -1,0 +1,1250 @@
+[
+ {
+  "text": "On January first, 2027, a new Pentagon rule reaches deep into the supply chain behind America's weapons.",
+  "start": 0.0,
+  "speechEnd": 7.06,
+  "next": 8.0
+ },
+ {
+  "text": "Magnets made using rare earths mined or refined in China could become off-limits for covered defense purchases.",
+  "start": 8.0,
+  "speechEnd": 14.72,
+  "next": 15.14
+ },
+ {
+  "text": "And America still doesn't have enough alternative supply.",
+  "start": 15.14,
+  "speechEnd": 18.42,
+  "next": 19.26
+ },
+ {
+  "text": "Nine days later.",
+  "start": 19.26,
+  "speechEnd": 20.16,
+  "next": 20.62
+ },
+ {
+  "text": "A separate Chinese export-control suspension is scheduled to expire.",
+  "start": 20.62,
+  "speechEnd": 24.64,
+  "next": 25.14
+ },
+ {
+  "text": "Two deadlines.",
+  "start": 25.14,
+  "speechEnd": 26.22,
+  "next": 26.9
+ },
+ {
+  "text": "Two governments.",
+  "start": 26.9,
+  "speechEnd": 27.62,
+  "next": 28.02
+ },
+ {
+  "text": "And one tiny piece of metal sitting at the centre of a much bigger confrontation.",
+  "start": 28.02,
+  "speechEnd": 32.38,
+  "next": 33.28
+ },
+ {
+  "text": "A magnet.",
+  "start": 33.28,
+  "speechEnd": 33.8,
+  "next": 34.7
+ },
+ {
+  "text": "In May 2025, the world got a preview of what happens when China slows the supply of these materials.",
+  "start": 34.7,
+  "speechEnd": 40.64,
+  "next": 41.36
+ },
+ {
+  "text": "Automakers faced shortages. Production lines were disrupted. Companies that had never thought about rare earths suddenly needed answers from Beijing.",
+  "start": 41.36,
+  "speechEnd": 49.94,
+  "next": 50.52
+ },
+ {
+  "text": "Because a car doesn't need a mountain of rare earths to stop moving.",
+  "start": 50.52,
+  "speechEnd": 54.46,
+  "next": 55.12
+ },
+ {
+  "text": "Sometimes, it needs one missing magnet.",
+  "start": 55.12,
+  "speechEnd": 57.34,
+  "next": 58.42
+ },
+ {
+  "text": "Now Washington wants to reduce its dependence on China.",
+  "start": 58.42,
+  "speechEnd": 61.34,
+  "next": 61.96
+ },
+ {
+  "text": "But Beijing still controls much of the processing that makes these materials useful.",
+  "start": 61.96,
+  "speechEnd": 66.16,
+  "next": 67.1
+ },
+ {
+  "text": "So here's the question.",
+  "start": 67.1,
+  "speechEnd": 68.02,
+  "next": 68.8
+ },
+ {
+  "text": "What happens when America tries to walk away from the supplier it still needs?",
+  "start": 68.8,
+  "speechEnd": 73.06,
+  "next": 73.62
+ },
+ {
+  "text": "First, let's understand what we're actually talking about.",
+  "start": 74.22,
+  "speechEnd": 78.272,
+  "next": 78.202
+ },
+ {
+  "text": "Imagine a small electric motor.",
+  "start": 78.272,
+  "speechEnd": 80.804,
+  "next": 80.734
+ },
+ {
+  "text": "Inside it, a magnet spins against a carefully engineered system of copper coils.",
+  "start": 80.804,
+  "speechEnd": 87.387,
+  "next": 87.317
+ },
+ {
+  "text": "Electricity goes in.",
+  "start": 87.387,
+  "speechEnd": 88.907,
+  "next": 88.837
+ },
+ {
+  "text": "Movement comes out.",
+  "start": 88.907,
+  "speechEnd": 90.426,
+  "next": 90.356
+ },
+ {
+  "text": "Simple.",
+  "start": 90.426,
+  "speechEnd": 90.933,
+  "next": 90.863
+ },
+ {
+  "text": "But the strongest, most efficient motors often depend on something much harder to replace.",
+  "start": 90.933,
+  "speechEnd": 98.023,
+  "next": 97.953
+ },
+ {
+  "text": "Rare earth magnets.",
+  "start": 98.023,
+  "speechEnd": 99.542,
+  "next": 99.472
+ },
+ {
+  "text": "There are seventeen elements in the rare-earth family.",
+  "start": 99.542,
+  "speechEnd": 104.1,
+  "next": 104.08
+ },
+ {
+  "text": "And despite the name, most aren't particularly rare in the Earth's crust.",
+  "start": 104.1,
+  "speechEnd": 104.86,
+  "next": 105.7
+ },
+ {
+  "text": "The real problem isn't finding them.",
+  "start": 105.7,
+  "speechEnd": 107.48,
+  "next": 107.84
+ },
+ {
+  "text": "It's separating them.",
+  "start": 107.84,
+  "speechEnd": 109.1,
+  "next": 109.68
+ },
+ {
+  "text": "Two elements are especially important.",
+  "start": 109.68,
+  "speechEnd": 111.66,
+  "next": 112.56
+ },
+ {
+  "text": "Neodymium and praseodymium.",
+  "start": 112.56,
+  "speechEnd": 114.94,
+  "next": 115.28
+ },
+ {
+  "text": "Together, they help produce incredibly powerful permanent magnets.",
+  "start": 115.28,
+  "speechEnd": 118.44,
+  "next": 119.36
+ },
+ {
+  "text": "Then there's dysprosium.",
+  "start": 119.36,
+  "speechEnd": 120.84,
+  "next": 121.34
+ },
+ {
+  "text": "Add small amounts of it, and the magnet can withstand much higher temperatures without losing its magnetic strength.",
+  "start": 121.34,
+  "speechEnd": 127.54,
+  "next": 128.1
+ },
+ {
+  "text": "That's important.",
+  "start": 128.1,
+  "speechEnd": 128.92,
+  "next": 128.82
+ },
+ {
+  "text": "Because electric motors get hot.",
+  "start": 128.92,
+  "speechEnd": 131.68,
+  "next": 131.58
+ },
+ {
+  "text": "Aircraft systems get hot.",
+  "start": 131.68,
+  "speechEnd": 133.9,
+  "next": 134.68
+ },
+ {
+  "text": "Industrial machinery gets hot.",
+  "start": 134.68,
+  "speechEnd": 136.56,
+  "next": 136.8
+ },
+ {
+  "text": "And military equipment operates in environments where failure isn't an option.",
+  "start": 136.8,
+  "speechEnd": 141.04,
+  "next": 141.94
+ },
+ {
+  "text": "These materials are used in electric vehicles, wind turbines, precision equipment and advanced weapons systems.",
+  "start": 141.94,
+  "speechEnd": 148.34,
+  "next": 149.38
+ },
+ {
+  "text": "But here's something interesting.",
+  "start": 149.38,
+  "speechEnd": 150.6,
+  "next": 151.18
+ },
+ {
+  "text": "You don't need to understand chemistry to understand the strategic problem.",
+  "start": 151.18,
+  "speechEnd": 155.02,
+  "next": 155.5
+ },
+ {
+  "text": "You only need to understand one thing.",
+  "start": 155.5,
+  "speechEnd": 157.56,
+  "next": 157.46
+ },
+ {
+  "text": "A country can have the minerals.",
+  "start": 157.56,
+  "speechEnd": 159.84,
+  "next": 160.26
+ },
+ {
+  "text": "It can have the factories.",
+  "start": 160.26,
+  "speechEnd": 161.3,
+  "next": 161.64
+ },
+ {
+  "text": "It can even have the money.",
+  "start": 161.64,
+  "speechEnd": 162.9,
+  "next": 163.46
+ },
+ {
+  "text": "But if it cannot turn those minerals into usable magnets.",
+  "start": 163.46,
+  "speechEnd": 166.7,
+  "next": 167.2
+ },
+ {
+  "text": "It doesn't control the supply chain.",
+  "start": 167.2,
+  "speechEnd": 169.54,
+  "next": 170.42
+ },
+ {
+  "text": "And that's where China enters the story.",
+  "start": 170.42,
+  "speechEnd": 172.36,
+  "next": 172.95
+ },
+ {
+  "text": "China didn't become dominant overnight.",
+  "start": 173.55,
+  "speechEnd": 175.79,
+  "next": 176.43
+ },
+ {
+  "text": "It spent decades building the part of the rare-earth industry that other countries were willing to leave behind.",
+  "start": 176.43,
+  "speechEnd": 181.79,
+  "next": 182.49
+ },
+ {
+  "text": "The mining.",
+  "start": 182.49,
+  "speechEnd": 183.01,
+  "next": 183.61
+ },
+ {
+  "text": "The chemical separation.",
+  "start": 183.61,
+  "speechEnd": 184.69,
+  "next": 185.41
+ },
+ {
+  "text": "The refining.",
+  "start": 185.41,
+  "speechEnd": 186.03,
+  "next": 186.75
+ },
+ {
+  "text": "And eventually, the magnet manufacturing.",
+  "start": 186.75,
+  "speechEnd": 188.83,
+  "next": 189.79
+ },
+ {
+  "text": "Consider the difference.",
+  "start": 189.79,
+  "speechEnd": 190.71,
+  "next": 191.57
+ },
+ {
+  "text": "Mining produces an ore.",
+  "start": 191.57,
+  "speechEnd": 193.09,
+  "next": 193.71
+ },
+ {
+  "text": "But that ore contains a mixture of different elements.",
+  "start": 193.71,
+  "speechEnd": 196.33,
+  "next": 197.07
+ },
+ {
+  "text": "Separating them is complicated.",
+  "start": 197.07,
+  "speechEnd": 198.51,
+  "next": 199.19
+ },
+ {
+  "text": "The elements have remarkably similar chemical properties.",
+  "start": 199.19,
+  "speechEnd": 202.09,
+  "next": 202.55
+ },
+ {
+  "text": "So producers must use repeated chemical processes to separate one from another.",
+  "start": 202.55,
+  "speechEnd": 207.21,
+  "next": 208.07
+ },
+ {
+  "text": "It's expensive.",
+  "start": 208.07,
+  "speechEnd": 208.69,
+  "next": 209.23
+ },
+ {
+  "text": "It's technically difficult.",
+  "start": 209.23,
+  "speechEnd": 210.49,
+  "next": 210.75
+ },
+ {
+  "text": "And it takes time to build the expertise.",
+  "start": 210.75,
+  "speechEnd": 212.93,
+  "next": 214.03
+ },
+ {
+  "text": "According to international energy assessments, China accounts for roughly sixty percent of rare-earth mining and around ninety percent of processing and refining.",
+  "start": 214.03,
+  "speechEnd": 222.77,
+  "next": 223.73
+ },
+ {
+  "text": "Think about that difference.",
+  "start": 223.73,
+  "speechEnd": 224.73,
+  "next": 225.27
+ },
+ {
+  "text": "China doesn't just dig up the material.",
+  "start": 225.27,
+  "speechEnd": 227.17,
+  "next": 227.35
+ },
+ {
+  "text": "It controls the stage that turns raw material into something manufacturers can actually use.",
+  "start": 227.35,
+  "speechEnd": 232.87,
+  "next": 233.79
+ },
+ {
+  "text": "And even America's own rare-earth mine has been part of this story.",
+  "start": 233.79,
+  "speechEnd": 237.15,
+  "next": 237.99
+ },
+ {
+  "text": "Mountain Pass.",
+  "start": 237.99,
+  "speechEnd": 238.71,
+  "next": 239.39
+ },
+ {
+  "text": "California.",
+  "start": 239.39,
+  "speechEnd": 239.77,
+  "next": 240.51
+ },
+ {
+  "text": "The United States has been mining rare earths there for years.",
+  "start": 240.51,
+  "speechEnd": 243.43,
+  "next": 243.85
+ },
+ {
+  "text": "But rebuilding the processing and magnet-making industries around that mine is a different challenge.",
+  "start": 243.85,
+  "speechEnd": 250.05,
+  "next": 250.93
+ },
+ {
+  "text": "Outside China, Australia-based Lynas is one of the most important alternative suppliers.",
+  "start": 250.93,
+  "speechEnd": 256.27,
+  "next": 256.17
+ },
+ {
+  "text": "Its operations in Malaysia are helping build a non-Chinese supply chain for separated rare earths.",
+  "start": 256.27,
+  "speechEnd": 263.91,
+  "next": 264.17
+ },
+ {
+  "text": "But alternatives take time.",
+  "start": 264.17,
+  "speechEnd": 265.77,
+  "next": 266.51
+ },
+ {
+  "text": "A new mine is not a new magnet factory.",
+  "start": 266.51,
+  "speechEnd": 269.11,
+  "next": 269.69
+ },
+ {
+  "text": "A processing plant is not a complete industrial ecosystem.",
+  "start": 269.69,
+  "speechEnd": 273.25,
+  "next": 274.09
+ },
+ {
+  "text": "And China knows the difference.",
+  "start": 274.09,
+  "speechEnd": 275.51,
+  "next": 276.27
+ },
+ {
+  "text": "It doesn't need to own every mine in the world.",
+  "start": 276.27,
+  "speechEnd": 278.89,
+  "next": 279.29
+ },
+ {
+  "text": "It only needs to remain essential between the mine and the manufacturer.",
+  "start": 279.29,
+  "speechEnd": 282.78,
+  "next": 283.27
+ },
+ {
+  "text": "That's the grip.",
+  "start": 283.27,
+  "speechEnd": 284.43,
+  "next": 285.31
+ },
+ {
+  "text": "And in April 2025.",
+  "start": 285.31,
+  "speechEnd": 286.81,
+  "next": 287.45
+ },
+ {
+  "text": "Beijing demonstrated how powerful that grip could be.",
+  "start": 287.45,
+  "speechEnd": 290.35,
+  "next": 290.99
+ },
+ {
+  "text": "In April 2025, China introduced export controls covering seven medium and heavy rare-earth elements.",
+  "start": 291.59,
+  "speechEnd": 299.365,
+  "next": 299.295
+ },
+ {
+  "text": "The list included dysprosium, terbium, samarium and several others.",
+  "start": 299.365,
+  "speechEnd": 304.03,
+  "next": 304.01
+ },
+ {
+  "text": "It wasn't a complete ban.",
+  "start": 304.03,
+  "speechEnd": 305.79,
+  "next": 306.17
+ },
+ {
+  "text": "But every covered shipment needed government approval.",
+  "start": 306.17,
+  "speechEnd": 308.89,
+  "next": 309.33
+ },
+ {
+  "text": "A licence.",
+  "start": 309.33,
+  "speechEnd": 309.92,
+  "next": 310.65
+ },
+ {
+  "text": "And that changed everything.",
+  "start": 310.65,
+  "speechEnd": 311.85,
+  "next": 312.89
+ },
+ {
+  "text": "Companies that had previously ordered magnets through normal commercial channels suddenly had to wait for permission.",
+  "start": 312.89,
+  "speechEnd": 318.25,
+  "next": 319.27
+ },
+ {
+  "text": "Manufacturers couldn't simply call another supplier and replace the shipment.",
+  "start": 319.27,
+  "speechEnd": 322.87,
+  "next": 322.77
+ },
+ {
+  "text": "Because the alternative supply chain was already limited.",
+  "start": 322.87,
+  "speechEnd": 326.21,
+  "next": 326.89
+ },
+ {
+  "text": "This is what makes export controls so powerful.",
+  "start": 326.89,
+  "speechEnd": 329.71,
+  "next": 330.17
+ },
+ {
+  "text": "You don't necessarily need to close a factory.",
+  "start": 330.17,
+  "speechEnd": 332.53,
+  "next": 332.95
+ },
+ {
+  "text": "You don't need to destroy a supply route.",
+  "start": 332.95,
+  "speechEnd": 335.03,
+  "next": 335.47
+ },
+ {
+  "text": "Sometimes, you just need to control the paperwork that allows the shipment to leave.",
+  "start": 335.47,
+  "speechEnd": 339.69,
+  "next": 340.77
+ },
+ {
+  "text": "Then came October 2025.",
+  "start": 340.77,
+  "speechEnd": 342.55,
+  "next": 343.61
+ },
+ {
+  "text": "Beijing announced a much broader set of export restrictions.",
+  "start": 343.61,
+  "speechEnd": 346.59,
+  "next": 347.31
+ },
+ {
+  "text": "Some measures extended beyond goods manufactured inside China, reaching products made overseas using Chinese-origin rare-earth materials.",
+  "start": 347.31,
+  "speechEnd": 356.19,
+  "next": 357.05
+ },
+ {
+  "text": "Washington reacted sharply.",
+  "start": 357.05,
+  "speechEnd": 358.67,
+  "next": 359.33
+ },
+ {
+  "text": "The trade confrontation escalated.",
+  "start": 359.33,
+  "speechEnd": 361.15,
+  "next": 361.53
+ },
+ {
+  "text": "And the possibility of a much wider supply-chain disruption became real.",
+  "start": 361.53,
+  "speechEnd": 365.55,
+  "next": 366.41
+ },
+ {
+  "text": "Then came the negotiations.",
+  "start": 366.41,
+  "speechEnd": 367.55,
+  "next": 368.57
+ },
+ {
+  "text": "Trump and Xi reached an understanding in South Korea.",
+  "start": 368.57,
+  "speechEnd": 371.27,
+  "next": 372.05
+ },
+ {
+  "text": "Some of the new restrictions were suspended.",
+  "start": 372.05,
+  "speechEnd": 374.01,
+  "next": 374.53
+ },
+ {
+  "text": "But that did not mean every earlier export control disappeared.",
+  "start": 374.53,
+  "speechEnd": 378.29,
+  "next": 379.09
+ },
+ {
+  "text": "The April restrictions on seven rare-earth elements remained in place.",
+  "start": 379.09,
+  "speechEnd": 382.91,
+  "next": 383.89
+ },
+ {
+  "text": "And now there's another date on the calendar.",
+  "start": 383.89,
+  "speechEnd": 385.75,
+  "next": 385.65
+ },
+ {
+  "text": "January tenth, 2027.",
+  "start": 385.75,
+  "speechEnd": 388.91,
+  "next": 389.97
+ },
+ {
+  "text": "China has extended the suspension of certain additional export controls until that date.",
+  "start": 389.97,
+  "speechEnd": 394.81,
+  "next": 395.71
+ },
+ {
+  "text": "After that.",
+  "start": 395.71,
+  "speechEnd": 396.33,
+  "next": 397.33
+ },
+ {
+  "text": "The question is whether Beijing extends the suspension again.",
+  "start": 397.33,
+  "speechEnd": 400.49,
+  "next": 400.39
+ },
+ {
+  "text": "Or allows those measures to return.",
+  "start": 400.49,
+  "speechEnd": 403.37,
+  "next": 404.49
+ },
+ {
+  "text": "And the difference could matter to manufacturers around the world.",
+  "start": 404.49,
+  "speechEnd": 407.41,
+  "next": 408.15
+ },
+ {
+  "text": "But there's another question.",
+  "start": 409.49,
+  "speechEnd": 410.49,
+  "next": 411.41
+ },
+ {
+  "text": "When China controls exports.",
+  "start": 411.41,
+  "speechEnd": 413.09,
+  "next": 413.89
+ },
+ {
+  "text": "Does it treat every country equally?",
+  "start": 413.89,
+  "speechEnd": 415.71,
+  "next": 416.95
+ },
+ {
+  "text": "Look at Japan.",
+  "start": 416.95,
+  "speechEnd": 417.69,
+  "next": 418.65
+ },
+ {
+  "text": "Japan has already experienced what happens when access to Chinese rare earths becomes a political issue.",
+  "start": 418.65,
+  "speechEnd": 424.21,
+  "next": 424.11
+ },
+ {
+  "text": "Back in 2010, during a dispute between Beijing and Tokyo, rare-earth shipments were reportedly disrupted.",
+  "start": 424.21,
+  "speechEnd": 431.51,
+  "next": 432.59
+ },
+ {
+  "text": "Japan learned a lesson.",
+  "start": 432.59,
+  "speechEnd": 433.63,
+  "next": 434.55
+ },
+ {
+  "text": "Dependence on a strategic supplier can become a national security problem.",
+  "start": 434.55,
+  "speechEnd": 438.69,
+  "next": 439.41
+ },
+ {
+  "text": "So it invested in alternatives.",
+  "start": 439.41,
+  "speechEnd": 440.91,
+  "next": 441.63
+ },
+ {
+  "text": "One of the companies involved was Lynas.",
+  "start": 441.63,
+  "speechEnd": 443.52,
+  "next": 444.83
+ },
+ {
+  "text": "But building alternatives doesn't mean eliminating dependence overnight.",
+  "start": 444.83,
+  "speechEnd": 448.37,
+  "next": 449.15
+ },
+ {
+  "text": "And the pressure returned.",
+  "start": 449.15,
+  "speechEnd": 450.31,
+  "next": 450.21
+ },
+ {
+  "text": "In 2025 and 2026, China's export controls created fresh uncertainty for Japanese manufacturers.",
+  "start": 450.31,
+  "speechEnd": 458.29,
+  "next": 459.31
+ },
+ {
+  "text": "The dispute wasn't simply about how much material China produced.",
+  "start": 459.31,
+  "speechEnd": 462.73,
+  "next": 463.25
+ },
+ {
+  "text": "It was about who could receive it.",
+  "start": 463.25,
+  "speechEnd": 464.93,
+  "next": 465.35
+ },
+ {
+  "text": "And under what conditions.",
+  "start": 465.35,
+  "speechEnd": 466.81,
+  "next": 467.93
+ },
+ {
+  "text": "This is the important distinction.",
+  "start": 467.93,
+  "speechEnd": 469.53,
+  "next": 470.33
+ },
+ {
+  "text": "An export restriction doesn't always have to stop every shipment.",
+  "start": 470.33,
+  "speechEnd": 473.65,
+  "next": 474.49
+ },
+ {
+  "text": "It can create uncertainty.",
+  "start": 474.49,
+  "speechEnd": 475.79,
+  "next": 476.65
+ },
+ {
+  "text": "It can delay production.",
+  "start": 476.65,
+  "speechEnd": 477.95,
+  "next": 477.85
+ },
+ {
+  "text": "It can increase costs.",
+  "start": 477.95,
+  "speechEnd": 480.27,
+  "next": 481.39
+ },
+ {
+  "text": "And it can make manufacturers think twice before depending on one country.",
+  "start": 481.39,
+  "speechEnd": 485.49,
+  "next": 486.99
+ },
+ {
+  "text": "Beijing says its export controls are legitimate national security measures.",
+  "start": 486.99,
+  "speechEnd": 491.07,
+  "next": 491.71
+ },
+ {
+  "text": "Other governments see the possibility of economic pressure.",
+  "start": 491.71,
+  "speechEnd": 494.63,
+  "next": 495.75
+ },
+ {
+  "text": "Both arguments matter.",
+  "start": 495.75,
+  "speechEnd": 496.83,
+  "next": 497.35
+ },
+ {
+  "text": "Because once a country controls a critical industrial input.",
+  "start": 497.35,
+  "speechEnd": 501.21,
+  "next": 501.67
+ },
+ {
+  "text": "The power isn't just in what it can stop.",
+  "start": 501.67,
+  "speechEnd": 504.15,
+  "next": 504.71
+ },
+ {
+  "text": "It's also in what it can allow.",
+  "start": 504.71,
+  "speechEnd": 506.51,
+  "next": 507.32
+ },
+ {
+  "text": "Now let's return to Washington.",
+  "start": 507.92,
+  "speechEnd": 512.83,
+  "next": 512.81
+ },
+ {
+  "text": "The Pentagon has a problem.",
+  "start": 512.83,
+  "speechEnd": 516.55,
+  "next": 516.48
+ },
+ {
+  "text": "It wants defense contractors to move away from covered materials originating in China and certain other countries.",
+  "start": 516.55,
+  "speechEnd": 516.908,
+  "next": 516.838
+ },
+ {
+  "text": "And January first, 2027, is a major milestone.",
+  "start": 516.908,
+  "speechEnd": 517.158,
+  "next": 517.058
+ },
+ {
+  "text": "The relevant rules are part of the Defense Federal Acquisition Regulation Supplement.",
+  "start": 517.158,
+  "speechEnd": 517.378,
+  "next": 517.278
+ },
+ {
+  "text": "DFARS.",
+  "start": 517.378,
+  "speechEnd": 517.598,
+  "next": 517.498
+ },
+ {
+  "text": "The new restrictions extend sourcing requirements further back into the supply chain.",
+  "start": 517.598,
+  "speechEnd": 537.9,
+  "next": 537.8
+ },
+ {
+  "text": "For covered neodymium-iron-boron magnets, that means the supply chain from mining the relevant materials through finished magnet production.",
+  "start": 537.9,
+  "speechEnd": 546.82,
+  "next": 547.8
+ },
+ {
+  "text": "There are exceptions in the regulation.",
+  "start": 547.8,
+  "speechEnd": 549.62,
+  "next": 549.92
+ },
+ {
+  "text": "But the direction is clear.",
+  "start": 549.92,
+  "speechEnd": 551.32,
+  "next": 551.92
+ },
+ {
+  "text": "Washington wants a more secure supply chain for its military.",
+  "start": 551.92,
+  "speechEnd": 555.3,
+  "next": 556.4
+ },
+ {
+  "text": "The problem?",
+  "start": 556.4,
+  "speechEnd": 556.94,
+  "next": 557.62
+ },
+ {
+  "text": "Changing a supply chain is not the same as changing a sentence in a government regulation.",
+  "start": 557.62,
+  "speechEnd": 562.34,
+  "next": 562.24
+ },
+ {
+  "text": "It requires mines.",
+  "start": 562.34,
+  "speechEnd": 564.12,
+  "next": 565.0
+ },
+ {
+  "text": "Processing facilities.",
+  "start": 565.0,
+  "speechEnd": 565.68,
+  "next": 566.15
+ },
+ {
+  "text": "Specialised equipment.",
+  "start": 566.15,
+  "speechEnd": 567.16,
+  "next": 567.46
+ },
+ {
+  "text": "Experienced workers.",
+  "start": 567.46,
+  "speechEnd": 568.56,
+  "next": 568.46
+ },
+ {
+  "text": "And factories capable of producing magnets at scale.",
+  "start": 568.56,
+  "speechEnd": 571.98,
+  "next": 572.84
+ },
+ {
+  "text": "America is trying to build that capacity.",
+  "start": 572.84,
+  "speechEnd": 575.02,
+  "next": 575.58
+ },
+ {
+  "text": "One important player is MP Materials.",
+  "start": 575.58,
+  "speechEnd": 577.76,
+  "next": 578.44
+ },
+ {
+  "text": "Its Mountain Pass operation is central to the American rare-earth strategy.",
+  "start": 578.44,
+  "speechEnd": 582.78,
+  "next": 583.42
+ },
+ {
+  "text": "The company has also been working to expand domestic magnet manufacturing.",
+  "start": 583.42,
+  "speechEnd": 587.46,
+  "next": 588.34
+ },
+ {
+  "text": "But industrial capacity takes years to build.",
+  "start": 588.34,
+  "speechEnd": 591.22,
+  "next": 591.12
+ },
+ {
+  "text": "A government can announce an investment in a single afternoon.",
+  "start": 591.22,
+  "speechEnd": 594.68,
+  "next": 595.22
+ },
+ {
+  "text": "A factory cannot be created in an afternoon.",
+  "start": 595.22,
+  "speechEnd": 597.86,
+  "next": 599.22
+ },
+ {
+  "text": "And that is the uncomfortable timing of January first.",
+  "start": 599.22,
+  "speechEnd": 602.05,
+  "next": 602.9
+ },
+ {
+  "text": "The Pentagon's sourcing requirements are expanding.",
+  "start": 602.9,
+  "speechEnd": 605.56,
+  "next": 605.88
+ },
+ {
+  "text": "But America's alternative supply chain is still developing.",
+  "start": 605.88,
+  "speechEnd": 609.32,
+  "next": 610.04
+ },
+ {
+  "text": "The question isn't whether America wants independence.",
+  "start": 610.04,
+  "speechEnd": 612.6,
+  "next": 613.02
+ },
+ {
+  "text": "It does.",
+  "start": 613.02,
+  "speechEnd": 613.66,
+  "next": 614.24
+ },
+ {
+  "text": "The question is how much independence it can achieve before the deadline.",
+  "start": 614.24,
+  "speechEnd": 618.5,
+  "next": 618.4
+ },
+ {
+  "text": "Because in geopolitics.",
+  "start": 618.5,
+  "speechEnd": 620.56,
+  "next": 621.18
+ },
+ {
+  "text": "Wanting something and having the ability to produce it are two very different things.",
+  "start": 621.18,
+  "speechEnd": 625.5,
+  "next": 626.26
+ },
+ {
+  "text": "So now we have two dates.",
+  "start": 627.16,
+  "speechEnd": 629.26,
+  "next": 629.82
+ },
+ {
+  "text": "January first.",
+  "start": 629.82,
+  "speechEnd": 630.56,
+  "next": 631.04
+ },
+ {
+  "text": "And January tenth.",
+  "start": 631.04,
+  "speechEnd": 631.88,
+  "next": 632.42
+ },
+ {
+  "text": "Nine days between them.",
+  "start": 632.42,
+  "speechEnd": 633.78,
+  "next": 634.4
+ },
+ {
+  "text": "But what happens after that?",
+  "start": 634.4,
+  "speechEnd": 635.68,
+  "next": 636.36
+ },
+ {
+  "text": "There are three possibilities.",
+  "start": 636.36,
+  "speechEnd": 637.58,
+  "next": 638.42
+ },
+ {
+  "text": "The first.",
+  "start": 638.42,
+  "speechEnd": 639.0,
+  "next": 639.42
+ },
+ {
+  "text": "China extends the suspension again.",
+  "start": 639.42,
+  "speechEnd": 641.56,
+  "next": 641.98
+ },
+ {
+  "text": "That would keep certain additional export restrictions on hold.",
+  "start": 641.98,
+  "speechEnd": 645.24,
+  "next": 646.08
+ },
+ {
+  "text": "Manufacturers would get more time.",
+  "start": 646.08,
+  "speechEnd": 647.82,
+  "next": 648.88
+ },
+ {
+  "text": "Markets might become less nervous.",
+  "start": 648.88,
+  "speechEnd": 650.18,
+  "next": 650.98
+ },
+ {
+  "text": "But the deeper problem would remain.",
+  "start": 650.98,
+  "speechEnd": 652.76,
+  "next": 653.64
+ },
+ {
+  "text": "China would still control a huge part of the processing industry.",
+  "start": 653.64,
+  "speechEnd": 657.2,
+  "next": 657.84
+ },
+ {
+  "text": "And the rest of the world would still need alternatives.",
+  "start": 657.84,
+  "speechEnd": 660.08,
+  "next": 662.02
+ },
+ {
+  "text": "The second possibility.",
+  "start": 662.02,
+  "speechEnd": 663.2,
+  "next": 663.66
+ },
+ {
+  "text": "China lets the suspension expire.",
+  "start": 663.66,
+  "speechEnd": 665.8,
+  "next": 666.84
+ },
+ {
+  "text": "The affected export controls could return.",
+  "start": 666.84,
+  "speechEnd": 669.06,
+  "next": 669.86
+ },
+ {
+  "text": "That would create another round of uncertainty for companies using covered materials, technologies and products.",
+  "start": 669.86,
+  "speechEnd": 675.94,
+  "next": 677.2
+ },
+ {
+  "text": "Manufacturers could face additional licensing requirements.",
+  "start": 677.2,
+  "speechEnd": 680.3,
+  "next": 681.24
+ },
+ {
+  "text": "Supply chains could become more expensive.",
+  "start": 681.24,
+  "speechEnd": 683.06,
+  "next": 683.62
+ },
+ {
+  "text": "And countries already trying to reduce their dependence on China would face even more pressure.",
+  "start": 683.62,
+  "speechEnd": 688.78,
+  "next": 690.5
+ },
+ {
+  "text": "The third possibility is quieter.",
+  "start": 690.5,
+  "speechEnd": 692.16,
+  "next": 693.0
+ },
+ {
+  "text": "Nothing dramatic happens.",
+  "start": 693.0,
+  "speechEnd": 694.18,
+  "next": 694.82
+ },
+ {
+  "text": "No giant announcement.",
+  "start": 694.82,
+  "speechEnd": 696.1,
+  "next": 696.68
+ },
+ {
+  "text": "No complete export ban.",
+  "start": 696.68,
+  "speechEnd": 698.18,
+  "next": 699.18
+ },
+ {
+  "text": "The licences continue.",
+  "start": 699.18,
+  "speechEnd": 700.4,
+  "next": 701.2
+ },
+ {
+  "text": "Some shipments move quickly.",
+  "start": 701.2,
+  "speechEnd": 702.8,
+  "next": 703.38
+ },
+ {
+  "text": "Others take longer.",
+  "start": 703.38,
+  "speechEnd": 704.32,
+  "next": 705.64
+ },
+ {
+  "text": "Companies keep negotiating.",
+  "start": 705.64,
+  "speechEnd": 706.72,
+  "next": 707.54
+ },
+ {
+  "text": "And the world slowly discovers that control over a supply chain doesn't always require shutting it down.",
+  "start": 707.54,
+  "speechEnd": 713.6,
+  "next": 714.5
+ },
+ {
+  "text": "It can be exercised one approval at a time.",
+  "start": 714.5,
+  "speechEnd": 717.3,
+  "next": 719.32
+ },
+ {
+  "text": "And that brings us back to America.",
+  "start": 719.32,
+  "speechEnd": 720.7,
+  "next": 725.85
+ }
+]

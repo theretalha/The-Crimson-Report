@@ -15,7 +15,7 @@ Conventions for epNNN: episodes/NNN-slug/ (docs) · src/data/epNNN.ts exporting 
 import os as _os, sys as _sys
 if _os.name == 'nt' and not _sys.flags.utf8_mode and __name__ == '__main__':   # Windows: default encoding is cp1252, our files are UTF-8
     _sys.exit(__import__('subprocess').call([_sys.executable, '-X', 'utf8', *_sys.argv]))
-import argparse, glob, json, os, pathlib, re, shutil, subprocess, sys
+import argparse, glob, importlib.util, json, os, pathlib, re, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent; STUDIO = HERE.parent; REPO = STUDIO.parent
 os.chdir(STUDIO)
@@ -64,19 +64,24 @@ def skeleton_cues(n):
 
 def mix(n, cues):
     pathlib.Path(f'out/ep{n}').mkdir(parents=True, exist_ok=True)
-    sh(PY, 'tools/mix_audio.py', '--voice', f'public/audio/ep{n}.wav', '--cues', cues, '--timing', f'src/data/ep{n}-timing.json', '--out', f'out/ep{n}/mix.wav')
+    sh(PY, 'tools/mix_audio.py', '--voice', f'public/audio/ep{n}.wav', '--cues', cues, '--timing', f'src/data/ep{n}-timing.json', '--out', f'out/ep{n}/mix.wav', '--chapter-cue', 'none')
     if DRY: return
     probe = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'out/ep{n}/mix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', probe, re.S).group(0))
     sh('ffmpeg', '-v', 'error', '-y', '-i', f'out/ep{n}/mix.wav', '-af',
        f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
-       '-ar', '48000', f'out/ep{n}/master.wav')
+       '-ar', '48000', f'out/ep{n}/master-lin.wav')
+    # linear loudnorm cannot pull peaks down: a 4x-oversampled limiter keeps the true peak under -1.5 dBTP (EP 004: -0.9 before it)
+    sh('ffmpeg', '-v', 'error', '-y', '-i', f'out/ep{n}/master-lin.wav', '-af', 'aresample=192000,alimiter=limit=0.70:attack=1:release=60:level=false,aresample=48000',
+       '-c:a', 'pcm_s16le', f'out/ep{n}/master.wav')
+    pathlib.Path(f'out/ep{n}/master-lin.wav').unlink(missing_ok=True)
     shutil.copyfile(f'out/ep{n}/mix.wav', f'public/audio/ep{n}-mix.wav')
     print(f'master -> out/ep{n}/master.wav (-14 LUFS, TP -1.5)')
 
 
 def stage_audio(n):
     ep_dir(n); need(f'audio-in/ep{n}', 'put one WAV per chapter here (ch00.wav, ch01.wav ...) from Google AI Studio')
+    sh(PY, 'tools/soundbites.py', 'fetch', n, check=False)   # before align: the clip audio goes into the narration gap (placeholders = silent gap)
     sh(PY, 'tools/align_ep.py', n)
     todo = ep_dir(n) / 'assets-todo.md'
     sh(PY, 'tools/fetch_assets.py', '--ep', n, '--todo', todo if todo.exists() else 'ASSETS-TODO.md', check=False)  # never blocks: placeholders cover misses
@@ -103,10 +108,23 @@ def stage_check(n):
         if mp.exists():
             pend = [m for m in json.load(open(mp)) if m['status'] != 'ok' and m['dest'] != 'footage']
             if pend: bad.append(f'{len(pend)} photo/flag assets are still PLACEHOLDERS: run tools/fetch_assets.py --ep {n} on the laptop (' + ', '.join(m['save_as'] for m in pend[:6]) + ')')
+        sb = importlib.util.spec_from_file_location('soundbites', HERE / 'soundbites.py'); SB = importlib.util.module_from_spec(sb); sb.loader.exec_module(SB)
+        spend = [k for k, v in SB.status(n).items() if v != 'ok']
+        if spend: bad.append(f'{len(spend)} soundbites are not fetched: run tools/soundbites.py fetch {n} on the laptop, then align again (python3 tools/stage.py audio {n}): ' + ', '.join(spend[:6]))
         cues = json.load(open(f'out/ep{n}-cues.json'))['cues']
         if any(e.get('kind') == 'riser' for c in cues for e in c.get('events', [])): bad.append('a scene declares a riser sound (banned)')
         frames = [c['keyframe'] for c in cues]
         pathlib.Path('out/probe-frames.txt').write_text('\n'.join(map(str, frames)))
+    if not DRY and n != '000' and not (d / 'episode.json').exists():   # motion-design quota (DIRECTOR-NOTES 62): technique scenes in >= 3 chapters, and in chapter 1
+        sc = json.load(open(f'out/ep{n}-scenes.json'))
+        sc = sc['scenes'] if isinstance(sc, dict) and 'scenes' in sc else sc
+        order = []
+        for x in sc:
+            if x.get('chapter') not in order: order.append(x.get('chapter'))
+        tech = [c for c in order if any(x.get('chapter') == c and x.get('template') == 'component' for x in sc)]
+        print('motion design (technique scenes) in chapters:', ', '.join(tech) or 'NONE')
+        if len(tech) < 3: bad.append(f'motion-design quota: technique scenes (canvas/map/parallax) in only {len(tech)} chapter(s), need at least 3 (DIRECTOR-NOTES 62)')
+        if not any(c in tech for c in order[:2]): bad.append('motion-design quota: the first chapter has no technique scene (DIRECTOR-NOTES 62)')
     sh(NPX, 'remotion', 'bundle', 'src/index.ts', '--out-dir=out/_bundle', '--log=error')
     sh(NPX, 'tsx', 'tools/probe.ts', 'out/probe-frames.txt', f'EP{n}')
     if not DRY and pathlib.Path('out/probe-report.json').exists() and json.load(open('out/probe-report.json')): bad.append('probe.ts found clipped or overlapping text (out/probe-report.json)')
@@ -138,13 +156,20 @@ def stage_ship(n):
     need(f'out/ep{n}/master.wav', f'run: python3 tools/stage.py remix {n}')
     print('NOTE: a full render takes a long time. The owner approved it, so go.')
     sh(PY, 'tools/render_segments.py', '--ep', n, '--comp', f'EP{n}', '--cues', f'out/ep{n}-cues.json', '--scenes-json', f'out/ep{n}-scenes.json', '--audio', f'out/ep{n}/master.wav', '--out', f'out/ep{n}/EP{n}.mp4')
+    # re-mux the audio peak-safe: the default AAC encode overshoots ~3 dB on bright SFX; 320k + 18 kHz cutoff stays under -1.5 dBTP
+    tmp = f'out/ep{n}/EP{n}-mux.mp4'
+    sh('ffmpeg', '-v', 'error', '-y', '-i', f'out/ep{n}/EP{n}.mp4', '-i', f'out/ep{n}/master.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+       '-c:a', 'aac', '-b:a', '320k', '-cutoff', '18000', '-movflags', '+faststart', '-shortest', tmp)
+    if not DRY: os.replace(tmp, f'out/ep{n}/EP{n}.mp4')
     sj = pathlib.Path(f'out/ep{n}/shorts.json')
     for s in (json.load(open(sj)) if sj.exists() else []):
         pathlib.Path(s['out']).parent.mkdir(parents=True, exist_ok=True)
         sil = s['out'].replace('.mp4', '-silent.mp4')
         sh(NPX, 'remotion', 'render', 'src/index.ts', s['comp'], sil, '--muted', '--crf=20', '--log=error')
-        sh('ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', s['wav'], '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', s['out'])
+        sh('ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', s['wav'], '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-cutoff', '18000', '-shortest', s['out'])
     print(f'\nDONE: out/ep{n}/EP{n}.mp4')
+    # DIRECTOR-NOTES 64: SEO is finished the moment the render exists (keyword file names, SRT, chapter times, checklist)
+    if not DRY: sh(PY, 'tools/finish_seo.py', n, '--write', check=False)
 
 
 if __name__ == '__main__':

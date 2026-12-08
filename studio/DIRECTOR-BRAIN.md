@@ -17,12 +17,13 @@ Ignore filler. If a beat has no picture-word, it is a *bridge*: give it a suppor
 `director/lexicon.json` holds the words and, for each, the answer to *"what would a person SEE in real life?"* — extend it when a script adds new things.
 
 ## 2. Choosing the visual (priority, first match wins)
+0. **REAL PICTURE FIRST FOR PEOPLE** (Note 24): a named person → their real free-licence photo (photo card + name tape + credit). Places and objects stay drawn for now.
 1. **Physical action** (buy, open, plug in, ship, vanish, shut) → draw the action in steps: object → action → result, one step per narrated phrase. (Note 9c)
 2. **People linked to companies/money/who-introduced-whom** → ONE connected entity map that grows; same entity, same place, typed links. (Note 2)
 3. **Document / leak / headline** → show the real document or clip, highlight the quoted line, stamp the status (UNCONFIRMED, DENIED).
 4. **Price / count / size** → a real chart or object-based number (bars, servers, dots), never a lone number. (Note 1)
 5. **Place** → map or building with a pin; route line if something travels.
-6. **Person** → real photo if we have it, else a named silhouette; hedge allegations on screen ("ACCORDING TO REPORTS").
+6. **Person** → real photo (fetch it; mandatory when one exists). Silhouette only for an unnamed group, or as suspense before the name is spoken (`suspense: true`, label ILLUSTRATION), then the photo on the naming line. Hedge allegations on screen ("ACCORDING TO REPORTS").
 7. **Date** → slim ribbon on the scene, not a full-screen card.
 8. **Title card** → only for a real punchline (≤4 words, a turn in the story, a question). Everything else needs a picture.
 An icon alone is the weakest visual: use it as a supporting element beside a real object, never as the scene.
@@ -49,7 +50,7 @@ Rhythm: alternate long holds (4–6 s: a map, a chart, a document) with quick cu
 Same entity = same colour, same place, same label across scenes. A prop drawn in scene N (the chip) is the same object in scene N+1. Camera moves go in one direction per idea.
 
 ## 6. Accuracy (never trade this for a nicer picture)
-Allegations get "ACCORDING TO REPORTS" / "UNCONFIRMED". Never show an unproven claim as a fact. Never invent a photo, post or document; if the real one is not available, use a clearly drawn stand-in labelled "ILLUSTRATION". Facts found after the voice was recorded go in as on-screen callouts with a source. Balanced framing, not US-favouring.
+Allegations get "ACCORDING TO REPORTS" / "UNCONFIRMED". Never show an unproven claim as a fact. Never invent a photo, post or document; for a person use their real photo; the "ILLUSTRATION" silhouette is reserved for suspense before a name is spoken (Note 24). Facts found after the voice was recorded go in as on-screen callouts with a source. Balanced framing, not US-favouring.
 
 ## 7. Audio hooks
 Every drawn action declares sound events (tick, ping, whoosh, slam, paper...) with a parameter `f` for tick/ping. Clean impacts on reveals; no risers; bed never static.

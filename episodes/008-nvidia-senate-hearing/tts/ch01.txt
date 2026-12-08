@@ -1,0 +1,11 @@
+For most of its early history, NVIDIA was known for graphics cards. The technology that made computer games look more realistic. But then artificial intelligence changed everything. The same parallel-processing technology that helped render video games became essential for training advanced AI models.
+
+Suddenly, NVIDIA was no longer just selling components to gamers. It was supplying the computing infrastructure behind the modern AI industry. Its chips became critical to data centers, cloud companies, research laboratories, and some of the largest technology businesses on Earth. And that created a problem Washington could not ignore.
+
+The most advanced AI chips were no longer ordinary commercial products. They were strategic assets. The United States wanted to maintain an advantage over China in advanced computing. Export restrictions were introduced to limit China's access to certain high-performance semiconductor technologies.
+
+The objective was straightforward. Prevent restricted technology from strengthening China's advanced AI and military capabilities. But controlling the movement of technology across international supply chains is not straightforward. A chip can be manufactured in one country.
+
+Sold to a customer in another. Installed in a data center somewhere else. And eventually end up somewhere its original seller never intended. That is the problem Washington was trying to solve.
+
+And NVIDIA was right in the middle of it. By December 2026, questions about the company's export controls had become questions about American national security. And Jensen Huang was no longer simply answering questions about a technology business. He was being asked to explain how that business operated inside a geopolitical conflict.

@@ -28,7 +28,7 @@ MAX_TITLE_SHARE = 0.10     # title cards as share of runtime (punchlines only)
 MAX_STATIC_TITLE_S = 3.0   # a title card longer than this is a dry screen
 MAX_FIRST_REVEAL_S = 0.7   # a scene must show its first real picture within this many seconds (no empty starts)
 MAX_SAME_TEMPLATE_RUN = 2  # consecutive scenes of the same template
-CONTINUOUS = {'recipe', 'entities', 'chart'}   # one idea built across several scenes (same place on screen), allowed to repeat
+CONTINUOUS = {'recipe', 'entities', 'chart', 'component'}   # 'component' = hand-built technique scenes (canvas, map, parallax): each is a different picture, so a run of them is not repetition (owner, Dec 3, 2026)
 TEXTISH = {'title', 'cards', 'split', 'stat', 'icon'}     # no real objects / action on screen
 PRIORITY = {'action': 0, 'object': 1, 'document': 2, 'person': 3, 'place': 4, 'money': 5, 'org': 6, 'concept': 7, 'date': 8}
 VISUAL_CATS = {'action', 'object', 'document'}            # these MUST be drawn, never only written
@@ -41,6 +41,7 @@ def load_lines(narr_path):
         if m:
             chapter, started = f'{int(m.group(1)):02d} / {m.group(2)}', True
             continue
+        if started and s and re.match(r'^\[SOUNDBITE\s+[\w-]+\s*\]$', s, re.I): continue   # a real person's clip, not a narration line (tools/soundbites.py)
         if started and s:
             s = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()   # TTS tags (<short pause>) are not words
             if s: out.append({'chapter': chapter, 'text': s})
@@ -190,6 +191,20 @@ def load_custom(custom_dir, folder):
         out[m.group(1)] = {'evidence': (ev.group(1).replace('\\\\', '\\') if ev else ''), 'describes': ds.group(1) if ds else '', 'src': blob}
     return out
 
+def load_plan(path):
+    """Stage 1 custom-prop PLAN (episodes/NNN-slug/custom-props.md): rows `| epNNN.slug | evidence regex | what it draws |`.
+    Lets the stage-1 gate check evidence words for props that are planned but not coded yet (they are coded in stage 3)."""
+    out = {}
+    p = pathlib.Path(path)
+    if not p.is_file(): return out
+    for raw in p.read_text(encoding='utf-8').splitlines():
+        cells = [c.strip() for c in re.split(r'(?<!\\)\|', raw.strip())]
+        if len(cells) < 4 or cells[0] != '': continue
+        m = re.match(r'^`?([a-z0-9]+\.[a-z0-9-]+)`?$', cells[1])
+        ev = cells[2].strip('`').replace('\\|', '|')
+        if m and ev and not ev.lower().startswith('evidence'): out[m.group(1)] = {'evidence': ev, 'describes': cells[3], 'src': ''}
+    return out
+
 def custom_quality(cid, c):
     """Static check that a custom prop really has draw-on strokes, depth, overshoot and sound events (rule 1)."""
     src = c['src']; miss = []
@@ -200,9 +215,27 @@ def custom_quality(cid, c):
     if re.search(r"kind:\s*'riser'", src): miss.append('NO risers allowed')
     return miss
 
+# FLEXIBLE PROPS (owner, Dec 3, 2026): a prop may stay on screen when its evidence words were said in this line OR in the
+# previous CARRY lines of the same chapter (a thing that was just named can keep its picture), and a shot-list entry may give a
+# `WHY:` line to justify a prop the words do not cover (the reason is kept in the file). Applies to R-REUSE only; R-NOCUSTOM
+# (a named physical thing needs its prop) is unchanged. EP 003 has no item list, so it is not affected.
+CARRY = 4
+
+def carry_text(analysis, i):
+    """The narration of line i plus up to CARRY earlier lines of the same chapter."""
+    by = {a['line']: a for a in analysis}
+    cur = by.get(i)
+    if cur is None: return ''
+    out = [cur['text']]
+    for j in range(i - 1, max(-1, i - 1 - CARRY), -1):
+        a = by.get(j)
+        if a is None or a.get('chapter') != cur.get('chapter'): break
+        out.append(a['text'])
+    return ' '.join(out)
+
 def line_text(analysis, cue):
     ln = cue.get('line')
-    base = next((a['text'] for a in analysis if a['line'] == ln), '') if ln is not None and ln >= 0 else ''
+    base = carry_text(analysis, ln) if ln is not None and ln >= 0 else ''
     return f"{base} {cue.get('caption', '')}".strip()
 
 def item_evidence(it, rules):
@@ -215,7 +248,7 @@ def item_evidence(it, rules):
         return f"building:{k}", R['by_kind'].get(k, R['by_kind']['office']), 'generic'
     if it['p'] == 'card':
         if it.get('kind') in ('photo', 'person'):
-            toks = [t for t in re.findall(r"[A-Za-z]{3,}", it.get('name') or '')]
+            toks = [t for t in re.findall(r"[^\W\d_]{2,}", it.get('name') or '')]   # 2+ letters so short names (XI) and diacritics (Šefčovič) count
             return f"card:{it.get('name')}", ('|'.join(re.escape(t) for t in toks) if toks else None), 'name'
         if it.get('kind') == 'building':
             k = it.get('text') or 'office'
@@ -235,10 +268,21 @@ def check_items(cues, analysis, rules, custom):
         text = line_text(analysis, c)
         for it in items:
             name, ev, role = item_evidence(it, rules)
-            if ev and not ev_match(ev, text):
+            if ev and not c.get('why') and not ev_match(ev, text):   # `why` on a scene (Dec 3, 2026): the owner's flexible-props rule, reason kept in the scene data
                 what = 'custom prop' if role == 'custom' else 'name card' if role == 'name' else 'generic prop'
                 issues.append({'rule': 'R-REUSE', 'at': round(c['start'], 1), 'line': c.get('line'),
                                'msg': f"{what} '{name}' is on screen but the narration never says {ev.split('|')[:5]}. Build a custom prop for what the line really names, or remove it"})
+            # REAL PICTURE FIRST (DIRECTOR-NOTES 24): a named person is a photo card, never a silhouette; ILLUSTRATION only as suspense
+            sil = it['p'] == 'person' or (it['p'] == 'card' and it.get('kind') == 'person')
+            words = ' '.join(str(it.get(k) or '') for k in ('name', 'role', 'label'))
+            if not it.get('suspense'):
+                if re.search(r'\bILLUSTRATION\b', words, re.I):
+                    issues.append({'rule': 'R-REALPIC', 'at': round(c['start'], 1), 'line': c.get('line'),
+                                   'msg': f"'{it.get('name')}' is labelled ILLUSTRATION: that label is only for suspense before a name is spoken (set suspense: true), otherwise show the real photo or a plain role"})
+                toks = re.findall(r"[A-Za-z]{3,}", it.get('name') or '')
+                if sil and len(toks) >= 2 and all(re.search(r'\b' + t.capitalize() + r'\b', text) for t in toks):
+                    issues.append({'rule': 'R-REALPIC', 'at': round(c['start'], 1), 'line': c.get('line'),
+                                   'msg': f"named person '{it.get('name')}' is a silhouette: real picture first. Fetch the photo (assets-todo.md) and use card kind 'photo'"})
         # custom-demand words in this line must be drawn by a custom prop (checked once per line, on its first scene)
     seen = set()
     by_line = collections.defaultdict(list)
@@ -247,8 +291,10 @@ def check_items(cues, analysis, rules, custom):
         need = sorted({(slug, w.lower()) for b in a['beats'] for slug, w in b.get('custom_needed', [])})
         if not need: continue
         scenes = by_line.get(a['line'], [])
-        if not scenes or not any('items' in c for c in scenes): continue
-        have = [it['custom'] for c in scenes for it in (c.get('items') or []) if it.get('custom')]
+        if not scenes or not any('items' in c for c in scenes) or any(c.get('cleanVideo') for c in scenes): continue
+        # flexible props: a custom prop drawn in the previous CARRY lines of the same chapter also covers this line
+        near = [c for ln in range(a['line'] - CARRY, a['line']) for c in by_line.get(ln, []) if c.get('chapter') == scenes[0].get('chapter')]
+        have = [it['custom'] for c in scenes + near for it in (c.get('items') or []) if it.get('custom')]
         for slug, word in need:
             if not any(ev_match(h['evidence'], word) for h in have) and (slug, a['line']) not in seen:
                 seen.add((slug, a['line']))
@@ -268,14 +314,16 @@ def parse_shotlist(path):
         m = re.match(r'^#{2,4}\s*L(\d+)\b', raw.strip())
         if m: cur = blocks.setdefault(int(m.group(1)), {}); key = None; continue
         if cur is None: continue
-        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT)\s*:\s*(.*)$', raw, re.I)
+        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT|WHY)\s*:\s*(.*)$', raw, re.I)
         if m: key = m.group(1).upper(); cur[key] = m.group(2).strip(); continue
         if key and raw.startswith('  ') and raw.strip(): cur[key] += ' ' + raw.strip()
     return blocks
 
 PROP_TOKEN = re.compile(r'([A-Za-z0-9._:-]+)\s*\[\s*(built|partial|missing|new|custom)\b\s*([A-Za-z0-9._-]+)?\s*\]', re.I)
 
-def check_shotlist(path, lines, lex, props, rules, custom):
+def check_shotlist(path, lines, lex, props, rules, custom, planned=None):
+    planned = planned or {}
+    lines_a = [{'line': k, 'chapter': l.get('chapter'), 'text': l['text']} for k, l in enumerate(lines)]
     issues = []; blocks = parse_shotlist(path)
     P = props['props']; compose = rules['compose']
     allege = re.compile(rules['allegation_re'], re.I); hedge = re.compile(rules['hedge_re'], re.I); onscreen = re.compile(rules['on_screen_hedge_re'])
@@ -286,28 +334,31 @@ def check_shotlist(path, lines, lex, props, rules, custom):
         if not b.get('SEE') or not b.get('PROP'):
             issues.append({'rule': 'R-SHOT-INCOMPLETE', 'line': i, 'msg': 'entry needs SEE: and PROP:'}); continue
         used_custom = []
+        ctx = carry_text(lines_a, i) if lines_a else text
+        why = bool(b.get('WHY'))
         for name, status, cid in PROP_TOKEN.findall(b['PROP']):
             status = status.lower(); base = name.split(':')[0]
             if status in ('custom', 'new'):
                 if status == 'new' and not cid: cid = None
+                known = custom.get(cid) or planned.get(cid) if cid else None
                 if not cid or cid not in custom:
                     issues.append({'rule': 'R-CUSTOM-MISSING', 'line': i, 'msg': f"PROP '{name}' is a custom prop ('{cid}') but it is not coded in src/props/custom/ yet (render stage must build it)"})
-                else:
+                if known:
                     used_custom.append(cid)
-                    if custom[cid]['evidence'] and not ev_match(custom[cid]['evidence'], text):
-                        issues.append({'rule': 'R-REUSE', 'line': i, 'msg': f"custom prop {cid} is planned but the line never says {custom[cid]['evidence'].split('|')[:5]}"})
+                    if known['evidence'] and not why and not ev_match(known['evidence'], ctx):
+                        issues.append({'rule': 'R-REUSE', 'line': i, 'msg': f"custom prop {cid} is planned but the line never says {known['evidence'].split('|')[:5]}"})
                 continue
             R = compose.get(base)
             if R and R['role'] == 'generic':
                 ev = R.get('evidence')
                 if base == 'building':
                     k = name.split(':')[1] if ':' in name else 'office'; ev = R_by_kind(rules, k)
-                if ev and not ev_match(ev, text):
+                if ev and not why and not ev_match(ev, ctx):
                     issues.append({'rule': 'R-REUSE', 'line': i, 'msg': f"PROP '{name}' is lazy reuse: the line never says {ev.split('|')[:5]}. Build a custom prop for what it really names"})
             elif not R and base not in P and base not in {'map', 'timeline', 'chart', 'photos', 'headline', 'document', 'tweet', 'newspaper', 'entity-map', 'entities'}:
                 issues.append({'rule': 'R-SHOT-INCOMPLETE', 'line': i, 'msg': f"PROP '{name}' is unknown (not in props.json, reuse-rules.json or templates)"})
         for h in find_hits(text, lex):
-            if h.get('custom') and not any(ev_match(custom[c]['evidence'], h['word']) for c in used_custom):
+            if h.get('custom') and not any(ev_match((custom.get(c) or planned[c])['evidence'], h['word']) for c in used_custom):
                 issues.append({'rule': 'R-NOCUSTOM', 'line': i, 'msg': f"line names '{h['word']}' ({h['custom']}): PROP must include a [CUSTOM epNNN.{h['custom']}] prop that draws it"})
         if allege.search(text):
             if not hedge.search(text):
@@ -373,8 +424,18 @@ def main():
     if a.cues:
         cues = json.load(open(a.cues))['cues']
         issues, stats = validate(cues, analysis, rules, custom)
+    # SOUNDBITES (DIRECTOR-NOTES 45): free licence, no network upload, 2-10 s, exact words for subtitles, max 10, never back to back
+    try:
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location('soundbites', pathlib.Path(__file__).resolve().parent / 'soundbites.py'); SB = _iu.module_from_spec(_sp); _sp.loader.exec_module(SB)
+        _marks = SB.markers(pathlib.Path(a.narration).read_text(encoding='utf-8'))
+        if _marks:
+            _todo = pathlib.Path(a.narration).parent / 'assets-todo.md'
+            _E, _ = SB.check_rows(_marks, SB.table(_todo.read_text(encoding='utf-8') if _todo.exists() else ''))
+            issues += [{'rule': 'R-SOUNDBITE', 'at': 0, 'msg': e} for e in _E]
+    except FileNotFoundError: pass
     if a.shotlist:
-        issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom)
+        issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom, load_plan(pathlib.Path(a.shotlist).parent / 'custom-props.md'))
     demand = prop_demand(analysis, props)
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump({'stats': stats, 'issues': issues, 'prop_demand': demand, 'custom_props': {k: {'evidence': v['evidence'], 'describes': v['describes']} for k, v in custom.items()}, 'lines': analysis}, open(a.out, 'w'), indent=1)

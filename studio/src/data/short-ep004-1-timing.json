@@ -1,0 +1,58 @@
+[
+ {
+  "text": "In May twenty twenty-five, one missing magnet stopped a Ford factory in Chicago for about a week.",
+  "start": 0.0,
+  "speechEnd": 6.26,
+  "next": 7.44,
+  "conf": 0.83
+ },
+ {
+  "text": "Now two deadlines are coming, nine days apart.",
+  "start": 7.44,
+  "speechEnd": 10.54,
+  "next": 11.64,
+  "conf": 1.0
+ },
+ {
+  "text": "On January first, a U.S. rule bars defense contractors from delivering magnets made with Chinese rare earths.",
+  "start": 11.64,
+  "speechEnd": 18.82,
+  "next": 19.24,
+  "conf": 0.88
+ },
+ {
+  "text": "Nine days later, China's pause on its tougher export controls runs out.",
+  "start": 19.24,
+  "speechEnd": 23.86,
+  "next": 25.06,
+  "conf": 1.0
+ },
+ {
+  "text": "Washington is turning away the one supplier it can't yet replace, just as Beijing gets its hand back on the switch.",
+  "start": 25.06,
+  "speechEnd": 31.98,
+  "next": 33.5,
+  "conf": 1.0
+ },
+ {
+  "text": "Trump and Xi are both expected at the G20 in Miami on December fourteenth.",
+  "start": 33.5,
+  "speechEnd": 36.64,
+  "next": 38.86,
+  "conf": 0.93
+ },
+ {
+  "text": "Here's what to watch.",
+  "start": 38.86,
+  "speechEnd": 39.56,
+  "next": 40.42,
+  "conf": 0.5
+ },
+ {
+  "text": "When you depend on one supplier, the calendar decides who blinks first.",
+  "start": 40.42,
+  "speechEnd": 44.58,
+  "next": 45.62,
+  "conf": 1.0
+ }
+]

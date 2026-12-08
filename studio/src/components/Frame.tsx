@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT_BODY, FONT_HEAD, FONT_MONO, MOODS} from '../theme';
 import type {Scene} from '../types';
+import {Backdrop} from './Backdrops';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -24,9 +25,9 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
   const m = MOODS[scene.mood];
 
   // slow camera push-in: the screen is never fully still
-  const push = interpolate(f, [0, durationInFrames], [1, 1.045]);
+  const push = scene.smooth ? 1 : interpolate(f, [0, durationInFrames], [1, 1.045]);
   // quick punch-in on every cut
-  const punch = spring({frame: f, fps, config: {damping: 18, mass: 0.5}});
+  const punch = scene.smooth ? 1 : spring({frame: f, fps, config: {damping: 18, mass: 0.5}});
   const flash = prevMood && prevMood !== scene.mood ? interpolate(f, [0, 4], [0.85, 0], clamp) : 0;
   const progress = (startFrame + f) / totalFrames;
   // impact shake on big reveals and on the cut into a crimson scene
@@ -36,14 +37,18 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
 
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 60% 55%, ${m.bg} 0%, ${m.bg2} 100%)`, overflow: 'hidden'}}>
-      {/* faint grid */}
-      <AbsoluteFill style={{
-        backgroundImage: `linear-gradient(${m.line} 2px, transparent 2px), linear-gradient(90deg, ${m.line} 2px, transparent 2px)`,
-        backgroundSize: '80px 80px', transform: `scale(${push})`,
-      }} />
+      {/* opt-in backdrop (newer episodes); without one: the classic faint grid, unchanged */}
+      {scene.backdrop ? (
+        <AbsoluteFill style={{transform: `scale(${push})`}}><Backdrop kind={scene.backdrop} env={scene.env} mood={scene.mood} f={startFrame + f} footage={scene.footage} ep={scene.ep} cleanVideo={scene.cleanVideo} fit={scene.footageFit} rate={scene.footageRate} /></AbsoluteFill>
+      ) : (
+        <AbsoluteFill style={{
+          backgroundImage: `linear-gradient(${m.line} 2px, transparent 2px), linear-gradient(90deg, ${m.line} 2px, transparent 2px)`,
+          backgroundSize: '80px 80px', transform: `scale(${push})`,
+        }} />
+      )}
 
       {/* main visual */}
-      <AbsoluteFill style={{transform: `translate(${dx}px, ${dy}px) scale(${push * interpolate(punch, [0, 1], [1.08, 1])})`, opacity: interpolate(f, [0, 3], [0, 1], clamp)}}>
+      <AbsoluteFill style={{transform: `translate(${dx}px, ${dy}px) scale(${push * interpolate(punch, [0, 1], [1.08, 1])})`, opacity: scene.smooth ? 1 : interpolate(f, [0, 3], [0, 1], clamp)}}>
         {children}
       </AbsoluteFill>
 
@@ -57,7 +62,9 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
       </div>
 
       {/* headline */}
-      {scene.title && <Headline text={scene.title} sub={scene.sub} fg={m.fg} muted={m.muted} v={v} />}
+      {scene.title && scene.titleSize !== 'none' && (scene.titleSize === 'small'
+        ? <Kicker text={scene.title} fg={m.fg} v={v} />
+        : <Headline text={scene.title} sub={scene.sub} fg={m.fg} muted={m.muted} v={v} />)}
 
       {/* source line */}
       {scene.source && (
@@ -67,7 +74,7 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
         </div>
       )}
 
-      <Captions scene={scene} v={v} />
+      {scene.captions !== false && <Captions scene={scene} v={v} />}
 
       {/* progress bar */}
       <div style={{position: 'absolute', left: 64, right: 64, ...(v ? {top: 140} : {bottom: 36}), height: 4, background: m.line}}>
@@ -77,15 +84,15 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
       {annotate && scene.note && <Note text={scene.note} />}
 
       {/* real surfaces: scuffed concrete on dark scenes, paper fibre on cream scenes (CC0 textures from the Remotion kit) */}
-      {scene.mood === 'facts' ? (
+      {scene.cleanVideo ? null : scene.mood === 'facts' ? (
         <AbsoluteFill style={{backgroundImage: `url(${staticFile('tex/fibre.jpg')})`, backgroundSize: 'cover', mixBlendMode: 'multiply', opacity: 0.05, pointerEvents: 'none'}} />
       ) : (
         <AbsoluteFill style={{backgroundImage: `url(${staticFile('tex/concrete.jpg')})`, backgroundSize: '960px 960px', mixBlendMode: scene.mood === 'danger' ? 'multiply' : 'screen',
           opacity: scene.mood === 'danger' ? 0.42 : 0.14, pointerEvents: 'none', transform: `scale(${push})`}} />
       )}
       {/* cinematic finish: flickering film grain (8 real grain frames), vignette, light leak at chapter changes */}
-      <AbsoluteFill style={{backgroundImage: `url(${staticFile(`tex/g${(Math.floor((startFrame + f) / 2)) % 8}.jpg`)})`, backgroundSize: 'cover',
-        mixBlendMode: 'overlay', opacity: 0.34, pointerEvents: 'none'}} />
+      {!scene.cleanVideo && <AbsoluteFill style={{backgroundImage: `url(${staticFile(`tex/g${(Math.floor((startFrame + f) / 2)) % 8}.jpg`)})`, backgroundSize: 'cover',
+        mixBlendMode: 'overlay', opacity: 0.34, pointerEvents: 'none'}} />}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,' + (scene.mood === 'facts' ? '0.2' : '0.5') + ') 100%)', pointerEvents: 'none'}} />
       {chapterStart && (
         <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen', opacity: interpolate(f, [0, 8, 26], [0, 0.55, 0], clamp),
@@ -94,6 +101,21 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
       )}
       <AbsoluteFill style={{background: C.white, opacity: flash, pointerEvents: 'none'}} />
     </AbsoluteFill>
+  );
+};
+
+// Small kicker label (owner, Dec 7, 2026; DIRECTOR-NOTES 68): the big two-line headline crowded the screen.
+// A crimson tick plus one short line (2-4 words), so the picture carries the scene.
+const Kicker: React.FC<{text: string; fg: string; v: boolean}> = ({text, fg, v}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const s = spring({frame: f - 2, fps, config: {damping: 18}});
+  return (
+    <div style={{position: 'absolute', top: v ? 190 : 96, left: 64, maxWidth: v ? 900 : 900, display: 'flex', alignItems: 'center', gap: 14,
+      opacity: s, transform: `translateX(${(1 - s) * -24}px)`}}>
+      <div style={{width: 6, height: v ? 44 : 38, background: C.crimson}} />
+      <div style={{fontFamily: FONT_HEAD, fontSize: v ? 48 : 42, lineHeight: 1, letterSpacing: 1, color: fg, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{text}</div>
+    </div>
   );
 };
 

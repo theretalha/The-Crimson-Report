@@ -1,0 +1,488 @@
+[
+ {
+  "text": "On November thirtieth, Europe's trade ministers got on a video call with Washington and told it to back off a Dutch machine.",
+  "start": 0.0,
+  "speechEnd": 6.788,
+  "next": 7.67
+ },
+ {
+  "text": "The man on the other end was U.S. Trade Representative Jamieson Greer.",
+  "start": 7.67,
+  "speechEnd": 13.776,
+  "next": 14.242
+ },
+ {
+  "text": "EU trade chief Maroš Šefčovič put it in one line. \"Controls between allies must be agreed, not imposed.\"",
+  "start": 14.242,
+  "speechEnd": 19.741,
+  "next": 20.632
+ },
+ {
+  "text": "Here's the strange part. The machine they were fighting over is already banned from China.",
+  "start": 20.632,
+  "speechEnd": 26.485,
+  "next": 27.308
+ },
+ {
+  "text": "So why is Washington still chasing it?",
+  "start": 27.308,
+  "speechEnd": 29.286,
+  "next": 31.135
+ },
+ {
+  "text": "Four days earlier, in The Hague, Dutch Trade Minister Sjoerd Sjoerdsma stood up in parliament.",
+  "start": 31.135,
+  "speechEnd": 36.058,
+  "next": 36.697
+ },
+ {
+  "text": "He said America is not the boss of Veldhoven.",
+  "start": 36.697,
+  "speechEnd": 39.203,
+  "next": 40.434
+ },
+ {
+  "text": "Veldhoven is a small Dutch town. It's where ASML builds the machines that print the world's most advanced chips.",
+  "start": 40.434,
+  "speechEnd": 46.393,
+  "next": 47.446
+ },
+ {
+  "text": "And a bill in the U.S. Congress, the MATCH Act, could force ASML to stop servicing its machines inside China within a hundred fifty days.",
+  "start": 47.446,
+  "speechEnd": 55.574,
+  "next": 56.377
+ },
+ {
+  "text": "To see why a quiet Dutch town started a fight between allies, we need to open the machine.",
+  "start": 56.377,
+  "speechEnd": 62.424,
+  "next": 63.39
+ },
+ {
+  "text": "Inside ASML's cleanroom stands the EUV scanner, a machine about the size of a city bus.",
+  "start": 63.39,
+  "speechEnd": 69.41,
+  "next": 70.43
+ },
+ {
+  "text": "Its job sounds simple. Print circuits onto a silicon wafer with light.",
+  "start": 70.43,
+  "speechEnd": 75.59,
+  "next": 76.61
+ },
+ {
+  "text": "The way it makes that light is not simple at all.",
+  "start": 76.61,
+  "speechEnd": 79.57,
+  "next": 80.25
+ },
+ {
+  "text": "A nozzle fires fifty thousand droplets of molten tin every second.",
+  "start": 80.25,
+  "speechEnd": 84.75,
+  "next": 85.91
+ },
+ {
+  "text": "A laser hits each droplet, turning the tin into plasma far hotter than the surface of the sun.",
+  "start": 85.91,
+  "speechEnd": 91.83,
+  "next": 93.13
+ },
+ {
+  "text": "That plasma glows at thirteen point five nanometers, a light so short that ordinary glass lenses would swallow it.",
+  "start": 93.13,
+  "speechEnd": 100.15,
+  "next": 100.59
+ },
+ {
+  "text": "So mirrors from Germany's Carl Zeiss bounce it onto the wafer instead.",
+  "start": 100.59,
+  "speechEnd": 104.35,
+  "next": 105.45
+ },
+ {
+  "text": "The newest versions, called High-NA, cost an estimated three hundred fifty to four hundred million dollars each. Only ASML makes them.",
+  "start": 105.45,
+  "speechEnd": 114.59,
+  "next": 115.37
+ },
+ {
+  "text": "Now look closer at where that light comes from.",
+  "start": 115.37,
+  "speechEnd": 117.57,
+  "next": 118.01
+ },
+ {
+  "text": "In 2013, ASML bought a San Diego company called Cymer. Cymer builds the light source.",
+  "start": 118.01,
+  "speechEnd": 124.05,
+  "next": 124.83
+ },
+ {
+  "text": "That American part is why Washington says its export rules reach inside a Dutch machine.",
+  "start": 124.83,
+  "speechEnd": 130.07,
+  "next": 130.99
+ },
+ {
+  "text": "Since 2019, those EUV machines have been kept out of China.",
+  "start": 130.99,
+  "speechEnd": 134.65,
+  "next": 135.49
+ },
+ {
+  "text": "So if China can't buy the best machine, how is it still making advanced chips?",
+  "start": 135.49,
+  "speechEnd": 139.81,
+  "next": 141.05
+ },
+ {
+  "text": "It uses an older machine, and water.",
+  "start": 141.05,
+  "speechEnd": 143.79,
+  "next": 144.45
+ },
+ {
+  "text": "The older tool is called DUV immersion. It shines light through a thin layer of pure water onto the wafer.",
+  "start": 144.45,
+  "speechEnd": 151.41,
+  "next": 151.99
+ },
+ {
+  "text": "The water bends the light tighter, so the lines come out finer.",
+  "start": 151.99,
+  "speechEnd": 155.61,
+  "next": 157.07
+ },
+ {
+  "text": "To get down to seven nanometers, China's SMIC runs each wafer through the scanner several times.",
+  "start": 157.07,
+  "speechEnd": 163.27,
+  "next": 163.95
+ },
+ {
+  "text": "Engineers call it multi-patterning. It's slower, it wastes material, and more chips come out broken.",
+  "start": 163.95,
+  "speechEnd": 170.17,
+  "next": 170.89
+ },
+ {
+  "text": "But it works.",
+  "start": 170.89,
+  "speechEnd": 172.09,
+  "next": 173.07
+ },
+ {
+  "text": "Before the Netherlands tightened DUV licences in 2023 and 2024, Chinese fabs bought a large fleet of these machines. Analysts say hundreds.",
+  "start": 173.07,
+  "speechEnd": 181.75,
+  "next": 182.69
+ },
+ {
+  "text": "So new shipments slowed, but the machines already inside China kept running.",
+  "start": 182.69,
+  "speechEnd": 187.29,
+  "next": 188.39
+ },
+ {
+  "text": "Here's the catch. These machines don't run on their own.",
+  "start": 188.39,
+  "speechEnd": 191.69,
+  "next": 191.69
+ },
+ {
+  "text": "Mirrors drift by nanometers. Laser parts wear out. The water stages need constant calibration and software updates.",
+  "start": 191.69,
+  "speechEnd": 200.15,
+  "next": 200.95
+ },
+ {
+  "text": "Most of that work comes from ASML's own field engineers and spare parts.",
+  "start": 200.95,
+  "speechEnd": 205.49,
+  "next": 206.27
+ },
+ {
+  "text": "Cut that off, and defects start to climb. Lines slow down.",
+  "start": 206.27,
+  "speechEnd": 210.89,
+  "next": 211.83
+ },
+ {
+  "text": "That's the wire the MATCH Act wants to cut.",
+  "start": 211.83,
+  "speechEnd": 214.23,
+  "next": 215.29
+ },
+ {
+  "text": "The MATCH Act reached Congress in April 2026.",
+  "start": 215.29,
+  "speechEnd": 218.35,
+  "next": 219.57
+ },
+ {
+  "text": "Representative Michael Baumgartner filed it in the House. Senator Pete Ricketts led the Senate version, with Democrats Andy Kim and Chuck Schumer on board.",
+  "start": 219.57,
+  "speechEnd": 227.37,
+  "next": 228.31
+ },
+ {
+  "text": "Ricketts said China gets around patchwork rules by using front companies.",
+  "start": 228.31,
+  "speechEnd": 232.73,
+  "next": 233.61
+ },
+ {
+  "text": "Baumgartner said the bill closes the back doors, together with allies.",
+  "start": 233.61,
+  "speechEnd": 237.57,
+  "next": 238.19
+ },
+ {
+  "text": "The bill names Chinese chipmakers, including SMIC, Huawei and the memory makers YMTC and CXMT.",
+  "start": 238.19,
+  "speechEnd": 245.45,
+  "next": 246.29
+ },
+ {
+  "text": "It goes after new DUV sales, and, in the versions reported this autumn, the servicing of machines already in China.",
+  "start": 246.29,
+  "speechEnd": 252.97,
+  "next": 253.99
+ },
+ {
+  "text": "Then comes the clock.",
+  "start": 253.99,
+  "speechEnd": 255.47,
+  "next": 256.41
+ },
+ {
+  "text": "The Netherlands and Japan would get a hundred fifty days to match the American rules.",
+  "start": 256.41,
+  "speechEnd": 260.11,
+  "next": 260.61
+ },
+ {
+  "text": "If they don't, Washington could apply its own export law to their companies directly.",
+  "start": 260.61,
+  "speechEnd": 264.79,
+  "next": 264.79
+ },
+ {
+  "text": "So the bill doesn't only hit ASML. Japan's toolmakers are on the same clock.",
+  "start": 264.79,
+  "speechEnd": 270.19,
+  "next": 271.37
+ },
+ {
+  "text": "In late November, lawmakers were reported to be weighing it for December's defense bill, the NDAA.",
+  "start": 271.37,
+  "speechEnd": 276.71,
+  "next": 277.41
+ },
+ {
+  "text": "That's what put Brussels on the video call.",
+  "start": 277.41,
+  "speechEnd": 279.05,
+  "next": 279.93
+ },
+ {
+  "text": "But to see why the Dutch minister took it so personally, look at ASML's books.",
+  "start": 279.93,
+  "speechEnd": 284.89,
+  "next": 285.91
+ },
+ {
+  "text": "ASML's 2025 annual report shows thirty-two point seven billion euros in sales.",
+  "start": 285.91,
+  "speechEnd": 291.79,
+  "next": 292.27
+ },
+ {
+  "text": "About thirty percent of that came from China.",
+  "start": 292.27,
+  "speechEnd": 294.49,
+  "next": 295.59
+ },
+ {
+  "text": "One line in that report matters more than the rest here. Installed base management.",
+  "start": 295.59,
+  "speechEnd": 300.59,
+  "next": 301.09
+ },
+ {
+  "text": "That's the servicing and the spare parts.",
+  "start": 301.09,
+  "speechEnd": 303.31,
+  "next": 303.65
+ },
+ {
+  "text": "It brought in eight point one nine billion euros in a single year.",
+  "start": 303.65,
+  "speechEnd": 307.41,
+  "next": 308.03
+ },
+ {
+  "text": "That matters because servicing is steady money. A machine sold once can be serviced for decades.",
+  "start": 308.03,
+  "speechEnd": 314.09,
+  "next": 316.27
+ },
+ {
+  "text": "JPMorgan modelled what the MATCH Act could do.",
+  "start": 316.27,
+  "speechEnd": 318.71,
+  "next": 319.01
+ },
+ {
+  "text": "In its downside case, up to half of ASML's China DUV servicing disappears, and 2028 revenue lands about ten percent below forecast.",
+  "start": 319.01,
+  "speechEnd": 328.51,
+  "next": 329.17
+ },
+ {
+  "text": "That's one bank's estimate. But it's a big number for a company Europe sees as its crown jewel.",
+  "start": 329.17,
+  "speechEnd": 334.91,
+  "next": 336.19
+ },
+ {
+  "text": "And the Dutch minister made clear it isn't only about money.",
+  "start": 336.19,
+  "speechEnd": 339.71,
+  "next": 339.71
+ },
+ {
+  "text": "He told parliament America feels a certain jealousy toward what the Netherlands and ASML have built.",
+  "start": 339.71,
+  "speechEnd": 345.71,
+  "next": 346.61
+ },
+ {
+  "text": "The deeper question is who gets to write Dutch law.",
+  "start": 346.61,
+  "speechEnd": 349.47,
+  "next": 350.4
+ },
+ {
+  "text": "So who's right? Take Washington's side first.",
+  "start": 350.4,
+  "speechEnd": 353.1,
+  "next": 354.16
+ },
+ {
+  "text": "American toolmakers already face strict China bans. Lawmakers say ASML and Japan's firms keep servicing where Americans can't.",
+  "start": 354.16,
+  "speechEnd": 361.47,
+  "next": 362.14
+ },
+ {
+  "text": "Lawmakers say every serviced DUV machine helps Beijing print seven-nanometer AI chips.",
+  "start": 362.14,
+  "speechEnd": 367.36,
+  "next": 368.68
+ },
+ {
+  "text": "Now Veldhoven's side.",
+  "start": 368.68,
+  "speechEnd": 370.06,
+  "next": 370.76
+ },
+ {
+  "text": "In late November, ASML's CEO Christophe Fouquet warned that pushing the curbs too far would backfire.",
+  "start": 370.76,
+  "speechEnd": 376.32,
+  "next": 376.78
+ },
+ {
+  "text": "He said it could push China to build its own tools two or three times faster.",
+  "start": 376.78,
+  "speechEnd": 380.8,
+  "next": 381.44
+ },
+ {
+  "text": "Chinese firms like SMEE are already testing homegrown scanners.",
+  "start": 381.44,
+  "speechEnd": 384.8,
+  "next": 385.96
+ },
+ {
+  "text": "There's a money argument too. Servicing pays for research, including the High-NA machines that Intel and TSMC are counting on.",
+  "start": 385.96,
+  "speechEnd": 392.78,
+  "next": 393.52
+ },
+ {
+  "text": "Europe has tools of its own if it decides to push back.",
+  "start": 393.52,
+  "speechEnd": 396.22,
+  "next": 396.6
+ },
+ {
+  "text": "The EU Blocking Statute can bar European companies from obeying foreign rules like this one.",
+  "start": 396.6,
+  "speechEnd": 401.36,
+  "next": 401.68
+ },
+ {
+  "text": "And the Anti-Coercion Instrument lets Brussels answer with tariffs or market limits.",
+  "start": 401.68,
+  "speechEnd": 406.08,
+  "next": 407.12
+ },
+ {
+  "text": "Officials have raised both. Nobody has pulled either trigger yet.",
+  "start": 407.12,
+  "speechEnd": 410.14,
+  "next": 411.44
+ },
+ {
+  "text": "Everything now turns on December's defense bill in Washington.",
+  "start": 411.44,
+  "speechEnd": 414.5,
+  "next": 415.24
+ },
+ {
+  "text": "One path: European and Japanese pressure keeps the MATCH Act out of it.",
+  "start": 415.24,
+  "speechEnd": 419.66,
+  "next": 420.16
+ },
+ {
+  "text": "On the call, Greer reportedly noted that the bill comes from Congress, and agreed to keep talking.",
+  "start": 420.16,
+  "speechEnd": 424.94,
+  "next": 425.74
+ },
+ {
+  "text": "Another path: it passes, and Veldhoven, Tokyo and Washington start a hundred-fifty-day countdown over spare parts.",
+  "start": 425.74,
+  "speechEnd": 432.48,
+  "next": 433.54
+ },
+ {
+  "text": "The third path is the sharpest. Brussels takes the Blocking Statute off the shelf, and a fight about China becomes a fight between allies.",
+  "start": 433.54,
+  "speechEnd": 441.24,
+  "next": 442.52
+ },
+ {
+  "text": "Whichever way it goes, one physical fact stays bolted to the floor of every Chinese cleanroom.",
+  "start": 442.52,
+  "speechEnd": 447.63,
+  "next": 448.9
+ },
+ {
+  "text": "Borders can stop new machines quickly.",
+  "start": 448.9,
+  "speechEnd": 450.48,
+  "next": 451.26
+ },
+ {
+  "text": "But whoever controls the wrench decides how long the old ones keep running.",
+  "start": 451.26,
+  "speechEnd": 454.32,
+  "next": 454.65
+ }
+]

@@ -329,6 +329,83 @@
    "re": "\\b(ten days|days later|eight months later|years?|months?|days?)\\b",
    "prop": "clock-calendar",
    "see": "calendar pages flipping to the day count"
+  },
+  {
+   "id": "price",
+   "cat": "object",
+   "re": "\\b(prices?|price floor|price tags?)\\b",
+   "prop": "stat-viz",
+   "see": "price tags hung on real jars or bars, never a lone number"
+  },
+  {
+   "id": "eu_ministers",
+   "cat": "person",
+   "re": "\\b(sjoerd sjoerdsma|sjoerdsma|maroš šefčovič|šefčovič|sefcovic|jamieson greer|greer|tom berendsen|berendsen|christophe fouquet|fouquet|pete ricketts|ricketts|michael baumgartner|baumgartner|andy kim|trade ministers?|lawmakers?|engineers?|trade lawyers?)\\b",
+   "prop": "portrait",
+   "see": "real photo card of the named person or silhouette role"
+  },
+  {
+   "id": "eu_places",
+   "cat": "place",
+   "re": "\\b(brussels|the hague|veldhoven|netherlands|dutch|europe|european|germany|japan|japanese|tokyo|san diego|arizona|taiwan|atlantic)\\b",
+   "prop": "map",
+   "see": "map or flag of the named city or country"
+  },
+  {
+   "id": "chip_orgs",
+   "cat": "org",
+   "re": "\\b(asml|smic|ymtc|cxmt|huawei|hua hong|tsmc|intel|tokyo electron|nikon|applied materials|lam research|kla|smee|yuliangsheng|jpmorgan)\\b",
+   "prop": "entity-map",
+   "see": "organization node or logo card on the dossier board"
+  },
+  {
+   "id": "eu_docs_props",
+   "cat": "object",
+   "re": "\\b(table|screen|microphone|cabinet|frame|nozzle|mirrors?|lasers?|lenses?|pen|wrench|shelf|border|file|filings?|annual report|press release|release|service contracts?|contracts?|tariffs?|euros?|percent)\\b",
+   "prop": "letter",
+   "see": "physical document, screen, or cleanroom hardware on stage"
+  },
+  {
+   "id": "ep006_people",
+   "cat": "person",
+   "re": "\\b(warren buffett|buffett|greg abel|abel|tim cook|benjamin graham|graham|charlie munger|munger|howard|his father|his children|shareholders|traders?|investors?|partners?|friend|barber|boy|janitor|student|inspectors|diners|cashier)\\b",
+   "prop": "portrait",
+   "see": "real photo card of the named person (R-REALPIC); unnamed people as figures"
+  },
+  {
+   "id": "ep006_places",
+   "cat": "place",
+   "re": "\\b(omaha|nebraska|new bedford|massachusetts|new york|columbia|harvard|maine|congress|neighborhood|sidewalk|grocery store|barbershop|arena|office|washington|ross\\'s steak house|steak house|sixth floor|new jersey|san francisco|wall street)\\b",
+   "prop": "map",
+   "see": "map pin or framed place card of the named place"
+  },
+  {
+   "id": "ep006_orgs",
+   "cat": "org",
+   "re": "\\b(berkshire hathaway|berkshire|geico|national indemnity|see's candies|coca-cola|apple|salomon(?: brothers)?|dexter shoe|dexter|forbes|fortune|gates foundation|giving pledge|cities service|s&p 500|business school|american express|goldman sachs|mcdonald\\'s|hbo|banks)\\b",
+   "prop": "entity-map",
+   "see": "organization card or logo node on the dossier board"
+  },
+  {
+   "id": "ep006_objects",
+   "cat": "object",
+   "re": "\\b(bottles?|six-pack|coke|newspapers?|papers|delivery routes?|bicycle|pinball machines?|machines|coins|cigar(?:-butt)?|puff|book|mill|looms|plants|factory|textile|candy|shoes?|house|tax return|tax rate|check|mail|offer|handshake|premiums|claims|policies|float|railroads|power companies|cash|blocks|seat|statement|estate|trust|gift|culture|questions|insurance|insurer|bids|auctions|train|door|tanks|salad oil|seawater|oil|green card|portfolio|biscuit|sausage patties|lunch|documentary|salary|dividend|order)\\b",
+   "prop": "letter",
+   "see": "the physical object the line names, drawn (custom prop where no built-in draws it)"
+  },
+  {
+   "id": "ep006_money",
+   "cat": "money",
+   "re": "\\b(dollars?|cents|nickel|quarter|percent|profit|gains?|earnings|trillion)\\b",
+   "prop": "stat-viz",
+   "see": "chart, counter or split comparison of the figure"
+  },
+  {
+   "id": "ep006_actions",
+   "cat": "action",
+   "re": "\\b(died|dead|death|rejects?|retires|hires|enrolls|pays|paid|pledged|handed|stepped (?:down|in)|wrote|told|crushed|piled|filled|waits|climb\\w*|deducts|split|agree\\w*)\\b",
+   "prop": "person",
+   "see": "the action performed by a drawn figure or object"
   }
  ],
  "date_re": "\\b(?:january|february|march|april|may|june|july|august|september|october|november|december)(?:\\s+\\d{1,2}(?:st|nd|rd|th)?(?!\\d))?(?:,?\\s+(?:19|20)\\d\\d)?\\b|\\b(?:19|20)\\d\\d\\b",
@@ -498,7 +575,7 @@
   {
    "id": "mine",
    "cat": "place",
-   "re": "\\b(mines?|mining sites?|lithium|cobalt|rare earths?|coal)\\b",
+   "re": "\\b(mines?|mining sites?|lithium|cobalt|coal)\\b",
    "custom": "mine",
    "see": "open-pit mine with a haul truck, ore piles"
   },
@@ -585,6 +662,83 @@
    "re": "\\b(hospitals?|clinics?|ambulances?|medicine shortage)\\b",
    "custom": "hospital",
    "see": "hospital front with a red cross, ambulance arriving"
+  },
+  {
+   "id": "magnet",
+   "cat": "object",
+   "re": "\\b(magnets?|magnet rings?)\\b",
+   "custom": "magnet",
+   "see": "a grey rare-earth magnet block, field lines curling, a rotor spinning around it"
+  },
+  {
+   "id": "oxide",
+   "cat": "object",
+   "re": "\\b(oxides?|powders?|jars?)\\b",
+   "custom": "oxide-jars",
+   "see": "a row of labelled jars of single-metal powder, one lifted onto a scale"
+  },
+  {
+   "id": "sepplant",
+   "cat": "place",
+   "re": "\\b(separation plants?|processing plants?|rows of (?:mixing )?tanks|refining)\\b",
+   "custom": "separation-plant",
+   "see": "rows of mixing tanks and pipes, rock going in, jars of powder coming out"
+  },
+  {
+   "id": "evmotor",
+   "cat": "object",
+   "re": "\\b(electric cars?|electric motors?|motors?|rotors?)\\b",
+   "custom": "ev-motor",
+   "see": "cut-away electric motor, magnet ring around a spinning rotor"
+  },
+  {
+   "id": "licence",
+   "cat": "document",
+   "re": "\\b(licen[cs]es?|licen[cs]ing|licen[cs]e forms?)\\b",
+   "custom": "licence-form",
+   "see": "an export licence form, a stamp hovering, APPROVED or WAITING landing on it"
+  },
+  {
+   "id": "lithography_rig",
+   "cat": "object",
+   "re": "\\b(lithography|duv|euv|twinscan|scanners?|nxt)\\b",
+   "custom": "lithography-rig",
+   "see": "ASML lithography scanner cabinet with doors opening and wafer stage moving"
+  },
+  {
+   "id": "tin_plasma",
+   "cat": "object",
+   "re": "\\b(droplets?|molten tin|tin|plasma|carl zeiss|zeiss|cymer)\\b",
+   "custom": "tin-plasma",
+   "see": "tin droplets hit by laser pulses, plasma flash bouncing off curved mirrors"
+  },
+  {
+   "id": "water_lens",
+   "cat": "object",
+   "re": "\\b(pure water|water stages?|immersion|multi-patterning)\\b",
+   "custom": "water-lens",
+   "see": "lens hovering over an ultrapure water meniscus on a wafer"
+  },
+  {
+   "id": "service_kit",
+   "cat": "object",
+   "re": "\\b(spare parts?|calibration|software updates?|field engineers?|aftermarket servicing|servicing|service crews?|consumables?|wrench)\\b",
+   "custom": "service-kit",
+   "see": "field engineer wrench, calibration gauge, spare parts tray, cut service link"
+  },
+  {
+   "id": "bill_ndaa",
+   "cat": "document",
+   "re": "\\b(match act|h\\.r\\. 8170|s\\. 4281|defense bill|defense budget|defense package|defense vote|ndaa|foreign direct product rule)\\b",
+   "custom": "bill-ndaa",
+   "see": "congressional bill clipped to a defense budget binder with a 150-day stamp"
+  },
+  {
+   "id": "eu_shield",
+   "cat": "object",
+   "re": "\\b(blocking statute|anti-coercion|countermeasures?|legal shields?)\\b",
+   "custom": "eu-shield",
+   "see": "European 12-star shield deflecting an extraterritorial U.S. sanction stamp"
   }
  ],
  "_doc_custom": "custom_entries: physical things that NO built-in prop draws. A line that matches one needs a NEW custom prop in src/props/custom/epNNN/ (AGENTS.md rule 1). `custom` is the suggested slug; the real id is epNNN.<slug>."

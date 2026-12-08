@@ -1,0 +1,5 @@
+In September 2025, China's internet regulator reportedly sent big tech firms a message. According to the Financial Times, the order was simple. Stop buying and testing one Nvidia chip made for China. That chip was designed to fit inside American rules. Beijing didn't want it anyway.
+
+Two months later, Reuters reported a second order. <short pause> New data centers built with state money must use only Chinese AI chips. Think about what that means. Two governments that agree on almost nothing are pushing the same way. Washington limits what Nvidia sells. Beijing limits what its firms buy.
+
+Reports say Beijing's H200 approvals also came with conditions that were never fully settled. For a buyer planning a data center, that's hard to bet on. That explains the missing H200s. It doesn't explain the next step. If Nvidia's out, what goes into those racks instead? <long pause>

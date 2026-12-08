@@ -1,0 +1,143 @@
+THE CRIMSON FORECAST - EP 007 - "Hormuz Tankers Hit Mines: What It Means for Oil Prices"
+NARRATION ONLY - paste into Google AI Studio (Generate speech), one chapter per run
+Target: ~10 min (~1,500 words), 9 chapters
+
+=====================================================================
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+
+Read this like a calm, serious investigative narrator talking to one person.
+Slightly low voice, steady, never alarmed. Do NOT read every line with the same falling tone.
+Vary the pace: slow down and lower your voice on short lines, move a little faster through background.
+Lift slightly on questions. Land short punch lines firmly, then let the silence sit.
+Pause briefly at every line break. Obey the tags in angle brackets as pauses
+or soft delivery, and do not read them aloud.
+Stress numbers and dates. Every claim attributed to Iran, the Guards or the U.S. is a claim: say it plainly, never as proven fact.
+Never sound excited, gossipy or salesy.
+
+VOICE: Charon (informative). Backup: Orus (firm).
+Generate one CHAPTER at a time. Do not paste the [CHAPTER] lines.
+=====================================================================
+
+[CHAPTER 0 - THE CLAIM]
+Iran's Revolutionary Guards say five oil tankers hit sea mines on Tuesday.
+Nobody outside Iran has confirmed all five. <long pause>
+So what actually happened in the Strait of Hormuz?
+Iran's navy says two tankers caught fire, one on Tuesday afternoon and one early Wednesday.
+Shipping monitors logged incidents too, but they call them attacks by unknown projectiles.
+Their list of tankers doesn't match the Guards' list.
+Oil jumped almost five percent on the news.
+Brent crude ended Tuesday near ninety-five dollars a barrel. <short pause>
+Why does a strip of water most Americans couldn't find on a map move the price at a gas station?
+And who is really putting mines in the world's busiest oil lane?
+
+[CHAPTER 1 - THE STRAIT]
+Find the Persian Gulf on a map. Every ship that leaves it has to move through one gap.
+That exit is the Strait of Hormuz, between Iran and Oman.
+Before the war, about twenty million barrels of oil moved through it every day.
+That's roughly a fifth of the world's oil, one tanker after another.
+Saudi Arabia, Iraq, Kuwait, the United Arab Emirates and Qatar all ship through it.
+Some oil can take an overland route, but nowhere near all of it.
+So when tankers stop, most of that oil has no other way out.
+A tanker captain doesn't only watch the sea. He watches the insurance. <short pause>
+When a lane turns dangerous, insurers raise the price of every trip.
+In March, war-risk rates reportedly jumped four to six times in a single week.
+One estimate puts a single crossing for a very large tanker near a quarter of a million dollars.
+
+[CHAPTER 2 - THE WAR CLOSES IT]
+On February twenty-eighth, the United States and Israel launched strikes on Iran, and the war began.
+Within hours, Iran's Guards warned that no ships could move through.
+By March fourth, Tehran announced the strait was closed. <short pause>
+It also claimed complete control of the water. Independent reports never verified that claim.
+On March eighth, Brent crude passed one hundred dollars for the first time in four years.
+It later peaked near one hundred twenty-six dollars a barrel.
+In early March, ship traffic through the strait reportedly fell by about seventy percent.
+A few mines don't have to sink many ships. The fear of them does most of the work.
+On March tenth, American intelligence reportedly said Iran had started laying mines.
+The United States says it destroyed sixteen Iranian boats laying mines.
+Those figures come from Washington, and independent confirmation is thin.
+
+[CHAPTER 3 - THE BLOCKADE]
+On April eighth, the two sides agreed a temporary ceasefire that included reopening the strait.
+Five days later, talks in Islamabad failed.
+Then the United States put a blockade on Iranian ports. <short pause>
+Iran had already banned ships bound for American, Israeli and allied ports.
+Now both sides were squeezing the same route.
+In mid-June, President Trump and Iran's president reportedly signed a memorandum to end the war.
+The American blockade was lifted. By most accounts, it didn't last.
+When that deal fell apart weeks later, Washington put the blockade back.
+Kpler counted more than one hundred eighty cargoes of Iranian oil that slipped past the blockade.
+The Wall Street Journal valued that oil at about one billion dollars.
+So the blockade has holes, and the strait stays restricted. Who is that hurting?
+
+[CHAPTER 4 - THE MINES]
+A sea mine is a simple thing: a steel shell packed with explosive, floating or anchored underwater.
+A mine just waits. It doesn't care whose ship comes by.
+That's why mines suit a war where nobody wants to take credit.
+Nobody has to fire anything. Nobody has to be seen.
+In September, the tanker El Gaia was hit. The Guards said it was a mine.
+The United States said it was an Iranian drone.
+Same ship, two explanations. <long pause>
+In October, a vessel called GFS Pride sank. Iran claimed a mine. That was never verified.
+On October twenty-ninth, three maritime security sources reported limpet mines attached to a ship called Louise One.
+A limpet mine doesn't need a minefield. Someone sticks it to the hull from a small boat.
+Iran's Guards also said four tankers hit mines in October after taking an unauthorized route.
+Washington points at Iran. Iran points at ships that took routes it hasn't approved.
+Independent verification is thin, and the reports disagree. <short pause>
+By March twelfth, Britain's maritime trade monitor had logged sixteen attacks and four suspicious incidents.
+So when a number comes from one side, how much should we trust it?
+
+[CHAPTER 5 - THE CAPTAIN'S CHOICE]
+Picture the bridge of one tanker, loaded and waiting at the mouth of the Gulf.
+The captain has a route on one screen and a message from his insurer on the other.
+The insurer wants to know which lane he'll take.
+The Guards say one lane is authorized and the others carry consequences.
+Washington says ships dealing with Iranian ports face the blockade.
+And if his transponder is off, Iran's navy says that's a violation too.
+A transponder is the beacon that tells everyone where a ship is.
+Switch it off, and monitors can't see you.
+Monitors say they've often struggled to identify the vessels involved. <short pause>
+
+[CHAPTER 6 - TUESDAY AGAIN]
+Back to Tuesday, December first.
+The Guards announced three tanker strikes during the day.
+Two more, they said, happened Tuesday night and were announced Wednesday.
+That's five tankers by the Guards' count. <short pause>
+Iran's navy told state media a tanker caught fire Tuesday afternoon, in the eastern strait.
+A second tanker caught fire early Wednesday, the navy said.
+That ship, the navy said, had entered a prohibited area with its tracking systems switched off. <long pause>
+Reuters said it was unclear whether those fires were among the five the Guards described.
+The reports name no ships and mention no casualties.
+Maritime monitors haven't matched the Guards' count.
+The Guards warned of serious consequences for ships using routes Tehran calls unauthorized.
+The warning is about which lane a ship takes, not what it carries.
+Follow Iran's approved route, and the American blockade may apply.
+Take another route, and the Guards say a mine may be waiting. <short pause>
+
+[CHAPTER 7 - THE OTHER SIDE]
+Iran's position is simple.
+It says shipping stays restricted until Washington lifts its blockade of Iranian ports and ends the war.
+On Tuesday, President Trump told reporters, "We don't think we need an agreement any longer."
+He said regime change isn't a U.S. goal, though it would be fine if it happened.
+In Washington, Senators Duckworth, Kaine and Merkley drafted an amendment.
+It would block Pentagon money for using force against Iran without Congress's approval.
+It counts enforcing the naval blockade as force.
+They want it attached to a spending bill due by December eleventh.
+Reuters, citing Pentagon data, put the war's cost at more than forty-seven billion dollars through late October.
+Qatar says it remains in contact with all parties.
+Iran says the strait stays restricted until the blockade ends, and Trump says he doesn't need a deal.
+That's a standoff. The tankers are what sits in the middle of it.
+
+[CHAPTER 8 - WHAT IT MEANS]
+So who does a restricted strait actually hurt?
+The Gulf producers first, because their oil sits behind it.
+Then the buyers, many of them in Asia.
+Last in line is you, at a gas station, paying the price of a barrel.
+In March, Brent passed one hundred dollars. On Tuesday it stopped near ninety-five. So why isn't oil exploding?
+Analysts had expected a range of eighty-seven to ninety-seven dollars.
+One reason is that other producers are pumping more oil, which offsets the shipping trouble.
+Another is that some oil still gets out. In one October week, Kpler counted Middle East exports above pre-war levels.
+So markets are betting the strait stays half open. <short pause>
+That bet can change overnight. One named ship and one verified blast would move the price again.
+Until then, five tankers is a claim.
+The fires are a claim too. The price is real.
+<whispers> Nobody outside Iran can say for sure how many mines are in the water.

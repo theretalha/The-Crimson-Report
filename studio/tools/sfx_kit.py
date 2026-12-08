@@ -146,24 +146,15 @@ def braam(seed=1, d=3.4):
     return norm(fade(reverb(norm(x), 2.4, 0.30, seed, 4000), 2, 30))
 
 
-def riser(d=1.4, seed=3):
-    """tension build: rising tone stack + sweeping noise; ends abruptly so the hit lands on the cut"""
-    t = tt(d)
-    u = t / d
-    f = 90 * (1500 / 90) ** (u ** 1.4)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    tone = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)
-    nl = _chunked_noise(d, 260, 7500, seed)
-    nr = _chunked_noise(d, 260, 7500, seed + 50)
-    env = u ** 2.3
-    x = np.stack([(norm(tone) * 0.45 + norm(nl) * 0.85) * env, (norm(tone) * 0.45 + norm(nr) * 0.85) * env])
-    return norm(fade(sat(x, 1.3), 5, 12))
+# riser() was removed on Nov 28, 2026: the owner bans risers everywhere (DIRECTOR-NOTES 15 and 25). Do not add it back.
 
 
 def whoosh(variant=0):
-    """soft swish for visual jumps; 3 variants (rising, falling, wide) that pan across the screen"""
+    """soft swish for visual jumps; 2 falling variants (short, long) that pan across the screen.
+    The old rising variant (420 -> 3800 Hz) was removed on Nov 28, 2026: a rising sweep is a riser (owner ban, DIRECTOR-NOTES 25)."""
+    variant = 1 + variant % 2            # 1 = falling, 2 = wide; never rising
     d = (0.55, 0.7, 0.62)[variant % 3]
-    lo, hi = ((420, 3800), (3200, 480), (600, 2400))[variant % 3]
+    lo, hi = ((3200, 480), (3200, 480), (2400, 900))[variant % 3]   # both variants fall in pitch
     n = int(round(d * SR))
     base = _chunked_noise(d, lo, hi, 40 + variant, 1.5)
     air = lp(rng(70 + variant).standard_normal(n), 380) * 0.5
@@ -352,3 +343,14 @@ def make_bed():
             dR += e * _voice(nf, t, ci * 2.3 + i * 1.1 + 0.5, -3 / 64) / 4
     L["dark"] = _circ_reverb(np.stack([dL, dR]), 4.5, 0.7, 22).astype(np.float32)
     return L
+
+
+def chapter_soft(d=1.0):
+    """gentle chapter marker (replaces the loud braam from EP 007 on, owner: the braam is irritating):
+    a short low round thump plus a faint falling air swish. No brass, no reverb tail, no rise."""
+    t = tt(d)
+    thump = np.sin(2 * np.pi * (58 - 18 * np.minimum(1, t / 0.25)) * t) * np.minimum(1, t / 0.012) * np.exp(-7.0 * t)
+    rng = np.random.default_rng(7)
+    air = lp(rng.standard_normal(len(t)), 1800, 2) * np.minimum(1, t / 0.04) * np.exp(-5.0 * t) * 0.25
+    m = norm(fade(norm(thump) * 0.85 + norm(air) * 0.35, 2, 40))
+    return np.stack([m, m])

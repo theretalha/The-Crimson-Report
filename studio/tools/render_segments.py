@@ -58,7 +58,7 @@ for k, ch in enumerate(chapters):
     if a.force or not seg.exists():
         for old in pathlib.Path('out/seg').glob(f'{k:02d}-*.mp4'): old.unlink()
         print(f'render chapter {k} {ch["chapter"]} frames {f0}-{f1}', flush=True)
-        subprocess.run([NPX, 'remotion', 'render', 'src/index.ts', a.comp, str(seg), f'--frames={f0}-{f1}', '--muted', '--crf=20', '--log=error'], check=True, env=env)
+        subprocess.run([NPX, 'remotion', 'render', 'src/index.ts', a.comp, str(seg), f'--frames={f0}-{f1}', '--muted', '--crf=20', '--log=error', *([f"--concurrency={os.environ['CRIMSON_CONCURRENCY']}"] if os.environ.get('CRIMSON_CONCURRENCY') else [])], check=True, env=env)   # CRIMSON_CONCURRENCY: fewer Chrome tabs on an 8 GB laptop
         rendered += 1
     else:
         print(f'cached chapter {k} {ch["chapter"]}', flush=True)

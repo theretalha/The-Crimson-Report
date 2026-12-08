@@ -1,0 +1,19 @@
+[
+ {
+  "id": "huang-smuggled",
+  "speaker": "Jensen Huang",
+  "role": "NVIDIA CEO · his answer",
+  "src": "manual",
+  "licence": "PD-USGov",
+  "in": 17.0,
+  "out": 25.0,
+  "dur": 8.0,
+  "words": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+  "side": "Nvidia",
+  "crop": 1.0,
+  "after": 85,
+  "start": 383.606,
+  "video": "assets/ep009/soundbites/huang-smuggled.mp4",
+  "pad": 0.45
+ }
+]

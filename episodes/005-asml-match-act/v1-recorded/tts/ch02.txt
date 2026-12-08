@@ -1,0 +1,41 @@
+If EUV tools stayed out of China after twenty nineteen, how'd Chinese foundries print seven-nanometer chips? <long pause>
+
+They used water instead.
+
+An older machine called Deep Ultraviolet immersion lithography, or DUV, shines light through pure water. <short pause>
+
+That thin layer of water bends light tightly onto the silicon wafer.
+
+It's slower than EUV.
+
+To reach seven nanometers, China's SMIC runs each wafer through the scanner multiple times.
+
+Engineers call that multi-patterning. <short pause>
+
+Multi-patterning wastes chemicals, cuts chip yields, and wears hardware out fast.
+
+Still, it prints chips.
+
+Chinese fabs bought hundreds of DUV immersion scanners before Dutch licensing tightened in twenty twenty-three and twenty twenty-four. <short pause>
+
+New DUV shipments slowed down.
+
+Did those bans stop China's chip lines? <long pause>
+
+Not at all.
+
+Inside Chinese cleanrooms, hundreds of older ASML scanners sit bolted to the floor.
+
+They aren't simple kitchen toasters. <short pause>
+
+Mirrors drift by nanometers.
+
+Laser chambers burn through parts.
+
+Water stages need constant calibration and software updates from ASML's field engineers. <short pause>
+
+Without spare parts, defects climb.
+
+Engineers scramble, wafer output drops, and cleanroom lines grind to a halt.
+
+That's the wire the MATCH Act cuts.

@@ -1,0 +1,76 @@
+THE CRIMSON FORECAST — EP 005 — PARAGRAPH FORMAT (for Google AI Studio paste)
+
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+Read this like a calm, serious investigative documentary narrator talking to one person. Slightly low voice. Do NOT read every line with the same falling tone. Vary the pace: slow down and lower your voice on short lines, move a little faster through explanations. Lift slightly on questions. Land short punch lines firmly, then let the silence sit. Pause briefly at every line break. Obey the tags in angle brackets as pauses or soft delivery, and do not read them aloud. Stress numbers and dates. Never sound excited, gossipy or salesy.
+
+=====================================================================
+CHAPTER 0 — THE LINE IN BRUSSELS (save as ch00.wav)
+=====================================================================
+
+Congress may force Europe's top chip-tool maker to stop servicing machines inside China within one hundred fifty days. Why target an ally that's already banned its best machines from Beijing? <long pause>
+
+In Brussels on November thirtieth, European trade ministers confronted US Trade Representative Jamieson Greer on a video call. Maroš Šefčovič leaned in. "Controls between allies must be agreed, not imposed," he said. Brussels drew a line.
+
+Four days earlier, Dutch Trade Minister Sjoerd Sjoerdsma spoke before parliament in The Hague. He pointed toward Veldhoven, where Europe builds the machines that print advanced AI chips. America isn't Veldhoven's boss. <long pause>
+
+At the center stands one Dutch company, ASML, and a bipartisan bill called the MATCH Act. Lawmakers want to attach it to December's annual defense budget. The Dutch get five months. If they refuse, Washington hits European factories with US export law. <short pause> To see why a quiet Dutch town sparked a transatlantic clash, open the machine itself.
+
+=====================================================================
+CHAPTER 1 — THE MACHINE IN VELDHOVEN (save as ch01.wav)
+=====================================================================
+
+Step onto ASML's cleanroom floor in Veldhoven. You won't find finished chips sitting on a shelf here. You'll see the EUV scanner. <short pause> That EUV cabinet stands as tall as a city bus. Inside the frame, a nozzle fires fifty thousand molten tin droplets every second. Lasers blast each droplet twice. <short pause>
+
+That flash heats tin into plasma hotter than the sun. It glows at thirteen point five nanometers. Glass lenses swallow that beam. So curved mirrors from Germany's Carl Zeiss bounce the light onto a spinning silicon wafer. Circuits print onto that wafer. <long pause>
+
+A new High-NA EUV system costs around three hundred eighty million dollars. Only ASML builds them. How can an American bill order ASML around inside Europe? <long pause> Unbolt the light box. In twenty thirteen, ASML bought a San Diego laser firm called Cymer. Cymer builds that plasma source. <short pause>
+
+Because US hardware sits inside the frame, Washington claims legal reach under the Foreign Direct Product Rule. Commerce officials can dictate where foreign tools go, or who services them. Washington asked The Hague to block EUV shipments to China. The Dutch blocked that licence.
+
+=====================================================================
+CHAPTER 2 — THE SERVICING TRAP (save as ch02.wav)
+=====================================================================
+
+If EUV tools stayed out of China after twenty nineteen, how'd Chinese foundries print seven-nanometer chips? <long pause> They used water instead. An older machine called Deep Ultraviolet immersion lithography, or DUV, shines light through pure water. <short pause> That thin layer of water bends light tightly onto the silicon wafer.
+
+It's slower than EUV. To reach seven nanometers, China's SMIC runs each wafer through the scanner multiple times. Engineers call that multi-patterning. <short pause> Multi-patterning wastes chemicals, cuts chip yields, and wears hardware out fast. Still, it prints chips. Chinese fabs bought hundreds of DUV immersion scanners before Dutch licensing tightened in twenty twenty-three and twenty twenty-four. <short pause> New DUV shipments slowed down. Did those bans stop China's chip lines? <long pause>
+
+Not at all. Inside Chinese cleanrooms, hundreds of older ASML scanners sit bolted to the floor. They aren't simple kitchen toasters. <short pause> Mirrors drift by nanometers. Laser chambers burn through parts. Water stages need constant calibration and software updates from ASML's field engineers. <short pause> Without spare parts, defects climb. Engineers scramble, wafer output drops, and cleanroom lines grind to a halt. That's the wire the MATCH Act cuts.
+
+=====================================================================
+CHAPTER 3 — THE MATCH ACT (save as ch03.wav)
+=====================================================================
+
+In April twenty twenty-six, two MATCH Act bills reached Congress. Baumgartner filed the House bill. Senator Pete Ricketts introduced the Senate version. <short pause> Ricketts wrote in a release that Beijing bypasses patchwork rules using front companies. US toolmakers fell behind. Baumgartner said the bill closes back doors alongside allies. <short pause>
+
+Read the MATCH Act's text. It names Chinese firms including SMIC and Huawei directly. DUV scanner sales get banned. <short pause> It also targets servicing, spare parts, and software updates for tools already inside Chinese fabs. That's the clock that rattled Europe. <long pause>
+
+The Netherlands and Japan get one hundred fifty days. They must match Washington's restrictions or face unilateral US penalties. That doesn't just hit ASML. Japanese toolmakers get hit too. <short pause> Now lawmakers want that text inside December's defense budget, the NDAA. Why'd that draft alarm Brussels? <long pause> ASML's annual report shows exactly what's on the line.
+
+=====================================================================
+CHAPTER 4 — THE MONEY AND THE LINE (save as ch04.wav)
+=====================================================================
+
+Open ASML's twenty twenty-five annual report. Total net sales hit thirty-two point seven billion euros, with nearly thirty percent coming from China. <short pause> Check one line inside that report: Installed Base Management. That's servicing and spare parts. Servicing paid ASML eight point one nine billion euros in a single year. <short pause>
+
+Check JPMorgan's MATCH Act estimate. <long pause> In a downside case, half of China's DUV servicing disappears. ASML's twenty twenty-eight revenue could drop ten percent below forecast. That's a serious hit. <short pause>
+
+Still, European ministers called this more than a money fight. Read the bill's precedent. <long pause> If Washington can order a Dutch firm to tear up China service contracts in one hundred fifty days, who's boss? Sjoerdsma called the bill unacceptable and told parliament America feels jealousy toward Veldhoven. He won't let Washington write Dutch law. Europe stood behind him.
+
+=====================================================================
+CHAPTER 5 — TWO SIDES OF THE BLADE (save as ch05.wav)
+=====================================================================
+
+On November thirtieth, France and Germany backed The Hague in Brussels. Commissioner Šefčovič reportedly rejected US claims of regulatory leakage during his call with Greer. Europe's rules work, he said. <short pause> French officials warned Brussels could weigh countermeasures if Washington punishes European firms. Trade lawyers pointed to two legal shields. The EU Blocking Statute bars European companies from obeying foreign extraterritorial sanctions. <short pause> And the Anti-Coercion Instrument lets Europe answer with tariffs or market limits.
+
+Weigh Europe and America now. <long pause> On Washington's side, American toolmakers already face tight China bans. Lawmakers say servicing China's DUV fleet helps Beijing print seven-nanometer AI chips. US rivals lose orders. <short pause>
+
+Now hear Veldhoven's side. ASML chief executive Christophe Fouquet warned in late November that pushing bans too far backfires. Cutting off DUV servicing pushes China to build domestic tools two or three times faster. <short pause> Chinese firms like SMEE already test homegrown immersion scanners. Every euro ASML loses on servicing also shrinks its High-NA EUV research budget. Intel and TSMC need them. <short pause> Who wins if Washington pulls that trigger?
+
+=====================================================================
+CHAPTER 6 — WHAT HAPPENS NEXT (save as ch06.wav)
+=====================================================================
+
+Everything turns on December's defense vote in Washington. Three paths sit open. <short pause> First, European and Japanese lobbying strips the MATCH Act out of the defense bill before the vote. In Brussels, Greer noted the bill came from Congress and agreed to keep talking. Second, the MATCH Act passes. <short pause> Veldhoven, Tokyo, and Washington then enter a five-month countdown over DUV spare parts.
+
+Third, Brussels pulls its Blocking Statute off the shelf. That turns a China export row into an allied trade fight. <long pause> If you follow chip wars, subscribe and watch our rare-earth deadline episode next. Both chip deadlines collide. <short pause> Either way, one physical fact stays bolted to ASML's cleanroom floor. Borders stop new ASML shipments fast. <whispers> Whoever controls the wrench decides whether the machines already running survive. <long pause>

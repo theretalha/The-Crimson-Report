@@ -27,13 +27,15 @@ Use WebSearch (standard first; extended only if results are thin or stale). Cove
 ## 3. Filter strictly for the niche
 Keep only stories that fit **The Crimson Forecast**: geopolitics, military flashpoints, semiconductor and AI supply chains, macro and currency shocks, corporate scandals. US-audience relevance is mandatory (money, jobs, security, prices, power). Reject: celebrity and sport, pure politics-of-the-day with no mechanism, anything that cannot be explained with physical objects, people and places, and anything where the facts are too thin to be balanced (one-sided, rumour-only, no verifiable source).
 
+**Topic cluster (DIRECTOR-NOTES 31):** until the owner changes it, rank "tech war and supply chains" pitches (chips, rare earths, export controls, AI hardware, critical minerals) first; at most one pitch outside the cluster, marked `OFF-CLUSTER`.
+
 Rank by: (1) a fresh catalyst inside 14 days that is still gaining attention, (2) a curiosity gap the video can answer, (3) strong physical visuals (see rule 1 in AGENTS.md: custom props are fine, lazy reuse is not), (4) verifiable primary sources, (5) a balanced story with two defensible sides, (6) not already saturated by the big channels (an angle they have not taken).
 
 ## 4. Output: a ranked menu of exactly 5 pitches
 Open with one line: `Stage 0 · <today's date> · next episode EP <NNN>`. Then a numbered list (1 = strongest). Per pitch, this exact structure:
 
 **<n>. <Curiosity-driven title>** (`<count>` chars)
-- **Title:** under 65 characters (count them: `python3 -c "print(len('...'))"`). Johnny Harris / ColdFusion / Magnates Media style: a concrete question or a specific surprising fact, a number or a place. No ALL CAPS, no "SHOCKING", no "you won't believe", no "exposed/caught/guilty", no unproven claim stated as fact.
+- **Title:** the first 40 characters carry the phrase people actually search (DIRECTOR-NOTES 27), then the curiosity. Under 65 characters (count them: `python3 -c "print(len('...'))"`). Johnny Harris / ColdFusion / Magnates Media style: a concrete question or a specific surprising fact, a number or a place. No ALL CAPS, no "SHOCKING", no "you won't believe", no "exposed/caught/guilty", no unproven claim stated as fact.
 - **Why it's hot right now:** the exact catalyst with its date (for example "<outlet> reported X on <date>") plus the viral angle gaining views, citing the channel or video if that is the evidence.
 - **Visual prop potential:** 3-5 concrete things `Compose` can draw, marking which are built-in and which need a NEW custom prop (tanker, submarine cable, missile battery, wafer, stock chart, map, entity map ...). Prefer physical action over concepts.
 - **Primary source availability:** `High` or `Medium`, plus 2 verifiable sources (name, date, link or document title). Never invent a source: if you cannot name two, say `Medium` or drop the pitch.

@@ -28,15 +28,23 @@ export const C = {
   grey: '#8A8580',
 };
 
-export type Mood = 'context' | 'danger' | 'facts';
+export type Mood = 'context' | 'danger' | 'facts' | 'navy' | 'slate' | 'forest' | 'plum';
 
 // Background, main text colour, muted text colour, accent for each mood
 export const MOODS: Record<Mood, {bg: string; bg2: string; fg: string; muted: string; accent: string; line: string}> = {
   context: {bg: '#151515', bg2: '#050505', fg: C.paper, muted: '#8F8A84', accent: C.crimson, line: 'rgba(242,238,230,0.08)'},
   danger: {bg: '#B3121B', bg2: '#5E070C', fg: C.paper, muted: 'rgba(242,238,230,0.7)', accent: C.ink, line: 'rgba(0,0,0,0.12)'},
   facts: {bg: '#F4F0E8', bg2: '#E2DCD0', fg: C.ink, muted: '#6E6860', accent: C.crimson, line: 'rgba(14,14,14,0.07)'},
+  navy: {bg: '#12304F', bg2: '#071524', fg: C.paper, muted: '#8FA3B8', accent: C.crimson, line: 'rgba(242,238,230,0.09)'},
+  slate: {bg: '#34414E', bg2: '#171E26', fg: C.paper, muted: '#A3AEB9', accent: C.crimson, line: 'rgba(242,238,230,0.09)'},
+  forest: {bg: '#17402F', bg2: '#08170F', fg: C.paper, muted: '#8FAE9F', accent: C.crimson, line: 'rgba(242,238,230,0.09)'},
+  plum: {bg: '#3E1B4A', bg2: '#180A1E', fg: C.paper, muted: '#B197BC', accent: C.crimson, line: 'rgba(242,238,230,0.09)'},
 };
 
 export const FPS = 30;
 export const W = 1920;
 export const H = 1080;
+
+// NEW-EPISODE COLOURS (owner, Dec 2, 2026, DIRECTOR-NOTES 54): only these four moods, rotated per chapter. No black/red/cream wall.
+export const NEW_MOODS = ['navy', 'forest', 'plum', 'slate'] as const;
+export const moodForChapter = (chapterIndex: number): Mood => NEW_MOODS[((chapterIndex % 4) + 4) % 4];

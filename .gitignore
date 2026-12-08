@@ -1,2 +1,19 @@
 config.bat
 node_modules
+node_modules/
+
+# Heavy renders / media: keep the records (scripts, data, timing, docs), not the videos
+studio/out/
+studio/audio-in/
+studio/public/audio/
+studio/public/library/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.glb
+*.zip

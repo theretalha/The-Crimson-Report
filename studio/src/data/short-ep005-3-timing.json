@@ -1,0 +1,121 @@
+[
+ {
+  "text": "In twenty nineteen, China was cut off from the best chip machine on Earth.",
+  "start": 0.0,
+  "speechEnd": 4.34,
+  "next": 5.26,
+  "conf": 0.86
+ },
+ {
+  "text": "So its engineers took an older one, and added water.",
+  "start": 5.26,
+  "speechEnd": 9.08,
+  "next": 10.26,
+  "conf": 1.0
+ },
+ {
+  "text": "Light bends tighter through water, so the lines come out finer.",
+  "start": 10.26,
+  "speechEnd": 13.9,
+  "next": 14.88,
+  "conf": 1.0
+ },
+ {
+  "text": "Then, reports say, they ran each wafer through again and again.",
+  "start": 14.88,
+  "speechEnd": 18.78,
+  "next": 19.68,
+  "conf": 1.0
+ },
+ {
+  "text": "It's slow.",
+  "start": 19.68,
+  "speechEnd": 20.16,
+  "next": 20.62,
+  "conf": 1.0
+ },
+ {
+  "text": "It wastes silicon.",
+  "start": 20.62,
+  "speechEnd": 21.58,
+  "next": 21.84,
+  "conf": 1.0
+ },
+ {
+  "text": "More chips come out broken.",
+  "start": 21.84,
+  "speechEnd": 23.06,
+  "next": 23.42,
+  "conf": 1.0
+ },
+ {
+  "text": "But it works.",
+  "start": 23.42,
+  "speechEnd": 24.46,
+  "next": 25.56,
+  "conf": 1.0
+ },
+ {
+  "text": "Here's the catch.",
+  "start": 25.56,
+  "speechEnd": 26.22,
+  "next": 26.92,
+  "conf": 1.0
+ },
+ {
+  "text": "Those machines don't run alone.",
+  "start": 26.92,
+  "speechEnd": 28.74,
+  "next": 29.34,
+  "conf": 1.0
+ },
+ {
+  "text": "Mirrors drift.",
+  "start": 29.34,
+  "speechEnd": 30.28,
+  "next": 30.8,
+  "conf": 1.0
+ },
+ {
+  "text": "Parts wear out.",
+  "start": 30.8,
+  "speechEnd": 31.52,
+  "next": 32.02,
+  "conf": 1.0
+ },
+ {
+  "text": "Someone has to fix them, and most of that work comes from ASML.",
+  "start": 32.02,
+  "speechEnd": 36.2,
+  "next": 37.22,
+  "conf": 1.0
+ },
+ {
+  "text": "That's the wire the MATCH Act wants to cut.",
+  "start": 37.22,
+  "speechEnd": 39.62,
+  "next": 40.68,
+  "conf": 1.0
+ },
+ {
+  "text": "The lesson?",
+  "start": 40.68,
+  "speechEnd": 41.08,
+  "next": 41.68,
+  "conf": 1.0
+ },
+ {
+  "text": "Banning a sale isn't the same as banning a repair.",
+  "start": 41.68,
+  "speechEnd": 44.62,
+  "next": 45.54,
+  "conf": 1.0
+ },
+ {
+  "text": "Whoever holds the wrench decides how long the old machines run.",
+  "start": 45.54,
+  "speechEnd": 48.72,
+  "next": 49.51,
+  "conf": 1.0
+ }
+]

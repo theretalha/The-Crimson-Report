@@ -1,0 +1,7 @@
+Inside ASML's cleanroom stands the EUV scanner, a machine about the size of a city bus. Its job sounds simple. Print circuits onto a silicon wafer with light. The way it makes that light is not simple at all. A nozzle fires fifty thousand droplets of molten tin every second.
+
+A laser hits each droplet, turning the tin into plasma far hotter than the surface of the sun. <short pause>
+
+That plasma glows at thirteen point five nanometers, a light so short that ordinary glass lenses would swallow it. So mirrors from Germany's Carl Zeiss bounce it onto the wafer instead. The newest versions, called High-NA, cost an estimated three hundred fifty to four hundred million dollars each. Only ASML makes them. Now look closer at where that light comes from. <short pause>
+
+In 2013, ASML bought a San Diego company called Cymer. Cymer builds the light source. That American part is why Washington says its export rules reach inside a Dutch machine. Since 2019, those EUV machines have been kept out of China. So if China can't buy the best machine, how is it still making advanced chips? <long pause>

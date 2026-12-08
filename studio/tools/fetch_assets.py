@@ -7,6 +7,9 @@
 Run it on the LOCAL machine (the cloud IP is rate-limited by Wikimedia). Needs only Python 3.9+ (no pip packages).
   * Wikimedia Commons (photos, maps, flags, government seals): MediaWiki API, free licences only (public domain, CC0, CC BY, CC BY-SA, GFDL...).
   * Pexels clips: set PEXELS_API_KEY in YOUR terminal (never paste it in a chat). Footage is optional: no key = clips are skipped and listed.
+  * Pixabay photos and clips: set PIXABAY_API_KEY in YOUR terminal (Windows: [Environment]::SetEnvironmentVariable('PIXABAY_API_KEY','...','User')).
+    Footage search terms try Pexels first, then Pixabay (whichever keys are set). A table row whose second cell is
+    `pixabay "query"` fetches a Pixabay photo (save as .jpg) or clip (save as .mp4). Pixabay Content License: free, commercial use.
   * Output: studio/public/assets/epNNN/{photos,flags,maps,footage}/  + manifest.json + CREDITS.md (the credit line for every file).
   * Anything that cannot be fetched gets a clean placeholder AT THE SAME PATH (SVG for .svg, an "ASSET PENDING" card for photos),
     so a render and probe.ts never fail on a missing file. The manifest marks it `placeholder`; the render stage refuses to ship those silently.
@@ -17,7 +20,8 @@ ASSETS-TODO.md format (tables whose first cell has the save-as name(s) in backti
   | `commerce-seal.svg` (-> `studio/public/flags/`) | File:Seal of the United States Department of Commerce.svg | Public domain |
   | `flag-malaysia.svg`, `flag-singapore.svg` | File:Flag of Malaysia.svg / Singapore | Public domain |
   | `commerce-hq.jpg` | search "Herbert C. Hoover Building" | check licence |
-  ## 2. Footage (Pexels) -> `studio/public/footage/`
+  | `magnets.jpg` | pixabay "neodymium magnet" | Pixabay Content License |
+  ## 2. Footage (Pexels or Pixabay) -> `studio/public/footage/`
   Search terms: `data center server racks`, `container port aerial`
 """
 import os as _os, sys as _sys
@@ -51,9 +55,19 @@ def http_get(url, headers=None, binary=False, tries=4):
             raise
 
 
+ENWIKI = 'https://en.wikipedia.org/w/api.php'   # fallback: some ISPs reset commons.wikimedia.org, but enwiki serves Commons file info too
+
+
+def api_get(q):
+    """Commons API, falling back to the English Wikipedia API (same Commons files via the shared repository) if Commons is unreachable."""
+    try: return http_get(COMMONS + '?' + urllib.parse.urlencode(q))
+    except (urllib.error.URLError, ConnectionError, OSError):
+        return http_get(ENWIKI + '?' + urllib.parse.urlencode(q))
+
+
 def commons_info(title, width=1600):
     q = {'action': 'query', 'format': 'json', 'titles': title, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|mime|size', 'iiurlwidth': width}
-    pages = http_get(COMMONS + '?' + urllib.parse.urlencode(q)).get('query', {}).get('pages', {})
+    pages = api_get(q).get('query', {}).get('pages', {})
     for p in pages.values():
         ii = (p.get('imageinfo') or [None])[0]
         if ii: return ii
@@ -62,7 +76,12 @@ def commons_info(title, width=1600):
 
 def commons_search(text, limit=6):
     q = {'action': 'query', 'format': 'json', 'list': 'search', 'srnamespace': 6, 'srsearch': text, 'srlimit': limit}
-    return [h['title'] for h in http_get(COMMONS + '?' + urllib.parse.urlencode(q)).get('query', {}).get('search', [])]
+    try: return [h['title'] for h in http_get(COMMONS + '?' + urllib.parse.urlencode(q)).get('query', {}).get('search', [])]
+    except (urllib.error.URLError, ConnectionError, OSError):
+        # Commons unreachable: search Wikipedia articles and use each article's lead image (a Commons file)
+        qa = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': text, 'gsrlimit': limit, 'prop': 'pageimages', 'piprop': 'name'}
+        pages = sorted(http_get(ENWIKI + '?' + urllib.parse.urlencode(qa)).get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
+        return ['File:' + p['pageimage'] for p in pages if p.get('pageimage')]
 
 
 # ---------------------------------------------------------------- parsing ASSETS-TODO.md
@@ -91,7 +110,10 @@ def parse_todo(text):
         ov = re.search(r'\(->\s*`([^`]+)`\)', cells[0])
         d = last_dir(ov.group(1)) if ov else dest
         spec = re.sub(r'\s*\((?:resize|check|search|credit)[^)]*\)\s*$', '', cells[1]).strip()
-        if re.match(r'^search\b', spec, re.I):
+        if re.match(r'^pixabay\b', spec, re.I):
+            q = re.sub(r'^pixabay\s*', '', spec, flags=re.I).strip(' "\'')
+            tasks += [{'kind': 'pixabay', 'save_as': n, 'query': q, 'dest': 'footage' if n.lower().endswith('.mp4') else d, 'note': cells[-1]} for n in names]
+        elif re.match(r'^search\b', spec, re.I):
             q = re.sub(r'^search\s*', '', spec, flags=re.I).strip(' "\'')
             tasks += [{'kind': 'search', 'save_as': n, 'query': q, 'dest': d, 'note': cells[-1]} for n in names]
         elif re.search(r'\bFile:', spec):
@@ -166,6 +188,41 @@ def fetch_pexels(query, save_path, key):
     return None, 'no suitable clip'
 
 
+PIXABAY = 'https://pixabay.com/api/'
+PIXABAY_LICENSE = 'Pixabay Content License (free, commercial use)'
+
+
+def fetch_pixabay(query, save_path, key):
+    """Photo (.jpg/.png/...) or clip (.mp4) from Pixabay. The key travels in the query string (Pixabay's API requires it);
+    it is never printed: callers pass errors through scrub()."""
+    video = save_path.suffix.lower() == '.mp4'
+    q = {'key': key, 'q': query[:100], 'safesearch': 'true', 'per_page': 10}
+    if video:
+        hits = http_get(PIXABAY + 'videos/?' + urllib.parse.urlencode(q)).get('hits', [])
+        for v in sorted(hits, key=lambda v: abs((v.get('duration') or 10) - 8)):
+            vs = v.get('videos') or {}
+            files = [f for f in vs.values() if isinstance(f, dict) and f.get('url') and (f.get('width') or 0) >= 1280]
+            if not files: continue
+            f = min(files, key=lambda f: abs((f.get('width') or 1920) - 1920))   # 1080p is enough; 4K only bloats the render
+            save_path.write_bytes(http_get(f['url'], binary=True))
+            return {'license': PIXABAY_LICENSE, 'credit': f"Pixabay · {v.get('user', '')}", 'url': v.get('pageURL'), 'title': query}, None
+        return None, 'no suitable Pixabay clip'
+    q.update({'image_type': 'photo', 'orientation': 'horizontal', 'min_width': 1280})
+    hits = http_get(PIXABAY + '?' + urllib.parse.urlencode(q)).get('hits', [])
+    for h in hits:
+        url = h.get('largeImageURL') or h.get('webformatURL')
+        if not url: continue
+        save_path.write_bytes(http_get(url, binary=True))
+        return {'license': PIXABAY_LICENSE, 'credit': f"Pixabay · {h.get('user', '')}", 'url': h.get('pageURL'), 'title': query}, None
+    return None, 'no Pixabay photo'
+
+
+def scrub(msg, *secrets):
+    for s in secrets:
+        if s: msg = msg.replace(s, '***')
+    return msg
+
+
 def placeholder(save_path, label):
     ext = save_path.suffix.lower()
     if ext == '.svg':
@@ -187,7 +244,8 @@ def run(a):
     man_path = out_root / 'manifest.json'
     manifest = {m['save_as'] + '|' + m['dest']: m for m in (json.loads(man_path.read_text()) if man_path.exists() else [])}
     key = os.environ.get('PEXELS_API_KEY')
-    print(f'{len(tasks)} assets in {todo.name} -> {out_root}')
+    pkey = os.environ.get('PIXABAY_API_KEY')
+    print(f'{len(tasks)} assets in {todo.name} -> {out_root}  (Pexels key: {"yes" if key else "no"}, Pixabay key: {"yes" if pkey else "no"})')
     for t in tasks:
         mk = t['save_as'] + '|' + t['dest']
         path = out_root / t['dest'] / t['save_as']
@@ -207,11 +265,22 @@ def run(a):
                     rec, e = fetch_commons(title, path)
                     if rec: err = None; break
                     time.sleep(0.4)
-            elif t['kind'] == 'pexels':
-                if not key: err = 'PEXELS_API_KEY not set (footage is optional)'
-                else: rec, err = fetch_pexels(t['query'], path, key)
+            elif t['kind'] == 'pexels':   # footage search term: Pexels first, then Pixabay
+                errs = []
+                if key:
+                    try: rec, e = fetch_pexels(t['query'], path, key)
+                    except Exception as x: rec, e = None, f'{type(x).__name__}: {x}'
+                    if not rec: errs.append(f'Pexels: {e}')
+                if not rec and pkey:
+                    rec, e = fetch_pixabay(t['query'], path, pkey)
+                    if not rec: errs.append(f'Pixabay: {e}')
+                if not rec: err = '; '.join(errs) or 'no PEXELS_API_KEY or PIXABAY_API_KEY set (footage is optional)'
+            elif t['kind'] == 'pixabay':
+                if not pkey: err = 'PIXABAY_API_KEY not set'
+                else: rec, err = fetch_pixabay(t['query'], path, pkey)
         except Exception as e:   # network, rate limit, bad json: never crash the whole run
             err = f'{type(e).__name__}: {e}'
+        if err: err = scrub(err, key, pkey)
         if rec:
             manifest[mk] = {'save_as': t['save_as'], 'dest': t['dest'], 'status': 'ok', **rec}
             print(f"  fetched  {t['dest']}/{t['save_as']}  ({rec['license']})")
@@ -276,6 +345,44 @@ def selftest():
         assert 'NOT FETCHED' in (tmp / 'public/assets/ep999/CREDITS.md').read_text()
     finally:
         STUDIO = real
+    # Pixabay: row syntax, photo, clip, footage fallback without a Pexels key, and the key never leaks into errors
+    pt = parse_todo("## 1. Photos -> `studio/public/photos/`\n| Save as | t | l |\n|---|---|---|\n| `magnets.jpg` | pixabay \"neodymium magnet\" | Pixabay |\n| `ship.mp4` | pixabay \"container ship\" | Pixabay |\n## 2. Footage (Pexels or Pixabay) -> `studio/public/footage/`\nSearch terms: `port cranes`, `broken query`\n")
+    pb = {t['save_as']: t for t in pt}
+    assert pb['magnets.jpg']['kind'] == 'pixabay' and pb['magnets.jpg']['query'] == 'neodymium magnet' and pb['magnets.jpg']['dest'] == 'photos', pb
+    assert pb['ship.mp4']['kind'] == 'pixabay' and pb['ship.mp4']['dest'] == 'footage', pb
+    assert pb['port-cranes.mp4']['kind'] == 'pexels', pb
+    KEY = '12345678-deadbeefdeadbeefdeadbeef0'
+    def fake_px(url, headers=None, binary=False, tries=4):
+        if binary: return b'\xff\xd8 fake media'
+        assert 'pexels.com' not in url, 'Pexels must not be called without PEXELS_API_KEY'
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        assert q.get('key') == [KEY], q
+        if q.get('q') == ['broken query']: raise urllib.error.URLError(f'boom at {url}')   # error text contains the key
+        if '/videos/' in url:
+            return {'hits': [{'duration': 30, 'pageURL': 'https://pixabay.com/videos/id-1/', 'user': 'ann', 'videos': {'large': {'url': '', 'width': 0}, 'medium': {'url': 'https://cdn/v.mp4', 'width': 1920}}}]}
+        return {'hits': [{'largeImageURL': 'https://cdn/p.jpg', 'pageURL': 'https://pixabay.com/photos/p-2/', 'user': 'bob'}]}
+    http_get = fake_px
+    tmp2 = pathlib.Path(tempfile.mkdtemp()); small2 = tmp2 / 'todo.md'
+    small2.write_text("## 1. Photos -> `studio/public/photos/`\n| Save as | t | l |\n|---|---|---|\n| `magnets.jpg` | pixabay \"neodymium magnet\" | Pixabay |\n| `ship.mp4` | pixabay \"container ship\" | Pixabay |\n## 2. Footage (Pexels or Pixabay) -> `studio/public/footage/`\nSearch terms: `port cranes`, `broken query`\n", encoding='utf-8')
+    saved = {k: os.environ.pop(k, None) for k in ('PEXELS_API_KEY', 'PIXABAY_API_KEY')}
+    os.environ['PIXABAY_API_KEY'] = KEY
+    STUDIO = tmp2
+    try:
+        class B: ep = '998'; todo = str(small2); dry_run = False; force = False
+        run(B)
+        root = tmp2 / 'public/assets/ep998'
+        man = {m['save_as']: m for m in json.loads((root / 'manifest.json').read_text(encoding='utf-8'))}
+        assert man['magnets.jpg']['status'] == 'ok' and man['magnets.jpg']['credit'] == 'Pixabay · bob' and (root / 'photos/magnets.jpg').exists(), man
+        assert man['ship.mp4']['status'] == 'ok' and man['ship.mp4']['url'].endswith('id-1/') and (root / 'footage/ship.mp4').exists(), man
+        assert man['port-cranes.mp4']['status'] == 'ok' and 'Pixabay' in man['port-cranes.mp4']['license'], man
+        assert man['broken-query.mp4']['status'] == 'missing', man
+        for f in (root / 'manifest.json', root / 'CREDITS.md'):
+            assert KEY not in f.read_text(encoding='utf-8'), f'{f.name} leaks the Pixabay key'
+    finally:
+        STUDIO = real
+        os.environ.pop('PIXABAY_API_KEY', None)
+        for k, v in saved.items():
+            if v is not None: os.environ[k] = v
     print('fetch_assets selftest: OK')
 
 

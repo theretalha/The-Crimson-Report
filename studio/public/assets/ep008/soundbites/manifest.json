@@ -1,0 +1,51 @@
+[
+ {
+  "id": "huang-hurt",
+  "status": "ok",
+  "note": "manual file",
+  "credit": "Jensen Huang: manual (PD-USGov)",
+  "dur": 5.0
+ },
+ {
+  "id": "warren-front-page",
+  "status": "ok",
+  "note": "manual file",
+  "credit": "Sen. Elizabeth Warren: manual (PD-USGov)",
+  "dur": 7.6
+ },
+ {
+  "id": "huang-truthful",
+  "status": "ok",
+  "note": "manual file",
+  "credit": "Jensen Huang: manual (PD-USGov)",
+  "dur": 7.9
+ },
+ {
+  "id": "huang-smuggled",
+  "status": "ok",
+  "note": "manual file",
+  "credit": "Jensen Huang: manual (PD-USGov)",
+  "dur": 8.0
+ },
+ {
+  "id": "kennedy-elvis",
+  "status": "ok",
+  "note": "manual file",
+  "credit": "Sen. John Kennedy: manual (PD-USGov)",
+  "dur": 4.2
+ },
+ {
+  "id": "huang-better-ceo",
+  "status": "ok",
+  "note": "manual file",
+  "credit": "Jensen Huang: manual (PD-USGov)",
+  "dur": 5.0
+ },
+ {
+  "id": "huang-responsibility",
+  "status": "ok",
+  "note": "manual file",
+  "credit": "Jensen Huang: manual (PD-USGov)",
+  "dur": 4.0
+ }
+]

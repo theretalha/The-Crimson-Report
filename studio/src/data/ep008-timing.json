@@ -1,0 +1,1280 @@
+[
+ {
+  "text": "One of the most powerful technology executives in America was sitting before the United States Senate.",
+  "start": 0.0,
+  "speechEnd": 5.467,
+  "next": 6.469
+ },
+ {
+  "text": "The subject?",
+  "start": 6.469,
+  "speechEnd": 7.057,
+  "next": 7.785
+ },
+ {
+  "text": "Artificial intelligence.",
+  "start": 7.785,
+  "speechEnd": 8.974,
+  "next": 9.651
+ },
+ {
+  "text": "China.",
+  "start": 9.651,
+  "speechEnd": 10.115,
+  "next": 10.925
+ },
+ {
+  "text": "National security.",
+  "start": 10.925,
+  "speechEnd": 11.832,
+  "next": 12.661
+ },
+ {
+  "text": "And a relationship he had never publicly disclosed.",
+  "start": 12.661,
+  "speechEnd": 15.325,
+  "next": 16.415
+ },
+ {
+  "text": "On December third, 2026, NVIDIA CEO Jensen Huang faced senators in a hearing that was supposed to examine America's control over advanced AI technology.",
+  "start": 16.415,
+  "speechEnd": 26.363,
+  "next": 27.343
+ },
+ {
+  "text": "But the questioning quickly moved somewhere unexpected.",
+  "start": 27.343,
+  "speechEnd": 30.167,
+  "next": 31.334
+ },
+ {
+  "text": "A woman named Alice Huang.",
+  "start": 31.334,
+  "speechEnd": 33.005,
+  "next": 33.634
+ },
+ {
+  "text": "A relationship that lasted more than a year.",
+  "start": 33.634,
+  "speechEnd": 35.687,
+  "next": 36.514
+ },
+ {
+  "text": "And questions about whether a personal connection had created risks for one of the most strategically important companies in the world.",
+  "start": 36.514,
+  "speechEnd": 43.043,
+  "next": 44.246
+ },
+ {
+  "text": "Then came a sentence that would dominate the headlines.",
+  "start": 44.246,
+  "speechEnd": 46.624,
+  "next": 47.377
+ },
+ {
+  "text": "Huang acknowledged that he had sex with Alice.",
+  "start": 47.377,
+  "speechEnd": 49.749,
+  "next": 50.837
+ },
+ {
+  "text": "He had not shared that information with the public when his company previously described their interactions as normal.",
+  "start": 50.837,
+  "speechEnd": 56.135,
+  "next": 57.414
+ },
+ {
+  "text": "But that was only one part of the story.",
+  "start": 57.414,
+  "speechEnd": 58.976,
+  "next": 59.874
+ },
+ {
+  "text": "Because Alice was also connected to a company called Megaspeed.",
+  "start": 59.874,
+  "speechEnd": 63.205,
+  "next": 63.998
+ },
+ {
+  "text": "A company under scrutiny over the possible diversion of advanced NVIDIA chips to China.",
+  "start": 63.998,
+  "speechEnd": 68.245,
+  "next": 69.276
+ },
+ {
+  "text": "And suddenly, this was no longer just a story about an executive's private life.",
+  "start": 69.276,
+  "speechEnd": 76.402,
+  "next": 77.349
+ },
+ {
+  "text": "It was a story about the global AI race.",
+  "start": 77.349,
+  "speechEnd": 79.918,
+  "next": 81.047
+ },
+ {
+  "text": "And the uncomfortable question at its center was simple.",
+  "start": 81.047,
+  "speechEnd": 83.616,
+  "next": 84.047
+ },
+ {
+  "text": "How much can one person's private decisions matter when that person controls a company sitting at the center of a geopolitical struggle?",
+  "start": 84.047,
+  "speechEnd": 91.041,
+  "next": 91.451
+ },
+ {
+  "text": "To understand what happened inside that hearing room, we need to start with the company itself.",
+  "start": 91.451,
+  "speechEnd": 97.922,
+  "next": 98.3
+ },
+ {
+  "text": "For most of its early history, NVIDIA was known for graphics cards.",
+  "start": 99.509,
+  "speechEnd": 102.597,
+  "next": 103.235
+ },
+ {
+  "text": "The technology that made computer games look more realistic.",
+  "start": 103.235,
+  "speechEnd": 106.025,
+  "next": 107.032
+ },
+ {
+  "text": "But then artificial intelligence changed everything.",
+  "start": 107.032,
+  "speechEnd": 109.638,
+  "next": 110.676
+ },
+ {
+  "text": "The same parallel-processing technology that helped render video games became essential for training advanced AI models.",
+  "start": 110.676,
+  "speechEnd": 116.974,
+  "next": 117.896
+ },
+ {
+  "text": "Suddenly, NVIDIA was no longer just selling components to gamers.",
+  "start": 117.896,
+  "speechEnd": 125.848,
+  "next": 126.717
+ },
+ {
+  "text": "It was supplying the computing infrastructure behind the modern AI industry.",
+  "start": 126.717,
+  "speechEnd": 130.103,
+  "next": 130.413
+ },
+ {
+  "text": "Its chips became critical to data centers, cloud companies, research laboratories, and some of the largest technology businesses on Earth.",
+  "start": 130.413,
+  "speechEnd": 134.259,
+  "next": 135.339
+ },
+ {
+  "text": "And that created a problem Washington could not ignore.",
+  "start": 135.339,
+  "speechEnd": 137.964,
+  "next": 138.803
+ },
+ {
+  "text": "The most advanced AI chips were no longer ordinary commercial products.",
+  "start": 138.803,
+  "speechEnd": 142.518,
+  "next": 143.209
+ },
+ {
+  "text": "They were strategic assets.",
+  "start": 143.209,
+  "speechEnd": 144.659,
+  "next": 145.662
+ },
+ {
+  "text": "The United States wanted to maintain an advantage over China in advanced computing.",
+  "start": 145.662,
+  "speechEnd": 149.687,
+  "next": 150.774
+ },
+ {
+  "text": "Export restrictions were introduced to limit China's access to certain high-performance semiconductor technologies.",
+  "start": 150.774,
+  "speechEnd": 156.307,
+  "next": 157.234
+ },
+ {
+  "text": "The objective was straightforward.",
+  "start": 157.234,
+  "speechEnd": 158.592,
+  "next": 159.328
+ },
+ {
+  "text": "Prevent restricted technology from strengthening China's advanced AI and military capabilities.",
+  "start": 159.328,
+  "speechEnd": 164.403,
+  "next": 165.601
+ },
+ {
+  "text": "But controlling the movement of technology across international supply chains is not straightforward.",
+  "start": 165.601,
+  "speechEnd": 170.593,
+  "next": 171.524
+ },
+ {
+  "text": "A chip can be manufactured in one country.",
+  "start": 171.524,
+  "speechEnd": 173.703,
+  "next": 174.304
+ },
+ {
+  "text": "Sold to a customer in another.",
+  "start": 174.304,
+  "speechEnd": 175.744,
+  "next": 176.422
+ },
+ {
+  "text": "Installed in a data center somewhere else.",
+  "start": 176.422,
+  "speechEnd": 178.444,
+  "next": 179.124
+ },
+ {
+  "text": "And eventually end up somewhere its original seller never intended.",
+  "start": 179.124,
+  "speechEnd": 182.252,
+  "next": 183.139
+ },
+ {
+  "text": "That is the problem Washington was trying to solve.",
+  "start": 183.139,
+  "speechEnd": 185.443,
+  "next": 186.182
+ },
+ {
+  "text": "And NVIDIA was right in the middle of it.",
+  "start": 186.182,
+  "speechEnd": 187.859,
+  "next": 189.131
+ },
+ {
+  "text": "By December 2026, questions about the company's export controls had become questions about American national security.",
+  "start": 189.131,
+  "speechEnd": 195.788,
+  "next": 196.681
+ },
+ {
+  "text": "And Jensen Huang was no longer simply answering questions about a technology business.",
+  "start": 196.681,
+  "speechEnd": 201.051,
+  "next": 201.917
+ },
+ {
+  "text": "He was being asked to explain how that business operated inside a geopolitical conflict.",
+  "start": 201.917,
+  "speechEnd": 206.617,
+  "next": 207.024
+ },
+ {
+  "text": "The relationship at the center of the controversy did not begin in a boardroom.",
+  "start": 208.24,
+  "speechEnd": 211.765,
+  "next": 212.674
+ },
+ {
+  "text": "According to Huang's testimony, he first met Alice Huang toward the end of 2023.",
+  "start": 212.674,
+  "speechEnd": 216.931,
+  "next": 217.678
+ },
+ {
+  "text": "It was at a dinner event in Southeast Asia.",
+  "start": 217.678,
+  "speechEnd": 219.533,
+  "next": 220.433
+ },
+ {
+  "text": "The gathering was organized for new cloud customers.",
+  "start": 220.433,
+  "speechEnd": 223.89,
+  "next": 224.245
+ },
+ {
+  "text": "There were customers, salespeople, and business representatives.",
+  "start": 224.245,
+  "speechEnd": 226.256,
+  "next": 226.979
+ },
+ {
+  "text": "Nothing about the meeting was publicly presented as unusual at the time.",
+  "start": 226.979,
+  "speechEnd": 230.302,
+  "next": 231.242
+ },
+ {
+  "text": "But the relationship eventually became personal.",
+  "start": 231.242,
+  "speechEnd": 233.251,
+  "next": 234.525
+ },
+ {
+  "text": "During the Senate hearing, Huang acknowledged an affair with Alice.",
+  "start": 234.525,
+  "speechEnd": 240.165,
+  "next": 240.714
+ },
+ {
+  "text": "He said it began in late 2024 and continued until late 2025 or early 2026.",
+  "start": 240.714,
+  "speechEnd": 244.504,
+  "next": 245.118
+ },
+ {
+  "text": "He also acknowledged that he had been unfaithful to his wife.",
+  "start": 245.118,
+  "speechEnd": 248.045,
+  "next": 249.006
+ },
+ {
+  "text": "In his opening statement, he did not attempt to present the situation as a minor mistake.",
+  "start": 249.006,
+  "speechEnd": 253.27,
+  "next": 253.861
+ },
+ {
+  "text": "He said his actions had hurt his wife, his children, and their families.",
+  "start": 253.861,
+  "speechEnd": 257.724,
+  "next": 264.327
+ },
+ {
+  "text": "He expressed regret.",
+  "start": 264.327,
+  "speechEnd": 265.131,
+  "next": 266.291
+ },
+ {
+  "text": "But senators were interested in something beyond the personal consequences.",
+  "start": 266.291,
+  "speechEnd": 269.993,
+  "next": 270.733
+ },
+ {
+  "text": "Who was Alice?",
+  "start": 270.733,
+  "speechEnd": 271.387,
+  "next": 272.082
+ },
+ {
+  "text": "What was her business role?",
+  "start": 272.082,
+  "speechEnd": 273.083,
+  "next": 273.586
+ },
+ {
+  "text": "And why did her relationship with the head of NVIDIA matter to American national security?",
+  "start": 273.586,
+  "speechEnd": 278.302,
+  "next": 279.44
+ },
+ {
+  "text": "Alice was associated with a Singapore-based company called Megaspeed.",
+  "start": 279.44,
+  "speechEnd": 282.703,
+  "next": 283.526
+ },
+ {
+  "text": "The company had a business relationship involving NVIDIA technology.",
+  "start": 283.526,
+  "speechEnd": 286.862,
+  "next": 287.564
+ },
+ {
+  "text": "And reports raised questions about whether advanced chips were being diverted through commercial supply chains toward China.",
+  "start": 287.564,
+  "speechEnd": 293.721,
+  "next": 294.797
+ },
+ {
+  "text": "U.S. officials had also raised concerns about Alice's possible connections to Chinese intelligence.",
+  "start": 294.797,
+  "speechEnd": 299.65,
+  "next": 300.482
+ },
+ {
+  "text": "That allegation was central to the questioning.",
+  "start": 300.482,
+  "speechEnd": 302.679,
+  "next": 303.398
+ },
+ {
+  "text": "But an important distinction matters here.",
+  "start": 303.398,
+  "speechEnd": 305.077,
+  "next": 305.821
+ },
+ {
+  "text": "Being investigated or suspected is not the same as being proven to be an intelligence operative.",
+  "start": 305.821,
+  "speechEnd": 310.978,
+  "next": 311.779
+ },
+ {
+  "text": "Huang said he did not believe Alice was a Chinese spy.",
+  "start": 311.779,
+  "speechEnd": 314.567,
+  "next": 315.295
+ },
+ {
+  "text": "He also said the U.S. government had never given him a defensive intelligence briefing about her.",
+  "start": 315.295,
+  "speechEnd": 319.663,
+  "next": 320.44
+ },
+ {
+  "text": "And he denied providing her with sensitive or confidential NVIDIA information.",
+  "start": 320.44,
+  "speechEnd": 324.606,
+  "next": 325.646
+ },
+ {
+  "text": "Those answers would become some of the most important parts of the hearing.",
+  "start": 325.646,
+  "speechEnd": 328.707,
+  "next": 329.428
+ },
+ {
+  "text": "Because the question was no longer simply whether Huang had a relationship.",
+  "start": 329.428,
+  "speechEnd": 332.833,
+  "next": 333.483
+ },
+ {
+  "text": "It was whether that relationship created risks that he, and the company, should have recognized.",
+  "start": 333.483,
+  "speechEnd": 338.189,
+  "next": 338.531
+ },
+ {
+  "text": "One of the most revealing exchanges came when senators questioned Huang about an earlier public statement from NVIDIA.",
+  "start": 339.98,
+  "speechEnd": 345.567,
+  "next": 346.422
+ },
+ {
+  "text": "The company's representative had described Huang's interactions with Alice as normal and not unusual.",
+  "start": 346.422,
+  "speechEnd": 351.397,
+  "next": 352.211
+ },
+ {
+  "text": "Senator Jack Reed challenged that description.",
+  "start": 352.211,
+  "speechEnd": 354.3,
+  "next": 355.288
+ },
+ {
+  "text": "He wanted to know whether the statement accurately represented the relationship.",
+  "start": 355.288,
+  "speechEnd": 358.632,
+  "next": 358.916
+ },
+ {
+  "text": "Huang responded that he had not shared information about having sex with Alice.",
+  "start": 358.916,
+  "speechEnd": 363.617,
+  "next": 364.152
+ },
+ {
+  "text": "It was an extraordinary answer.",
+  "start": 364.152,
+  "speechEnd": 365.711,
+  "next": 366.549
+ },
+ {
+  "text": "Not because it established a new fact about the relationship.",
+  "start": 366.549,
+  "speechEnd": 369.392,
+  "next": 369.758
+ },
+ {
+  "text": "But because it exposed a gap between what the public had been told and what the CEO now acknowledged.",
+  "start": 369.758,
+  "speechEnd": 375.908,
+  "next": 376.826
+ },
+ {
+  "text": "Reed pushed further.",
+  "start": 376.826,
+  "speechEnd": 377.702,
+  "next": 378.409
+ },
+ {
+  "text": "Had Huang allowed his company's representative to make a misleading statement?",
+  "start": 378.409,
+  "speechEnd": 382.363,
+  "next": 383.135
+ },
+ {
+  "text": "Had he known the public was receiving an incomplete picture?",
+  "start": 383.135,
+  "speechEnd": 385.862,
+  "next": 386.683
+ },
+ {
+  "text": "And why had he not corrected it?",
+  "start": 386.683,
+  "speechEnd": 388.212,
+  "next": 389.087
+ },
+ {
+  "text": "Huang maintained that he had not shared the information about his sexual relationship.",
+  "start": 389.087,
+  "speechEnd": 393.147,
+  "next": 394.198
+ },
+ {
+  "text": "Later, Senator Chris Van Hollen also questioned whether a sexual relationship with someone connected to a major recipient of NVIDIA technology could reasonably be described as normal business interaction.",
+  "start": 394.198,
+  "speechEnd": 405.778,
+  "next": 406.83
+ },
+ {
+  "text": "Huang tried to separate the personal relationship from the company's commercial operations.",
+  "start": 406.83,
+  "speechEnd": 411.394,
+  "next": 411.853
+ },
+ {
+  "text": "He said the business relationship was managed by his business team.",
+  "start": 411.853,
+  "speechEnd": 415.116,
+  "next": 416.104
+ },
+ {
+  "text": "That distinction became a major issue.",
+  "start": 416.104,
+  "speechEnd": 418.175,
+  "next": 418.866
+ },
+ {
+  "text": "Because corporate governance is not only about whether a CEO personally approves a purchase order.",
+  "start": 418.866,
+  "speechEnd": 423.75,
+  "next": 424.337
+ },
+ {
+  "text": "It is also about whether the company's leadership identifies conflicts of interest, discloses relevant information, and creates safeguards when personal relationships overlap with business relationships.",
+  "start": 424.337,
+  "speechEnd": 435.452,
+  "next": 436.286
+ },
+ {
+  "text": "And that is where the hearing became much more serious.",
+  "start": 436.286,
+  "speechEnd": 438.682,
+  "next": 439.235
+ },
+ {
+  "text": "Now consider the business at the center of the controversy.",
+  "start": 440.49,
+  "speechEnd": 443.194,
+  "next": 443.78
+ },
+ {
+  "text": "Megaspeed.",
+  "start": 443.78,
+  "speechEnd": 444.429,
+  "next": 445.129
+ },
+ {
+  "text": "The company was connected to Alice Huang, and its dealings with NVIDIA attracted scrutiny over the possible diversion of advanced chips.",
+  "start": 445.129,
+  "speechEnd": 452.273,
+  "next": 452.727
+ },
+ {
+  "text": "The concern was that technology subject to U.S. export restrictions could reach Chinese customers through intermediary companies and complex distribution networks.",
+  "start": 452.727,
+  "speechEnd": 462.222,
+  "next": 462.796
+ },
+ {
+  "text": "This is not a simple problem.",
+  "start": 462.796,
+  "speechEnd": 464.625,
+  "next": 465.431
+ },
+ {
+  "text": "A manufacturer may sell to an authorized customer.",
+  "start": 465.431,
+  "speechEnd": 467.874,
+  "next": 468.312
+ },
+ {
+  "text": "That customer may operate through subsidiaries, distributors, cloud providers, and other commercial partners.",
+  "start": 468.312,
+  "speechEnd": 474.101,
+  "next": 474.609
+ },
+ {
+  "text": "And once a product moves through several layers of a supply chain, tracing its final destination becomes difficult.",
+  "start": 474.609,
+  "speechEnd": 480.589,
+  "next": 481.946
+ },
+ {
+  "text": "During the hearing, senators pressed Huang on what NVIDIA knew about the possibility of restricted chips being diverted.",
+  "start": 481.946,
+  "speechEnd": 488.075,
+  "next": 497.507
+ },
+ {
+  "text": "Huang said he first became aware of government scrutiny involving Megaspeed in 2024.",
+  "start": 497.507,
+  "speechEnd": 502.098,
+  "next": 502.881
+ },
+ {
+  "text": "NVIDIA conducted its own investigation.",
+  "start": 502.881,
+  "speechEnd": 504.807,
+  "next": 505.555
+ },
+ {
+  "text": "But Huang said the company could not substantiate the claims that Megaspeed was diverting chips to China.",
+  "start": 505.555,
+  "speechEnd": 510.418,
+  "next": 520.28
+ },
+ {
+  "text": "The company eventually placed Megaspeed on its no-sell list in June 2025.",
+  "start": 520.28,
+  "speechEnd": 524.975,
+  "next": 525.88
+ },
+ {
+  "text": "That decision matters.",
+  "start": 525.88,
+  "speechEnd": 526.853,
+  "next": 527.331
+ },
+ {
+  "text": "Because it shows the commercial relationship had become a compliance concern.",
+  "start": 527.331,
+  "speechEnd": 530.709,
+  "next": 531.678
+ },
+ {
+  "text": "But there was another important moment.",
+  "start": 531.678,
+  "speechEnd": 533.332,
+  "next": 534.177
+ },
+ {
+  "text": "Huang acknowledged that computers containing NVIDIA chips were being smuggled.",
+  "start": 534.177,
+  "speechEnd": 538.012,
+  "next": 547.699
+ },
+ {
+  "text": "That was a significant shift from earlier public confidence about the company's ability to prevent such diversion.",
+  "start": 547.699,
+  "speechEnd": 553.059,
+  "next": 553.966
+ },
+ {
+  "text": "He explained that NVIDIA could control its own sales and strengthen monitoring.",
+  "start": 553.966,
+  "speechEnd": 558.044,
+  "next": 558.847
+ },
+ {
+  "text": "But it could not independently control every stage of a complicated global supply chain.",
+  "start": 558.847,
+  "speechEnd": 563.221,
+  "next": 564.108
+ },
+ {
+  "text": "And that raises a much bigger question.",
+  "start": 564.108,
+  "speechEnd": 565.849,
+  "next": 566.678
+ },
+ {
+  "text": "If the world's most important AI chipmaker cannot completely control where its technology eventually ends up, how effective can export restrictions really be?",
+  "start": 566.678,
+  "speechEnd": 575.142,
+  "next": 575.681
+ },
+ {
+  "text": "Some of the sharpest questioning focused on what Huang should have recognized.",
+  "start": 577.033,
+  "speechEnd": 580.607,
+  "next": 581.523
+ },
+ {
+  "text": "Senator John Kennedy challenged the idea that the CEO of a company this important could remain unaware of potential risks surrounding a business partner.",
+  "start": 581.523,
+  "speechEnd": 589.372,
+  "next": 590.266
+ },
+ {
+  "text": "He raised questions about Alice's access, her business connections, and the scale of the commercial activity surrounding NVIDIA technology.",
+  "start": 590.266,
+  "speechEnd": 597.675,
+  "next": 598.659
+ },
+ {
+  "text": "The questioning became uncomfortable.",
+  "start": 598.659,
+  "speechEnd": 600.025,
+  "next": 600.934
+ },
+ {
+  "text": "At one point, Kennedy used humor to challenge Huang's explanations.",
+  "start": 600.934,
+  "speechEnd": 604.212,
+  "next": 610.093
+ },
+ {
+  "text": "But beneath the exchanges was a serious issue.",
+  "start": 610.093,
+  "speechEnd": 612.537,
+  "next": 613.497
+ },
+ {
+  "text": "A CEO does not need to personally manage every customer relationship.",
+  "start": 613.497,
+  "speechEnd": 617.221,
+  "next": 617.931
+ },
+ {
+  "text": "Large companies have sales departments, compliance teams, lawyers, and internal controls.",
+  "start": 617.931,
+  "speechEnd": 622.771,
+  "next": 623.257
+ },
+ {
+  "text": "But the CEO is still responsible for the culture and oversight of the organization.",
+  "start": 623.257,
+  "speechEnd": 631.294,
+  "next": 632.126
+ },
+ {
+  "text": "Huang acknowledged that he should have been more careful.",
+  "start": 632.126,
+  "speechEnd": 635.177,
+  "next": 641.617
+ },
+ {
+  "text": "He also said he never provided Alice with confidential information.",
+  "start": 641.617,
+  "speechEnd": 645.219,
+  "next": 646.344
+ },
+ {
+  "text": "And he maintained that he did not believe she was a Chinese intelligence asset.",
+  "start": 646.344,
+  "speechEnd": 649.612,
+  "next": 650.303
+ },
+ {
+  "text": "The committee was not simply asking whether Huang had done something illegal.",
+  "start": 650.303,
+  "speechEnd": 654.25,
+  "next": 655.193
+ },
+ {
+  "text": "It was asking whether he had understood the environment in which NVIDIA was operating.",
+  "start": 655.193,
+  "speechEnd": 659.962,
+  "next": 660.573
+ },
+ {
+  "text": "Because the risks surrounding advanced AI technology were no longer ordinary business risks.",
+  "start": 660.573,
+  "speechEnd": 664.366,
+  "next": 664.701
+ },
+ {
+  "text": "They were geopolitical risks.",
+  "start": 664.701,
+  "speechEnd": 667.06,
+  "next": 667.549
+ },
+ {
+  "text": "And a company operating at that scale has to consider who benefits from its technology, how it moves, and what happens after a sale is completed.",
+  "start": 667.549,
+  "speechEnd": 676.288,
+  "next": 676.884
+ },
+ {
+  "text": "There was another uncomfortable issue.",
+  "start": 678.12,
+  "speechEnd": 680.099,
+  "next": 680.927
+ },
+ {
+  "text": "Corporate governance.",
+  "start": 680.927,
+  "speechEnd": 681.729,
+  "next": 682.63
+ },
+ {
+  "text": "Huang was not only questioned about Alice.",
+  "start": 682.63,
+  "speechEnd": 684.66,
+  "next": 685.111
+ },
+ {
+  "text": "He was questioned about what NVIDIA's board knew.",
+  "start": 685.111,
+  "speechEnd": 687.307,
+  "next": 688.263
+ },
+ {
+  "text": "Senators asked whether he had disclosed his relationships to the company and whether the board had received accurate information.",
+  "start": 688.263,
+  "speechEnd": 693.958,
+  "next": 694.851
+ },
+ {
+  "text": "Huang said he had not volunteered information about the affairs to the board.",
+  "start": 694.851,
+  "speechEnd": 698.177,
+  "next": 698.873
+ },
+ {
+  "text": "He also said the board had not directly asked him about them until recently.",
+  "start": 698.873,
+  "speechEnd": 702.034,
+  "next": 702.97
+ },
+ {
+  "text": "The distinction is important.",
+  "start": 702.97,
+  "speechEnd": 704.432,
+  "next": 705.022
+ },
+ {
+  "text": "Not volunteering information is not necessarily the same as making a false statement.",
+  "start": 705.022,
+  "speechEnd": 709.318,
+  "next": 709.837
+ },
+ {
+  "text": "But it creates a difficult governance question.",
+  "start": 709.837,
+  "speechEnd": 711.872,
+  "next": 712.725
+ },
+ {
+  "text": "When a CEO's personal relationship overlaps with a company executive or a major commercial relationship, what information should the board receive?",
+  "start": 712.725,
+  "speechEnd": 720.716,
+  "next": 721.278
+ },
+ {
+  "text": "And who decides what is relevant?",
+  "start": 721.278,
+  "speechEnd": 722.807,
+  "next": 723.98
+ },
+ {
+  "text": "Huang also faced questions about his security clearance and whether the relationship should have been disclosed.",
+  "start": 723.98,
+  "speechEnd": 729.088,
+  "next": 729.836
+ },
+ {
+  "text": "He said his lawyers had advised him that he did not need to disclose it.",
+  "start": 729.836,
+  "speechEnd": 732.941,
+  "next": 733.828
+ },
+ {
+  "text": "That answer did not end the debate.",
+  "start": 733.828,
+  "speechEnd": 735.448,
+  "next": 736.208
+ },
+ {
+  "text": "Senators were concerned about whether a relationship involving someone under national security scrutiny should have been treated differently.",
+  "start": 736.208,
+  "speechEnd": 742.403,
+  "next": 743.08
+ },
+ {
+  "text": "Huang's personal life had now become connected to corporate oversight.",
+  "start": 743.08,
+  "speechEnd": 746.836,
+  "next": 747.679
+ },
+ {
+  "text": "And his own opening statement made clear that he understood the damage.",
+  "start": 747.679,
+  "speechEnd": 751.001,
+  "next": 751.854
+ },
+ {
+  "text": "He said he had made serious mistakes.",
+  "start": 751.854,
+  "speechEnd": 753.544,
+  "next": 754.141
+ },
+ {
+  "text": "He said he had been unfaithful to his wife.",
+  "start": 754.141,
+  "speechEnd": 755.998,
+  "next": 756.703
+ },
+ {
+  "text": "And he accepted responsibility for the turmoil his actions had brought to NVIDIA.",
+  "start": 756.703,
+  "speechEnd": 760.895,
+  "next": 766.668
+ },
+ {
+  "text": "But the bigger question remained.",
+  "start": 766.668,
+  "speechEnd": 768.197,
+  "next": 769.023
+ },
+ {
+  "text": "Can a company build world-changing technology while relying on leadership decisions that are not always visible to its board, its shareholders, or the public?",
+  "start": 769.023,
+  "speechEnd": 777.536,
+  "next": 777.954
+ },
+ {
+  "text": "The hearing was also about the relationship between technology companies and the American government.",
+  "start": 779.202,
+  "speechEnd": 783.927,
+  "next": 784.747
+ },
+ {
+  "text": "NVIDIA operates in a world where commercial decisions can have national security consequences.",
+  "start": 784.747,
+  "speechEnd": 789.441,
+  "next": 790.145
+ },
+ {
+  "text": "Its customers want access to powerful chips.",
+  "start": 790.145,
+  "speechEnd": 792.388,
+  "next": 792.983
+ },
+ {
+  "text": "The United States wants to maintain its technological advantage.",
+  "start": 792.983,
+  "speechEnd": 798.875,
+  "next": 799.563
+ },
+ {
+  "text": "China wants access to advanced computing.",
+  "start": 799.563,
+  "speechEnd": 802.407,
+  "next": 802.77
+ },
+ {
+  "text": "And the government must decide which products can be exported, under what conditions, and to whom.",
+  "start": 802.77,
+  "speechEnd": 804.893,
+  "next": 805.859
+ },
+ {
+  "text": "Huang has consistently argued that American technology should remain the foundation of global AI infrastructure.",
+  "start": 805.859,
+  "speechEnd": 811.842,
+  "next": 812.503
+ },
+ {
+  "text": "His argument is that if American companies lose access to global markets, foreign competitors may gain influence.",
+  "start": 812.503,
+  "speechEnd": 818.617,
+  "next": 819.274
+ },
+ {
+  "text": "But senators raised a different concern.",
+  "start": 819.274,
+  "speechEnd": 821.166,
+  "next": 821.989
+ },
+ {
+  "text": "What if selling technology into international markets makes it harder to prevent sensitive computing capabilities from reaching restricted destinations?",
+  "start": 821.989,
+  "speechEnd": 832.026,
+  "next": 832.783
+ },
+ {
+  "text": "That is the policy conflict.",
+  "start": 832.783,
+  "speechEnd": 837.018,
+  "next": 837.44
+ },
+ {
+  "text": "One side emphasizes commercial leadership and the global reach of American technology.",
+  "start": 837.44,
+  "speechEnd": 839.823,
+  "next": 840.207
+ },
+ {
+  "text": "The other emphasizes control, security, and preventing strategic competitors from acquiring restricted capabilities.",
+  "start": 840.207,
+  "speechEnd": 848.3,
+  "next": 849.016
+ },
+ {
+  "text": "The hearing also touched on Huang's relationship with the Trump administration.",
+  "start": 849.016,
+  "speechEnd": 852.524,
+  "next": 852.959
+ },
+ {
+  "text": "He was questioned about political access, communications with the president, and the circumstances surrounding his return to NVIDIA's leadership.",
+  "start": 852.959,
+  "speechEnd": 862.651,
+  "next": 863.415
+ },
+ {
+  "text": "Huang denied receiving special treatment or making improper arrangements for personal financial benefit.",
+  "start": 863.415,
+  "speechEnd": 864.748,
+  "next": 865.556
+ },
+ {
+  "text": "But the broader issue was clear.",
+  "start": 865.556,
+  "speechEnd": 869.31,
+  "next": 869.805
+ },
+ {
+  "text": "When a company becomes central to national economic and security policy, its CEO inevitably becomes a political figure as well.",
+  "start": 869.805,
+  "speechEnd": 876.281,
+  "next": 876.821
+ },
+ {
+  "text": "Not because the CEO holds public office.",
+  "start": 876.821,
+  "speechEnd": 882.896,
+  "next": 884.141
+ },
+ {
+  "text": "But because decisions made inside that company can affect the balance of technological power between nations.",
+  "start": 884.141,
+  "speechEnd": 885.692,
+  "next": 886.067
+ },
+ {
+  "text": "And that brings us back to the chips.",
+  "start": 886.067,
+  "speechEnd": 890.161,
+  "next": 890.885
+ },
+ {
+  "text": "Because the most important question was never simply who Jensen Huang was dating.",
+  "start": 890.885,
+  "speechEnd": 897.848,
+  "next": 898.239
+ },
+ {
+  "text": "It was whether America could trust the systems responsible for controlling technology that may shape the next generation of military, economic, and artificial intelligence capabilities.",
+  "start": 898.239,
+  "speechEnd": 905.298,
+  "next": 905.617
+ },
+ {
+  "text": "By the end of the hearing, there was no single answer that resolved every question.",
+  "start": 907.107,
+  "speechEnd": 911.643,
+  "next": 912.631
+ },
+ {
+  "text": "Huang acknowledged his affair.",
+  "start": 912.631,
+  "speechEnd": 914.055,
+  "next": 914.84
+ },
+ {
+  "text": "He admitted he had been unfaithful to his wife.",
+  "start": 914.84,
+  "speechEnd": 916.802,
+  "next": 917.71
+ },
+ {
+  "text": "He acknowledged that he had not shared the sexual nature of the relationship when his company's earlier public statement described his interactions with Alice as normal.",
+  "start": 917.71,
+  "speechEnd": 925.758,
+  "next": 926.799
+ },
+ {
+  "text": "He denied providing her with confidential information.",
+  "start": 926.799,
+  "speechEnd": 929.13,
+  "next": 929.914
+ },
+ {
+  "text": "He said he did not believe she was a Chinese spy.",
+  "start": 929.914,
+  "speechEnd": 932.267,
+  "next": 933.221
+ },
+ {
+  "text": "And he maintained that NVIDIA did not knowingly sell restricted chips to customers it believed would divert them to China.",
+  "start": 933.221,
+  "speechEnd": 939.832,
+  "next": 940.869
+ },
+ {
+  "text": "But the committee was left with difficult questions.",
+  "start": 940.869,
+  "speechEnd": 942.88,
+  "next": 943.889
+ },
+ {
+  "text": "What did NVIDIA know about Megaspeed?",
+  "start": 943.889,
+  "speechEnd": 945.617,
+  "next": 946.715
+ },
+ {
+  "text": "How effectively could the company monitor the final destinations of its chips?",
+  "start": 946.715,
+  "speechEnd": 950.389,
+  "next": 951.28
+ },
+ {
+  "text": "Were the company's internal controls strong enough?",
+  "start": 951.28,
+  "speechEnd": 953.615,
+  "next": 954.346
+ },
+ {
+  "text": "And did the CEO provide his board with the information it needed to assess potential risks?",
+  "start": 954.346,
+  "speechEnd": 959.245,
+  "next": 960.215
+ },
+ {
+  "text": "These are not small questions.",
+  "start": 960.215,
+  "speechEnd": 961.465,
+  "next": 962.517
+ },
+ {
+  "text": "NVIDIA is one of the central companies in the global AI economy.",
+  "start": 962.517,
+  "speechEnd": 965.858,
+  "next": 966.563
+ },
+ {
+  "text": "Its technology supports the infrastructure behind an enormous range of modern computing systems.",
+  "start": 966.563,
+  "speechEnd": 971.196,
+  "next": 972.033
+ },
+ {
+  "text": "And the United States is trying to protect its advantage in an increasingly competitive technological environment.",
+  "start": 972.033,
+  "speechEnd": 978.635,
+  "next": 978.948
+ },
+ {
+  "text": "That is why this hearing matters.",
+  "start": 978.948,
+  "speechEnd": 980.192,
+  "next": 981.014
+ },
+ {
+  "text": "The personal scandal attracted attention.",
+  "start": 981.014,
+  "speechEnd": 983.241,
+  "next": 983.918
+ },
+ {
+  "text": "But the larger issue is the relationship between private corporate power and public national security.",
+  "start": 983.918,
+  "speechEnd": 989.594,
+  "next": 990.504
+ },
+ {
+  "text": "A CEO can build a company worth hundreds of billions of dollars.",
+  "start": 990.504,
+  "speechEnd": 993.911,
+  "next": 994.36
+ },
+ {
+  "text": "He can influence the direction of an entire industry.",
+  "start": 994.36,
+  "speechEnd": 996.804,
+  "next": 997.479
+ },
+ {
+  "text": "He can become one of the most important figures in the global technology race.",
+  "start": 997.479,
+  "speechEnd": 1000.902,
+  "next": 1001.689
+ },
+ {
+  "text": "But none of that removes the need for transparency, oversight, and accountability.",
+  "start": 1001.689,
+  "speechEnd": 1006.478,
+  "next": 1007.317
+ },
+ {
+  "text": "And perhaps that is the most important lesson from this hearing.",
+  "start": 1007.317,
+  "speechEnd": 1010.486,
+  "next": 1011.382
+ },
+ {
+  "text": "The future of artificial intelligence will not be determined by chips alone.",
+  "start": 1011.382,
+  "speechEnd": 1015.238,
+  "next": 1016.022
+ },
+ {
+  "text": "It will also be determined by the people, companies, governments, and institutions responsible for controlling them.",
+  "start": 1016.022,
+  "speechEnd": 1022.431,
+  "next": 1023.319
+ },
+ {
+  "text": "Because in the AI race, a private business decision can become a national security question.",
+  "start": 1023.319,
+  "speechEnd": 1028.034,
+  "next": 1028.828
+ },
+ {
+  "text": "And a personal relationship can expose weaknesses that a billion-dollar company never expected to confront.",
+  "start": 1028.828,
+  "speechEnd": 1033.909,
+  "next": 1034.859
+ },
+ {
+  "text": "The question now is not whether NVIDIA can build the next generation of AI technology.",
+  "start": 1034.859,
+  "speechEnd": 1039.018,
+  "next": 1039.92
+ },
+ {
+  "text": "It is whether the systems surrounding that technology are strong enough to protect it.",
+  "start": 1039.92,
+  "speechEnd": 1043.76,
+  "next": 1044.67
+ },
+ {
+  "text": "This is The Crimson Forecast.",
+  "start": 1044.67,
+  "speechEnd": 1046.391,
+  "next": 1047.118
+ },
+ {
+  "text": "And the next chapter of the AI race is only beginning.",
+  "start": 1047.118,
+  "speechEnd": 1049.904,
+  "next": 1050.29
+ }
+]

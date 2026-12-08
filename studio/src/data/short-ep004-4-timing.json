@@ -1,0 +1,72 @@
+[
+ {
+  "text": "America's only big rare earth mine used to ship its ore to China.",
+  "start": 0.0,
+  "speechEnd": 4.32,
+  "next": 5.0,
+  "conf": 0.92
+ },
+ {
+  "text": "It stopped in April twenty twenty-five.",
+  "start": 5.0,
+  "speechEnd": 5.96,
+  "next": 7.54,
+  "conf": 0.57
+ },
+ {
+  "text": "The mine is Mountain Pass, in California.",
+  "start": 7.54,
+  "speechEnd": 9.48,
+  "next": 10.14,
+  "conf": 1.0
+ },
+ {
+  "text": "Its owner, MP Materials, sent its concentrate across the Pacific to be separated.",
+  "start": 10.14,
+  "speechEnd": 14.8,
+  "next": 15.5,
+  "conf": 1.0
+ },
+ {
+  "text": "Then China's tariffs hit, and the shipments stopped.",
+  "start": 15.5,
+  "speechEnd": 18.62,
+  "next": 19.86,
+  "conf": 0.88
+ },
+ {
+  "text": "The Pentagon put four hundred million dollars into MP.",
+  "start": 19.86,
+  "speechEnd": 22.18,
+  "next": 22.68,
+  "conf": 0.67
+ },
+ {
+  "text": "Its big magnet plant is due in twenty twenty-eight.",
+  "start": 22.68,
+  "speechEnd": 24.32,
+  "next": 25.62,
+  "conf": 0.7
+ },
+ {
+  "text": "But the deadline for American defense contractors is January first.",
+  "start": 25.62,
+  "speechEnd": 28.66,
+  "next": 30.48,
+  "conf": 0.9
+ },
+ {
+  "text": "The lesson?",
+  "start": 30.48,
+  "speechEnd": 30.94,
+  "next": 31.82,
+  "conf": 1.0
+ },
+ {
+  "text": "You can dig the ore at home and still depend on someone else to finish the job.",
+  "start": 31.82,
+  "speechEnd": 35.8,
+  "next": 36.89,
+  "conf": 1.0
+ }
+]
