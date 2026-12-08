@@ -28,6 +28,8 @@ export type CustomProp = {
   hero?: boolean;
   /** default scale of the whole prop */
   scale?: number;
+  /** a long simulation that spans several scenes and is driven by absolute episode time: Compose gives it no pop-in / fade / drift */
+  continuous?: boolean;
   Comp: React.FC<CustomCompProps>;
   /** sound events relative to the scene start; `t` is when the prop appears, in seconds */
   events: (t: number, it: Record<string, any>) => Ev[];

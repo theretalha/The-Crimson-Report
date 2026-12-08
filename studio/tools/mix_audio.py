@@ -35,7 +35,7 @@ SR = K.SR
 CR = 200  # control rate for gain curves (Hz)
 FPS = 30
 FAMILY = {"title": "text", "stat": "text", "split": "text", "cards": "text", "icon": "icon", "photos": "photo",
-          "headline": "clip", "document": "clip", "newspaper": "clip", "tweet": "clip", "map": "map", "timeline": "tl", "recipe": "clip", "chart": "tl", "entities": "tl"}
+          "headline": "clip", "document": "clip", "newspaper": "clip", "tweet": "clip", "map": "map", "timeline": "tl", "recipe": "clip", "chart": "tl", "entities": "tl", "component": "clip"}
 PENT = [587.33, 698.46, 880.0, 1046.5, 1174.66]  # D5 F5 A5 C6 D6
 
 
@@ -69,6 +69,7 @@ def main():
     ap.add_argument("--bed-offset", type=float, default=0.0, help="dB; raise (+) or lower (-) the bed. 0 = default (sub -15 dB, low -18 dB under the voice)")
     ap.add_argument("--stems", default=None, help="folder: also write bed.wav and sfx.wav so each part can be heard alone")
     ap.add_argument("--hits-offset", type=float, default=0.0, help="dB added to every sound effect")
+    ap.add_argument("--chapter-cue", choices=["braam", "soft", "none"], default="braam", help="sound at a new chapter: braam (old, loud; EP 003 default), soft (short quiet thump, no silence dip), none")
     a = ap.parse_args()
 
     voice = load_voice(a.voice) * 0.72  # headroom for the hits; the final loudness step brings the whole mix back up
@@ -98,7 +99,9 @@ def main():
         arr = np.zeros(len(D))
         for k, c in enumerate(cues):
             end = cues[k + 1]["start"] if k + 1 < len(cues) else total + 1
-            arr[int(c["start"] * CR) : int(end * CR)] = 1.0 if c["mood"] == name else 0.0
+            # the four new episode colours (navy/forest/plum/slate, DIRECTOR-NOTES 54) carry the "context" bed; old moods are unchanged
+            m = "context" if c["mood"] in ("navy", "forest", "plum", "slate") else c["mood"]
+            arr[int(c["start"] * CR) : int(end * CR)] = 1.0 if m == name else 0.0
         return gaussian_filter1d(arr, 0.7 * CR, mode="nearest")
 
     M = {n: mood_curve(n) for n in ("context", "danger", "facts")}
@@ -135,6 +138,10 @@ def main():
 
         if prev is None:  # cold open: sub-bass bloom
             add(0.0, "impact", -10)
+            big = True
+        elif new_chapter and a.chapter_cue != "braam":
+            if a.chapter_cue == "soft":  # quiet marker: no silence dip, no bed swell, no brass
+                add(h - 0.03, "chapter_soft", -20)
             big = True
         elif new_chapter:
             L = min(1.6, gap + 0.25)
@@ -226,6 +233,7 @@ def main():
             return cache[key]
         if kind == "impact": x = K.impact(1 + p.get("v", 0) % 2)
         elif kind == "braam": x = K.braam()
+        elif kind == "chapter_soft": x = K.chapter_soft()
         elif kind == "whoosh": x = K.whoosh(p.get("v", 0))
         elif kind == "tick": x = K.tick(p["f"])
         elif kind == "ping": x = K.ping(p["f"])
@@ -272,9 +280,13 @@ def main():
     # event curves: drop-out before a big hit, swell after it
     evc = np.ones(len(D))
     for h in dips:
-        i0, i1 = int((h - 0.32) * CR), int((h - 0.03) * CR)
-        evc[i0:i1] = np.minimum(evc[i0:i1], 1 - 0.9 * (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, max(1, i1 - i0)))))
-        evc[i1 : int(h * CR)] = np.minimum(evc[i1 : int(h * CR)], 0.1)
+        i0 = max(0, int((h - 0.32) * CR))
+        i1 = max(i0, min(len(evc), int((h - 0.03) * CR)))
+        i2 = max(i1, min(len(evc), int(h * CR)))
+        if i1 > i0:
+            evc[i0:i1] = np.minimum(evc[i0:i1], 1 - 0.9 * (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, i1 - i0))))
+        if i2 > i1:
+            evc[i1:i2] = np.minimum(evc[i1:i2], 0.1)
     for h in swells:
         i = int(h * CR)
         j = min(len(evc), i + int(1.0 * CR))

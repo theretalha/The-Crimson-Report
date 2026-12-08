@@ -24,7 +24,28 @@ TONE_BREAKERS = {'laugh', 'laughter', 'cackle', 'guffaw', 'giggle', 'snicker', '
 ABSTRACT = re.compile(r"\b(tensions? (?:escalat\w+|rose|mounted|grew)|situation (?:escalated|worsened|deteriorated)|pressure (?:mounted|grew|built)|concerns? (?:grew|mounted)|raised questions|sparked (?:outrage|concerns?|debate)|in the wake of|amid (?:growing|rising|mounting)|geopolitical landscape|unprecedented|pivotal|testament|underscor\w+|delve\w*|multifaceted|navigat\w+ (?:the|a) (?:complex|landscape)|it'?s worth noting|key players?|a complex web)\b", re.I)
 CONTRACTION = re.compile(r"\b\w+(?:n't|'s|'re|'ll|'d|'ve|'m)\b", re.I)
 EXPANDED = re.compile(r"\b(do not|does not|did not|cannot|can not|it is|they are|we are|that is|there is|would not|could not|have not|will not|he is|she is)\b", re.I)
+WEAK_LIST = re.compile(r"(?:\band then\b|\bin addition\b|^(?:also|next)\b[,\s])", re.I)
+MONTH_OR_YEAR = re.compile(r"\b(?:january|february|march|april|may|june|july|august|september|october|november|december|(?:19|20)\d\d)\b", re.I)
+PROPER_ENTITY = re.compile(r"\b[A-Z][A-Za-z0-9.'-]{2,}\b")
 WPS = 2.4   # spoken words per second (calm documentary voice)
+
+
+def syllables(w):
+    w = re.sub(r"[^a-z]", "", w.lower())
+    if not w: return 0
+    if len(w) <= 3: return 1
+    w = re.sub(r"(?:[^laeiouy]es|ed|[^laeiouy]e)$", "", w)
+    w = re.sub(r"^y", "", w)
+    return max(1, len(re.findall(r"[aeiouy]{1,2}", w)))
+
+
+def readability(sents):
+    """-> (flesch_kincaid_grade, flesch_reading_ease)"""
+    tw = sum(len(s) for s in sents) or 1
+    ts = max(1, len(sents))
+    syl = sum(syllables(w) for s in sents for w in s)
+    asl, asw = tw / ts, syl / tw
+    return round(0.39 * asl + 11.8 * asw - 15.59, 1), round(206.835 - 1.015 * asl - 84.6 * asw, 1)
 
 
 def lines_of(path):
@@ -62,14 +83,18 @@ def main():
         for ln in lines: T.append(t); t += len(words(ln['text'])) / WPS + 0.5
     total = T[-1] + len(words(lines[-1]['text'])) / WPS
 
-    sent_lens, tags_n, sents_n, contr_lines, expanded, pictureless, short = [], 0, 0, 0, 0, [], 0
+    sent_lens, sent_words, tags_n, sents_n, contr_lines, expanded, pictureless, short = [], [], 0, 0, 0, 0, [], 0
     for i, ln in enumerate(lines):
         txt = ln['text']; pt = plain(txt)
         sents = [s for s in re.split(r'(?<=[.!?])\s+', pt.strip()) if words(s)]
         for s in sents:
-            n = len(words(s)); sent_lens.append(n); sents_n += 1
+            ws = words(s); n = len(ws); sent_lens.append(n); sent_words.append(ws); sents_n += 1
             if n > 22: E.append(f'L{i}: sentence has {n} words (hard cap 22): "{s[:70]}..."')
             if n <= 3: short += 1
+            if WEAK_LIST.search(s.strip()): W.append(f'L{i}: weak list transition "{WEAK_LIST.search(s.strip()).group(0)}" — prefer causal link: "{s[:60]}"')
+            if n > 18:
+                ents = PROPER_ENTITY.findall(' '.join(s.split()[1:])) + MONTH_OR_YEAR.findall(s)
+                if len(ents) >= 4: W.append(f'L{i}: dense fact stacking ({n} words, {len(ents)} entities/dates {ents[:5]}): split into 2 breaths')
         if ABSTRACT.search(pt): E.append(f'L{i}: abstract phrase "{ABSTRACT.search(pt).group(0)}": say what a camera would see (rule: physical action only)')
         if re.search(r'\.{3,}|…', txt): E.append(f'L{i}: dots used for a pause: use <short pause>/<long pause> from TTS-TAGS.md')
         if '—' in txt or ' - ' in txt: W.append(f'L{i}: dash in a spoken line (TTS reads it as nothing): use a full stop')
@@ -120,7 +145,9 @@ def main():
                 if o not in closes: E.append(f'loop opened at L{o} is never paid off (add L<n> | CLOSE L{o} | ...)')
                 elif closes[o] <= o: E.append(f'loop L{o} closes at L{closes[o]} (must be later)')
 
-    print(f'{ep.name}: {len(lines)} lines, ~{total / 60:.1f} min, avg {avg:.1f} words/sentence, contractions {contr_lines}/{len(lines)}, tags {tags_n}, open loops {len(opens)}')
+    fk, ease = readability(sent_words)
+    if fk > 8.0: W.append(f'Flesch-Kincaid grade {fk} (> 8.0): simplify wording for spoken retention (target 4-7)')
+    print(f'{ep.name}: {len(lines)} lines, ~{total / 60:.1f} min, avg {avg:.1f} words/sentence, FK grade {fk} (ease {ease}), contractions {contr_lines}/{len(lines)}, tags {tags_n}, open loops {len(opens)}')
     for m in E: print('ERROR', m)
     for m in W: print('WARN ', m)
     if not E and not W: print('clean')

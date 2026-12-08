@@ -1,0 +1,23 @@
+THE CRIMSON FORECAST - EP 005 - SHORT 4: Europe's €8 billion wrench
+NARRATION ONLY - paste into Google AI Studio (Generate speech), one run for this Short (~25-30 s)
+
+=====================================================================
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+
+Read this like a calm, serious investigative documentary narrator talking to one person.
+Slightly low voice. Do NOT read every line with the same falling tone.
+Vary the pace: slow down and lower your voice on short lines, move a little faster through explanations.
+Lift slightly on questions. Land short punch lines firmly, then let the silence sit.
+Pause briefly at every line break. Obey the tags in angle brackets as pauses
+or soft delivery, and do not read them aloud.
+Stress numbers and dates. Never sound excited, gossipy or salesy.
+
+=====================================================================
+TEXT (paste in the text box). Save the audio as studio/audio-in/ep005/short4.wav
+
+ASML made eight point one nine billion euros last year just servicing and upgrading installed machines.
+Now a JPMorgan note estimates the U.S. MATCH Act could wipe out half of China's DUV servicing revenue. <short pause>
+And cut ASML's twenty twenty-eight sales by ten percent.
+ASML's CEO warns cutting service only pushes China to build rivals faster.
+Brussels could reach for its Blocking Statute in return.
+Who wins if Washington attaches it to December's defense bill? <long pause>

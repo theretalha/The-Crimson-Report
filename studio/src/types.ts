@@ -7,6 +7,8 @@ export type IconName = 'pentagon' | 'shelf' | 'crash' | 'phoneChip' | 'folder' |
 export type Pin = {lon: number; lat: number; label: string};
 
 export type Scene =
+  // A hand-built technique scene (infinite canvas, map flyover, parallax): `component` names a React component in src/scenes/index.ts; `beats` = start of each narration line in seconds from the scene start (DIRECTOR-NOTES 55)
+  | (Base & {template: 'component'; component: string; beats?: number[]; board?: number})
   | (Base & {template: 'title'; big: string; glitch?: boolean})
   | (Base & {template: 'icon'; icon: IconName})
   | (Base & {template: 'quote'; quote: string; speaker: string; role: string; icon: IconName})
@@ -36,6 +38,7 @@ type Base = {
   mood: Mood;
   chapter: string; // e.g. "00 / THE 2027 PROBLEM"
   title?: string; // big headline top-left
+  titleSize?: 'big' | 'small' | 'none'; // 'small' = short kicker label (owner, Dec 7, 2026; DIRECTOR-NOTES 68), 'none' = hidden; omitted = big, as before
   sub?: string; // small line under the headline
   caption: string; // narration line, shown as karaoke captions
   highlight?: string[]; // words to put in the crimson box
@@ -46,5 +49,15 @@ type Base = {
   line?: number; // narration line this scene belongs to (used to find the pause before it)
   part?: number; // which visual of that line (0 = first)
   note?: string; // retention technique (only shown in the annotated version)
-  backdrop?: 'radar' | 'strata'; // optional scene background (components/Backdrops.tsx); omitted = classic grid
+  motion?: boolean; // EP 005: items enter from alternating sides, float and sway, the stage drifts (Compose motion mode)
+  quiet?: boolean; // EP 005: only stamps, slams and impacts make sound (DIRECTOR-NOTES 33-35)
+  smooth?: boolean; // EP 005 simulations: no punch-in, fade-in or slow push on this scene, so a shot that spans several scenes stays continuous
+  captions?: false; // false = no burnt-in karaoke captions (DIRECTOR-NOTES 48: long-form uses the SRT); omitted = shown, as before
+  footageFit?: 'contain'; // owner-supplied clip shown whole (not cropped), played once at footageRate, no loop
+  footageRate?: number;
+  footage?: string; // dossier backdrop only: a graded Pixabay loop name (public/assets/epNNN/footage/<name>.mp4)
+  cleanVideo?: boolean; // full-bleed Pixabay hook video without wash or props
+  ep?: string; // episode number for footage paths (default 004)
+  env?: 'hearing' | 'city' | 'dc' | 'net' | 'capitol' | 'paper'; // animated ambient environment behind the drawings (components/Ambient.tsx, EP 008)
+  backdrop?: 'radar' | 'strata' | 'dossier'; // optional scene background (components/Backdrops.tsx); omitted = classic grid
 };

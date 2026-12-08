@@ -85,7 +85,7 @@ def table(todo_text):
         rows[m.group(1)] = {'id': m.group(1), 'speaker': r.get('speaker', ''), 'role': r.get('role', ''), 'src': r.get('source', ''),
                             'licence': r.get('licence', ''), 'in': t_in, 'out': t_out,
                             'dur': round(t_out - t_in, 3) if t_in is not None and t_out is not None else None,
-                            'words': r.get('words', '').strip().strip('"“”'), 'side': r.get('side', '').strip()}
+                            'words': r.get('words', '').strip().strip('"“”'), 'side': r.get('side', '').strip(), 'crop': float(r.get('crop') or 1)}
     return rows
 
 

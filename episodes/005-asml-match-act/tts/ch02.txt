@@ -1,0 +1,9 @@
+It uses an older machine, and water. The older tool is called DUV immersion. It shines light through a thin layer of pure water onto the wafer. The water bends the light tighter, so the lines come out finer. <short pause>
+
+To get down to seven nanometers, China's SMIC runs each wafer through the scanner several times. Engineers call it multi-patterning. It's slower, it wastes material, and more chips come out broken. But it works. Before the Netherlands tightened DUV licences in 2023 and 2024, Chinese fabs bought a large fleet of these machines. Analysts say hundreds.
+
+So new shipments slowed, but the machines already inside China kept running. <short pause>
+
+Here's the catch. These machines don't run on their own. Mirrors drift by nanometers. Laser parts wear out. The water stages need constant calibration and software updates. Most of that work comes from ASML's own field engineers and spare parts. Cut that off, and defects start to climb. Lines slow down. <long pause>
+
+That's the wire the MATCH Act wants to cut.

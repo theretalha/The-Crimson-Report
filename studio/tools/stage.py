@@ -64,7 +64,7 @@ def skeleton_cues(n):
 
 def mix(n, cues):
     pathlib.Path(f'out/ep{n}').mkdir(parents=True, exist_ok=True)
-    sh(PY, 'tools/mix_audio.py', '--voice', f'public/audio/ep{n}.wav', '--cues', cues, '--timing', f'src/data/ep{n}-timing.json', '--out', f'out/ep{n}/mix.wav')
+    sh(PY, 'tools/mix_audio.py', '--voice', f'public/audio/ep{n}.wav', '--cues', cues, '--timing', f'src/data/ep{n}-timing.json', '--out', f'out/ep{n}/mix.wav', '--chapter-cue', 'none')
     if DRY: return
     probe = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'out/ep{n}/mix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', probe, re.S).group(0))
@@ -115,6 +115,16 @@ def stage_check(n):
         if any(e.get('kind') == 'riser' for c in cues for e in c.get('events', [])): bad.append('a scene declares a riser sound (banned)')
         frames = [c['keyframe'] for c in cues]
         pathlib.Path('out/probe-frames.txt').write_text('\n'.join(map(str, frames)))
+    if not DRY and n != '000' and not (d / 'episode.json').exists():   # motion-design quota (DIRECTOR-NOTES 62): technique scenes in >= 3 chapters, and in chapter 1
+        sc = json.load(open(f'out/ep{n}-scenes.json'))
+        sc = sc['scenes'] if isinstance(sc, dict) and 'scenes' in sc else sc
+        order = []
+        for x in sc:
+            if x.get('chapter') not in order: order.append(x.get('chapter'))
+        tech = [c for c in order if any(x.get('chapter') == c and x.get('template') == 'component' for x in sc)]
+        print('motion design (technique scenes) in chapters:', ', '.join(tech) or 'NONE')
+        if len(tech) < 3: bad.append(f'motion-design quota: technique scenes (canvas/map/parallax) in only {len(tech)} chapter(s), need at least 3 (DIRECTOR-NOTES 62)')
+        if not any(c in tech for c in order[:2]): bad.append('motion-design quota: the first chapter has no technique scene (DIRECTOR-NOTES 62)')
     sh(NPX, 'remotion', 'bundle', 'src/index.ts', '--out-dir=out/_bundle', '--log=error')
     sh(NPX, 'tsx', 'tools/probe.ts', 'out/probe-frames.txt', f'EP{n}')
     if not DRY and pathlib.Path('out/probe-report.json').exists() and json.load(open('out/probe-report.json')): bad.append('probe.ts found clipped or overlapping text (out/probe-report.json)')
@@ -158,6 +168,8 @@ def stage_ship(n):
         sh(NPX, 'remotion', 'render', 'src/index.ts', s['comp'], sil, '--muted', '--crf=20', '--log=error')
         sh('ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', s['wav'], '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-cutoff', '18000', '-shortest', s['out'])
     print(f'\nDONE: out/ep{n}/EP{n}.mp4')
+    # DIRECTOR-NOTES 64: SEO is finished the moment the render exists (keyword file names, SRT, chapter times, checklist)
+    if not DRY: sh(PY, 'tools/finish_seo.py', n, '--write', check=False)
 
 
 if __name__ == '__main__':

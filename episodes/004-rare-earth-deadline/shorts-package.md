@@ -1,7 +1,7 @@
-# EP 004 (rebuild): Shorts package (4 Shorts, each with its OWN script and own TTS)
+# EP 004 (rebuild): Shorts package v2 (Investigative Cinema, story + lesson; v1 in shorts-package.v1.md) (4 Shorts, each with its OWN script and own TTS)
 
 Rules: a Short is never chopped from the long video. Each is a 25-30 s story with its own hook, build and payoff, recorded separately in Google AI Studio (Charon, same style box), rendered native vertical 1080x1920.
-Audit fix (Shorts stayed-to-watch was 31.6%; target above 60%, DIRECTOR-NOTES 28): **the first words are the claim and frame 0 already shows the conflict with its on-screen text**. No intro pause, no logo, no ambience. Captions stay on Shorts (rule 48 exception). End card: "Full story on the channel". Pipeline listing: `studio/out/ep004/shorts.json` (Stage 3).
+Audit fix (Shorts stayed-to-watch was 31.6%; target above 60%, DIRECTOR-NOTES 28): **the first words are the claim and frame 0 already shows the conflict with its on-screen text**. No intro pause, no logo, no ambience. No burnt-in captions, mood-colour backgrounds only, no video or image backgrounds (DIRECTOR-NOTES 48, 54, 63). End card: "Full story on the channel". Pipeline listing: `studio/out/ep004/shorts.json` (Stage 3).
 
 ## Schedule (proposal; the owner can move it). Pakistan = Eastern + 10 h in December
 The long video should be public before the Miami G20 (Dec 14-15). Proposed: **Tue Dec 8, 3:00 pm ET = Wed Dec 9, 1:00 am PKT**. Each Short links to the long video with "Related video" once it's public.
@@ -18,51 +18,52 @@ The long video should be public before the Miami G20 (Dec 14-15). Proposed: **Tu
 ### Short 1: Nine days apart
 Frame 0 text: **US BAN: JAN 1 · CHINA: JAN 10**. Visual: jet with a magnet, calendar with nine squares, two flags.
 ```
-On January first, America bans Chinese rare earths from the magnets in its new weapons.
-Nine days later, China's pause on its toughest export controls runs out. <short pause>
-So Washington turns away the one supplier it can't replace.
-Right as Beijing gets its hand back on the switch.
-Trump and Xi are expected in Miami on December fourteenth.
-Who blinks first? <long pause>
+In May twenty twenty-five, one missing magnet stopped a Ford factory in Chicago for about a week. <short pause> Now two deadlines are coming, nine days apart.
+
+On January first, a U.S. rule bars defense contractors from delivering magnets made with Chinese rare earths. Nine days later, China's pause on its tougher export controls runs out. <short pause> Washington is turning away the one supplier it can't yet replace, just as Beijing gets its hand back on the switch.
+
+Trump and Xi are both expected at the G20 in Miami on December fourteenth. <short pause>
+
+Here's what to watch. When you depend on one supplier, the calendar decides who blinks first. <long pause>
 ```
 Sources on screen: DFARS 252.225-7052; MOFCOM via S&P Global.
 
 ### Short 2: China mines 61%. It processes 91%.
 Frame 0 text: **61% MINED · 91% PROCESSED**. Visual: two rings, mine vs a row of separation tanks.
 ```
-China mines about sixty-one percent of the world's rare earths. <short pause>
-It processes about ninety-one percent.
-How? It owns the middle.
-Ore from Australia, Myanmar and California goes to separation plants, hundreds of mixing tanks in a row.
-Most of those plants are in China.
-For heavy ones like dysprosium, one industry estimate says ninety-nine percent.
-That's the grip. <long pause>
+Rare earths aren't actually rare. <short pause> The hard part is the middle.
+
+China mines about sixty-one percent of them. But it processes about ninety-one percent. Ore from Australia, Myanmar, even California ends up in separation plants, rows of mixing tanks, and most of those plants are in China. <short pause>
+
+For heavy ones like dysprosium, one industry estimate says ninety-nine percent. That one's unconfirmed. <short pause>
+
+The lesson? Owning the mine isn't the same as owning the supply chain. The grip is in the middle. <long pause>
 ```
 Sources on screen: IEA via S&P Global (2024); Rare Earth Exchanges (estimate).
 
 ### Short 3: The squeeze hit Japan, not America
 Frame 0 text: **-58%... BUT FOR WHO?** Visual: one bar splitting into a Japan bar and a US bar.
 ```
-China's rare earth squeeze didn't land on America. <short pause>
-After the Busan truce, shipments to the US and Japan, added together, fell fifty-eight percent.
-Split them, and nearly all of it is Japan.
-Japan fell from about a thousand tonnes to about three hundred twenty-six.
-America stayed about flat.
-The timing follows a row with Tokyo over Taiwan.
-The switch picks its targets. <long pause>
+After the Busan truce, China's rare earth shipments to the U.S. and Japan, added together, fell fifty-eight percent. <short pause> So who got hit?
+
+Split them, and it's almost all Japan. Its shipments dropped from about a thousand tonnes to about three hundred twenty-six. America stayed about flat. That split is our own calculation from CSIS data. <short pause>
+
+The timing follows a row with Tokyo over Taiwan. Beijing points to military end use. Tokyo calls it unacceptable. <short pause>
+
+The lesson? A supply switch doesn't have to turn everyone off. It can pick who feels it. <long pause>
 ```
 Sources on screen: CSIS "One Year After Busan"; US figure = CSIS DATA · OUR CALCULATION.
 
 ### Short 4: America's own mine shipped its ore to China
 Frame 0 text: **AMERICA'S MINE → CHINA**. Visual: Mountain Pass mine, dotted route across the Pacific, route snaps.
 ```
-America's only big rare earth mine shipped its ore to China. <short pause>
-Until April 2025.
-Mountain Pass, in California, sent its concentrate across the Pacific to be separated.
-Then China's tariffs hit, and the shipments stopped.
-The Pentagon put four hundred million dollars into the mine's owner.
-Its big magnet plant is due in 2028.
-America's deadline is January first. <long pause>
+America's only big rare earth mine used to ship its ore to China. <short pause> It stopped in April twenty twenty-five.
+
+The mine is Mountain Pass, in California. Its owner, MP Materials, sent its concentrate across the Pacific to be separated. Then China's tariffs hit, and the shipments stopped. <short pause>
+
+The Pentagon put four hundred million dollars into MP. Its big magnet plant is due in twenty twenty-eight. But the deadline for American defense contractors is January first. <short pause>
+
+The lesson? You can dig the ore at home and still depend on someone else to finish the job. <long pause>
 ```
 Sources on screen: MP Materials Q1 2025 10-Q (SEC); MP/DoD agreement (July 2025).
 

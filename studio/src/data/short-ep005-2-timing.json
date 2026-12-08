@@ -1,0 +1,72 @@
+[
+ {
+  "text": "Open the most advanced chip machine on Earth, and you'll find a part that isn't Dutch.",
+  "start": 0.0,
+  "speechEnd": 4.9,
+  "next": 5.88,
+  "conf": 1.0
+ },
+ {
+  "text": "The machine is made by ASML, in the Netherlands.",
+  "start": 5.88,
+  "speechEnd": 8.16,
+  "next": 8.58,
+  "conf": 1.0
+ },
+ {
+  "text": "But in twenty thirteen, ASML bought a San Diego company called Cymer.",
+  "start": 8.58,
+  "speechEnd": 12.38,
+  "next": 13.8,
+  "conf": 0.75
+ },
+ {
+  "text": "Cymer builds the light source.",
+  "start": 13.8,
+  "speechEnd": 14.74,
+  "next": 15.84,
+  "conf": 0.8
+ },
+ {
+  "text": "Inside it, a laser hits fifty thousand droplets of molten tin every second, and that flash is what prints the circuits.",
+  "start": 15.84,
+  "speechEnd": 22.84,
+  "next": 24.0,
+  "conf": 0.9
+ },
+ {
+  "text": "Washington says that American-built heart means U.S. export rules follow the machine into Europe.",
+  "start": 24.0,
+  "speechEnd": 29.12,
+  "next": 29.98,
+  "conf": 0.93
+ },
+ {
+  "text": "The Dutch government says it decides who gets its machines.",
+  "start": 29.98,
+  "speechEnd": 32.7,
+  "next": 33.48,
+  "conf": 1.0
+ },
+ {
+  "text": "Two governments, one box.",
+  "start": 33.48,
+  "speechEnd": 35.3,
+  "next": 36.2,
+  "conf": 1.0
+ },
+ {
+  "text": "The lesson?",
+  "start": 36.2,
+  "speechEnd": 36.64,
+  "next": 37.36,
+  "conf": 1.0
+ },
+ {
+  "text": "Buy a part, and you may be buying someone else's rulebook.",
+  "start": 37.36,
+  "speechEnd": 39.74,
+  "next": 40.46,
+  "conf": 0.91
+ }
+]

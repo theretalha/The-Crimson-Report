@@ -1,0 +1,126 @@
+[
+ {
+  "save_as": "jim-farley.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "CC BY-SA 4.0",
+  "credit": "FordPhotographer · CC BY-SA 4.0 · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Jim_Farley_portrait_photo,_2024_(cropped).jpg",
+  "title": "File:Jim Farley portrait photo, 2024 (cropped).jpg"
+ },
+ {
+  "save_as": "flag-japan.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "PD",
+  "credit": "Wikimedia Commons · PD · Wikimedia Commons",
+  "url": "https://en.wikipedia.org/wiki/File:Flag_of_Japan.svg",
+  "title": "File:Flag of Japan.svg"
+ },
+ {
+  "save_as": "flag-malaysia.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "MapGrid (old version SKopp, Zscout370  and  Ranking Update) · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg",
+  "title": "File:Flag of Malaysia.svg"
+ },
+ {
+  "save_as": "flag-australia.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "See c:File:Flag of Australia.svg#filehistory · Public domain · Wikimedia Commons",
+  "url": "https://en.wikipedia.org/wiki/File:Flag_of_Australia.svg",
+  "title": "File:Flag of Australia.svg"
+ },
+ {
+  "save_as": "flag-europe.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "User:Verdy p, User:-xfi-, User:Paddu, User:Nightstallion, User:Funakoshi, User:Jeltz, User:Dbenbenn, User:Zscout370 · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Europe.svg",
+  "title": "File:Flag of Europe.svg"
+ },
+ {
+  "save_as": "flag-germany.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "PD",
+  "credit": "Wikimedia Commons · PD · Wikimedia Commons",
+  "url": "https://en.wikipedia.org/wiki/File:Flag_of_Germany.svg",
+  "title": "File:Flag of Germany.svg"
+ },
+ {
+  "save_as": "flag-south-korea.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Original: Government of the Republic of Korea Vector:  Great Brightstar and others · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg",
+  "title": "File:Flag of South Korea.svg"
+ },
+ {
+  "save_as": "flag-russia.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Wikimedia Commons · Public domain · Wikimedia Commons",
+  "url": "https://en.wikipedia.org/wiki/File:Flag_of_Russia.svg",
+  "title": "File:Flag of Russia.svg"
+ },
+ {
+  "save_as": "flag-iran.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "SVG file: SiBr4Designer: Hamid NadimiConstruction: ISIRI · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg",
+  "title": "File:Flag of Iran.svg"
+ },
+ {
+  "save_as": "flag-north-korea.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Original: Unknown author Vector:  Zscout370 · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea.svg",
+  "title": "File:Flag of North Korea.svg"
+ },
+ {
+  "save_as": "world-map.svg",
+  "dest": "maps",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Canuckguy (talk) and many others (see File history) · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:BlankMap-World.svg",
+  "title": "File:BlankMap-World.svg"
+ },
+ {
+  "save_as": "sanae-takaichi.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "CC BY 4.0",
+  "credit": "Immediate source: MOFA/Japanese Embassy to South Africa, probable source: Cabinet Public Affairs Office · CC BY 4.0 · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Sanae_Takaichi,_Prime_Minister_of_Japan_(HD).jpg",
+  "title": "File:Official_portrait_of_Sanae_Takaichi,_Prime_Minister_of_Japan_(HD).jpg"
+ },
+ {
+  "save_as": "donald-trump.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "wanted": "Donald Trump official portrait 2025\" (US government work)",
+  "license": "PD",
+  "credit": "Official portrait, White House · Public domain"
+ },
+ {
+  "save_as": "xi-jinping.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "wanted": "Xi Jinping\" portrait (kremlin.ru photos are CC BY 4.0)",
+  "license": "CC BY 4.0",
+  "credit": "Kremlin.ru · CC BY 4.0"
+ }
+]

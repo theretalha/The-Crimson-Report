@@ -1,0 +1,72 @@
+[
+ {
+  "text": "Rare earths aren't actually rare.",
+  "start": 0.0,
+  "speechEnd": 2.14,
+  "next": 2.9,
+  "conf": 1.0
+ },
+ {
+  "text": "The hard part is the middle.",
+  "start": 2.9,
+  "speechEnd": 4.52,
+  "next": 5.38,
+  "conf": 1.0
+ },
+ {
+  "text": "China mines about sixty-one percent of them.",
+  "start": 5.38,
+  "speechEnd": 7.7,
+  "next": 7.98,
+  "conf": 0.62
+ },
+ {
+  "text": "But it processes about ninety-one percent.",
+  "start": 7.98,
+  "speechEnd": 9.48,
+  "next": 11.6,
+  "conf": 0.57
+ },
+ {
+  "text": "Ore from Australia, Myanmar, even California ends up in separation plants, rows of mixing tanks, and most of those plants are in China.",
+  "start": 11.6,
+  "speechEnd": 20.62,
+  "next": 21.52,
+  "conf": 0.96
+ },
+ {
+  "text": "For heavy ones like dysprosium, one industry estimate says ninety-nine percent.",
+  "start": 21.52,
+  "speechEnd": 25.0,
+  "next": 26.66,
+  "conf": 0.75
+ },
+ {
+  "text": "That one's unconfirmed.",
+  "start": 26.66,
+  "speechEnd": 27.88,
+  "next": 28.94,
+  "conf": 1.0
+ },
+ {
+  "text": "The lesson?",
+  "start": 28.94,
+  "speechEnd": 29.26,
+  "next": 30.2,
+  "conf": 1.0
+ },
+ {
+  "text": "Owning the mine isn't the same as owning the supply chain.",
+  "start": 30.2,
+  "speechEnd": 33.46,
+  "next": 34.18,
+  "conf": 1.0
+ },
+ {
+  "text": "The grip is in the middle.",
+  "start": 34.18,
+  "speechEnd": 35.68,
+  "next": 37.28,
+  "conf": 1.0
+ }
+]

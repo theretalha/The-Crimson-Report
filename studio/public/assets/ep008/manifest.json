@@ -1,0 +1,56 @@
+[
+ {
+  "save_as": "jensen-huang.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Anonymous Chinese painter of the Western Han period · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China_(cropped).jpg",
+  "title": "File:Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China_(cropped).jpg"
+ },
+ {
+  "save_as": "jack-reed.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "United States Senate · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Sen._Jack_Reed_(D-RI),_Official_Portrait,_119th_Congress_(1).jpg",
+  "title": "File:Sen._Jack_Reed_(D-RI),_Official_Portrait,_119th_Congress_(1).jpg"
+ },
+ {
+  "save_as": "chris-van-hollen.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "U.S. Senate Photographic Studio · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Chris_Van_Hollen_official_portrait_115th_Congress.jpg",
+  "title": "File:Chris_Van_Hollen_official_portrait_115th_Congress.jpg"
+ },
+ {
+  "save_as": "john-kennedy.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Daniel Rios · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:John_N._Kennedy_official_portrait.jpg",
+  "title": "File:John_N._Kennedy_official_portrait.jpg"
+ },
+ {
+  "save_as": "world-map.svg",
+  "dest": "maps",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Canuckguy (talk) and many others (see File history) · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:BlankMap-World.svg",
+  "title": "File:BlankMap-World.svg"
+ },
+ {
+  "save_as": "singapore-china.svg",
+  "dest": "maps",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Isidore of Seville · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:T_and_O_map_Guntherus_Ziner_1472.jpg",
+  "title": "File:T_and_O_map_Guntherus_Ziner_1472.jpg"
+ }
+]

@@ -13,7 +13,9 @@ export const Soundbite: React.FC<{it: any; delay: number; seconds: number}> = ({
   const f = useCurrentFrame();
   const {fps, width: VW, height: VH} = useVideoConfig();
   const vert = VH > VW;
-  const w = vert ? VW - 60 : W, h = Math.round(w * 9 / 16);
+  // it.clipw = card width; it.crop (0.5-1) = share of the picture's height kept from the top (hides burnt-in captions in supplied footage, DIRECTOR-NOTES 48)
+  const crop = it.crop ?? 1;
+  const w = vert ? VW - 60 : it.clipw ?? W, h = Math.round((w * 9) / 16 * crop);
   const pop = spring({frame: f - delay, fps, config: {damping: 13, stiffness: 140, mass: 0.8}});          // overshoot on entry
   const draw = interpolate(f, [delay, delay + 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const push = 1 + 0.06 * interpolate(f, [delay, delay + seconds * FPS], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}); // slow push-in
@@ -27,7 +29,7 @@ export const Soundbite: React.FC<{it: any; delay: number; seconds: number}> = ({
         <div style={{position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 42%'}}>
           {it.src && (
             <Sequence from={delay + vstart} layout="none">
-              <OffthreadVideo src={staticFile(it.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.06) saturate(0.82)'}} />
+              <OffthreadVideo src={staticFile(it.src)} muted style={{position: 'absolute', left: 0, top: 0, width: '100%', height: `${100 / crop}%`, objectFit: 'cover', objectPosition: 'top', filter: 'contrast(1.06) saturate(0.82)'}} />
             </Sequence>
           )}
         </div>
@@ -40,7 +42,7 @@ export const Soundbite: React.FC<{it: any; delay: number; seconds: number}> = ({
         {`FOOTAGE · ${(it.licence ?? '').toUpperCase()}`}
       </div>
       <div style={{position: 'absolute', left: -14, bottom: 34, transform: `translateX(${(1 - tape) * -60}px)`, opacity: tape}}>
-        <div style={{background: KC.crimson, border: `4px solid ${KC.black}`, padding: '8px 22px 6px', fontFamily: KF.head, fontWeight: 700, fontSize: 38, letterSpacing: 3, color: KC.cream}}>{(it.name ?? '').toUpperCase()}</div>
+        <div style={{background: KC.crimson, border: `4px solid ${KC.black}`, padding: '8px 22px 6px', fontFamily: KF.head, fontWeight: 700, fontSize: w < 800 ? 28 : 38, letterSpacing: 3, color: KC.cream}}>{(it.name ?? '').toUpperCase()}</div>
         {it.role && <div style={{display: 'inline-block', background: KC.black, padding: '6px 22px', fontFamily: KF.head, fontWeight: 700, fontSize: 22, letterSpacing: 3, color: KC.cream2}}>{it.role.toUpperCase()}</div>}
       </div>
     </div>

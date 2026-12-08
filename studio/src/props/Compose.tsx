@@ -30,9 +30,12 @@ export type Item = {
   // compare (split data panels): right side lands on the word `then`
   vals?: number[]; nums?: string[]; labels?: string[]; hot?: number; then?: string | number;
   // soundbite (a real person's clip, src/props/Soundbite.tsx): picture starts `vstart` s after the item appears
-  licence?: string; vstart?: number;
+  licence?: string; vstart?: number; clipw?: number; crop?: number;
+  // MATCH CUT (DIRECTOR-NOTES 53): this item is on screen from frame 0 at the transform the PREVIOUS scene's last prop ended on
+  // (x, y, s, r), then glides/morphs into its own x, y, s, r over `matchDur` frames starting at its `at` word. No pop-in, no fade.
+  matchFrom?: {x: number; y: number; s?: number; r?: number}; matchDur?: number;
 };
-type S = {caption: string; speak?: number; seconds: number; items: Item[]; mood?: string};
+type S = {caption: string; speak?: number; seconds: number; items: Item[]; mood?: string; cleanVideo?: boolean; smooth?: boolean; motion?: boolean; quiet?: boolean};
 const DEFAULT_S: Record<string, number> = {letter: 1.3, stack: 1.9, rack: 1.4, crates: 1.25, table: 1.5, door: 1.2, crowd: 1.35, phone: 1.1, scales: 1.15, route: 1.1, money: 1};
 const FPS = 30;
 const fr = (sec: number) => Math.round(sec * FPS);
@@ -68,7 +71,7 @@ const Card: React.FC<{it: Item; hidden?: boolean}> = ({it, hidden}) => {
       {it.kind === 'photo' && it.src && <image href={staticFile(it.src)} x={-pw / 2} y={-h / 2 + 18} width={pw} height={ph} preserveAspectRatio={it.fit === 'meet' ? 'xMidYMid meet' : 'xMidYMid slice'} clipPath={`url(#${id})`} style={{filter: 'contrast(1.05) saturate(0.9)'}} />}
       {it.kind === 'person' && <g clipPath={`url(#${id})`}><g transform={`translate(0 ${-h / 2 + 18 + ph - 6}) scale(${ph / 290})`}><PersonArt tie={it.tie} badge={it.badge} hat={it.hat} /></g></g>}
       {it.kind === 'building' && <g clipPath={`url(#${id})`}><g transform={`translate(0 ${-h / 2 + 18 + ph - 8}) scale(${Math.min(pw / 480, ph / 330)})`}><BuildingArt kind={(it.text as BuildingKind) ?? 'office'} /></g></g>}
-      {it.kind === 'text' && <text x={0} y={-h / 2 + 18 + ph / 2 + 22} textAnchor="middle" fontFamily={KF.head} fontWeight={700} fontSize={Math.min(96, pw / 1.2)} fill={KC.crimson}>{it.text}</text>}
+      {it.kind === 'text' && <text x={0} y={-h / 2 + 18 + ph / 2 + 22} textAnchor="middle" fontFamily={KF.head} fontWeight={700} fontSize={(it.text ?? '').length > 5 ? Math.min(96, pw / 1.2, (pw * 0.92) / (0.6 * (it.text ?? '').length)) : Math.min(96, pw / 1.2)} fill={KC.crimson}>{it.text}</text>}
       <NameTape name={it.name ?? ''} role={it.role} w={pw} y={h / 2 - (it.role ? 92 : 72)} />
       <circle cx={0} cy={-h / 2 + 4} r={12} fill={KC.crimson} stroke={INK} strokeWidth={4} />
       {hidden && <g><rect x={-pw / 2} y={-h / 2 + 18} width={pw} height={ph} fill={KC.black} /><text x={0} y={-h / 2 + 18 + ph / 2 + 40} textAnchor="middle" fontFamily={KF.display} fontSize={150} fill={KC.crimson}>?</text></g>}
@@ -111,11 +114,12 @@ const Chair: React.FC<{it: Item}> = ({it}) => (
 
 export const COMPOSE = {
   // seconds until the first real picture is on screen (the director's rule: no scene starts empty)
-  firstReveal: (s: S): number => Math.min(99, ...s.items.filter((i) => isHero(i.p)).map((i) => tOf(s, i))),
+  firstReveal: (s: S): number => s.cleanVideo ? 0 : Math.min(99, ...s.items.filter((i) => isHero(i.p)).map((i) => tOf(s, i))),
   events: (s: S): Ev[] => {
     const ev: Ev[] = [];
     s.items.forEach((it) => {
       const t = tOf(s, it);
+      if (it.matchFrom) { ev.push({t, kind: 'whoosh', db: -24, v: 1}); return; } // match cut: one soft swish, no entrance sound replayed (never a riser)
       if (it.p === 'card') ev.push({t: t + 0.04, kind: 'paper', db: -15});
       else if (it.p === 'building') ev.push({t: t + 0.05, kind: 'paper', db: -13}, {t: t + 0.12, kind: 'tick', db: -19, f: 988});
       else if (it.p === 'person' || it.p === 'chair') { ev.push({t: t + 0.05, kind: 'tick', db: -17, f: 880}); if (it.fromX) for (let k = 1; k < 4; k++) ev.push({t: t + k * 0.22, kind: 'tick', db: -22, f: 330}); }
@@ -142,7 +146,7 @@ export const COMPOSE = {
       else if (it.p === 'compare') ev.push({t, kind: 'tick', db: -19, f: 784}, {t: Math.max(t + 0.3, at(s, it.then)), kind: 'slam', db: -13});
       else if (CUSTOM[it.p]) ev.push(...CUSTOM[it.p].events(t, it));
     });
-    return ev;
+    return s.quiet ? ev.filter((e) => ['stamp', 'slam', 'impact', 'braam', 'glitch'].includes(e.kind)) : ev;
   },
   Comp: ({scene}: {scene: S}) => {
     const f = useCurrentFrame();
@@ -150,15 +154,30 @@ export const COMPOSE = {
     const svgItems = scene.items.filter((i) => ['board', 'card', 'building', 'person', 'string', 'calendar', 'tag', 'chair', 'text', 'money', 'stack', 'route', 'letter', 'phone', 'scales', 'door', 'table', 'crowd', 'rack', 'crates', 'ribbon', 'compare'].includes(i.p) || isCustom(i.p));
     const htmlItems = scene.items.filter((i) => ['stamp', 'icon', 'arrow', 'soundbite'].includes(i.p));
     return (
-      <AbsoluteFill style={{transform: `scale(${scene.seconds >= 4 ? 1 + 0.055 * Math.min(1, f / Math.max(1, scene.seconds * FPS)) : 1})`, transformOrigin: '50% 58%'}}>
+      <AbsoluteFill style={{transform: `translate(${scene.motion ? Math.sin(f / 160) * 6 : 0}px, ${scene.motion ? Math.cos(f / 200) * 4 : 0}px) scale(${scene.smooth ? 1 : scene.seconds >= 4 ? 1 + 0.055 * Math.min(1, f / Math.max(1, scene.seconds * FPS)) : 1})`, transformOrigin: '50% 58%'}}>
         <svg width={VW} height={VH} viewBox={`0 0 ${VW} ${VH}`} style={{position: 'absolute', inset: 0}}>
           {svgItems.map((it, k) => {
             const t0 = fr(tOf(scene, it));
-            const pop = spring({frame: f - t0, fps, config: {damping: 12, stiffness: 150, mass: 0.75}});
-            const vis = interpolate(f, [t0, t0 + 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+            const cont = !!CUSTOM[it.p]?.continuous;   // simulations that run across scenes (EP 005) are never popped in or faded
+            const mf = it.matchFrom;
+            const tc = mf ? t0 - 60 : t0; // a match-cut item arrives already drawn: its draw-on finished before the cut
+            const pop = cont || mf ? 1 : spring({frame: f - t0, fps, config: {damping: 12, stiffness: 150, mass: 0.75}});
+            const vis = cont || mf ? 1 : interpolate(f, [t0, t0 + 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
             const vzoom = VH > VW && (CUSTOM[it.p]?.hero || ['card', 'building', 'person', 'chair', 'calendar', 'crates', 'rack', 'phone', 'letter', 'scales', 'door', 'icon', 'stack'].includes(it.p)) ? 1.3 : VH > VW && it.p === 'tag' ? 1.3 : 1;
-            const s = (it.s ?? DEFAULT_S[it.p] ?? CUSTOM[it.p]?.scale ?? 1) * vzoom * (0.7 + 0.3 * Math.min(1.15, pop));
+            const s = (it.s ?? DEFAULT_S[it.p] ?? CUSTOM[it.p]?.scale ?? 1) * vzoom * (cont ? 1 : 0.7 + 0.3 * Math.min(1.15, pop));
             const fg = scene.mood === 'facts' ? INK : KC.cream;
+            // EP 005 motion mode: every item enters from a different side with overshoot, then floats and sways instead of freezing
+            const mo = !!scene.motion && !cont;
+            const md = [0, 1];
+            const mslide = mo ? (1 - Math.min(1, pop)) * 70 : 0;
+            const mdx = md[0] * mslide, mdy = md[1] * mslide + (mo ? Math.sin((f + k * 23) / 70) * 3 : 0);
+            const msw = 0;
+            // match cut: ease from the previous scene's end transform to this item's own transform
+            const mm = mf ? interpolate(f, [t0, t0 + (it.matchDur ?? 14)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : 1;
+            const mix = (a: number, b: number) => a + (b - a) * mm;
+            const px = mf ? mix(mf.x, it.x) : it.x, py = mf ? mix(mf.y, it.y) : it.y;
+            const pr = mf ? mix(mf.r ?? it.r ?? 0, it.r ?? 0) : (it.r ?? 0);
+            const ps = mf ? mix(mf.s ?? s, s) : s;
             if (it.p === 'string') {
               const a = find(scene, it.from), b = find(scene, it.to);
               if (!a || !b) return null;
@@ -181,7 +200,7 @@ export const COMPOSE = {
             }
             const away = it.away !== undefined && f >= fr(at(scene, it.away)) ? interpolate(f, [fr(at(scene, it.away)), fr(at(scene, it.away)) + 14], [0, 1], {extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)}) : 0;
             return (
-              <g key={k} transform={`translate(${it.x + away * 900 - (it.fromX ? it.fromX * (1 - interpolate(f, [t0, t0 + (it.dur ?? 24)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})) : 0)} ${it.y + (it.fromX ? 0 : (1 - Math.min(1, pop)) * 40)}) rotate(${(it.r ?? 0) + (1 - Math.min(1, pop)) * 6}) scale(${s})`} opacity={vis * (1 - away)}>
+              <g key={k} transform={`translate(${px + mdx + away * 900 - (it.fromX ? it.fromX * (1 - interpolate(f, [t0, t0 + (it.dur ?? 24)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})) : 0)} ${py + mdy + (it.fromX ? 0 : (1 - Math.min(1, pop)) * 40)}) rotate(${pr + msw + (1 - Math.min(1, pop)) * 6}) scale(${ps})`} opacity={vis * (1 - away)}>
                 {it.p === 'card' && <Card it={it} hidden={it.hideUntil !== undefined && f < fr(at(scene, it.hideUntil))} />}
                 {it.p === 'building' && (
                   <g>
@@ -210,7 +229,7 @@ export const COMPOSE = {
                 {it.p === 'crowd' && <Crowd f={f} t0={t0} fg={fg} to={it.total ?? 1000} label={it.label} />}
                 {it.p === 'rack' && <Rack f={f} t0={t0} slots={it.slots} missing={it.missing} label={it.label} />}
                 {it.p === 'crates' && <Crates f={f} t0={t0} n={it.n} sealed={it.sealed} />}
-                {CUSTOM[it.p] && React.createElement(CUSTOM[it.p].Comp, {f, t0, fg, it})}
+                {CUSTOM[it.p] && React.createElement(CUSTOM[it.p].Comp, {f, t0: tc, fg, it})}
                 {it.p === 'compare' && <Compare f={f} t0={t0} t1={Math.max(t0 + 9, fr(at(scene, it.then)))} fg={fg} vals={it.vals ?? [1, 1]} nums={it.nums ?? []} labels={it.labels ?? []} hot={it.hot} />}
                 {it.p === 'ribbon' && (
                   <g transform={`translate(${(1 - prog1(f, t0, 14)) * 700} 0)`}>

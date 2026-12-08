@@ -1,0 +1,596 @@
+[
+ {
+  "text": "In May 2025, one missing magnet stopped a Ford factory in Chicago for about a week.",
+  "start": 0.0,
+  "speechEnd": 6.335,
+  "next": 7.016
+ },
+ {
+  "text": "Not an engine. Not a chip. A magnet.",
+  "start": 7.016,
+  "speechEnd": 8.511,
+  "next": 9.246
+ },
+ {
+  "text": "Ford's CEO said the hold-up was a Chinese export licence.",
+  "start": 9.246,
+  "speechEnd": 14.407,
+  "next": 15.049
+ },
+ {
+  "text": "Now look at the calendar for January 2027.",
+  "start": 15.049,
+  "speechEnd": 17.909,
+  "next": 18.557
+ },
+ {
+  "text": "On January first, a Pentagon rule bars magnets made with Chinese-mined or Chinese-refined rare earths from American weapons.",
+  "start": 18.557,
+  "speechEnd": 26.353,
+  "next": 27.149
+ },
+ {
+  "text": "Nine days later, China's pause on its toughest export controls is set to run out.",
+  "start": 27.149,
+  "speechEnd": 31.116,
+  "next": 31.397
+ },
+ {
+  "text": "So Washington turns away from the one supplier it can't yet replace, right as Beijing gets its hand back on the switch.",
+  "start": 31.397,
+  "speechEnd": 39.433,
+  "next": 40.288
+ },
+ {
+  "text": "And in between, Trump and Xi are expected in Miami for the G20 on December fourteenth.",
+  "start": 40.288,
+  "speechEnd": 45.343,
+  "next": 45.867
+ },
+ {
+  "text": "What happens when America walks away from the supplier it still needs?",
+  "start": 45.867,
+  "speechEnd": 50.035,
+  "next": 50.39
+ },
+ {
+  "text": "Start with the magnet itself.",
+  "start": 50.99,
+  "speechEnd": 52.573,
+  "next": 53.294
+ },
+ {
+  "text": "Inside an electric motor, a magnet spins inside a ring of copper coils.",
+  "start": 53.294,
+  "speechEnd": 57.495,
+  "next": 58.134
+ },
+ {
+  "text": "Electricity goes in. Movement comes out.",
+  "start": 58.134,
+  "speechEnd": 60.608,
+  "next": 61.51
+ },
+ {
+  "text": "The strongest of those magnets use rare earths, a family of seventeen elements.",
+  "start": 61.51,
+  "speechEnd": 66.06,
+  "next": 67.17
+ },
+ {
+  "text": "Here's the catch. Most of these elements aren't rare at all.",
+  "start": 67.17,
+  "speechEnd": 70.497,
+  "next": 71.087
+ },
+ {
+  "text": "The hard part is separating them, because the elements behave almost exactly alike in chemistry.",
+  "start": 71.087,
+  "speechEnd": 76.661,
+  "next": 77.906
+ },
+ {
+  "text": "Neodymium and praseodymium make the strongest permanent magnets we know how to build.",
+  "start": 77.906,
+  "speechEnd": 82.323,
+  "next": 82.91
+ },
+ {
+  "text": "A pinch of dysprosium keeps them working when the motor gets hot.",
+  "start": 82.91,
+  "speechEnd": 85.749,
+  "next": 87.392
+ },
+ {
+  "text": "One data review puts about one and a half kilos of these magnets in an average electric car.",
+  "start": 87.392,
+  "speechEnd": 91.956,
+  "next": 92.606
+ },
+ {
+  "text": "Wind turbines use these magnets by the tonne.",
+  "start": 92.606,
+  "speechEnd": 94.569,
+  "next": 95.548
+ },
+ {
+  "text": "Then there's the number everyone quotes about fighter jets.",
+  "start": 95.548,
+  "speechEnd": 97.893,
+  "next": 98.574
+ },
+ {
+  "text": "Four hundred seventeen kilos of rare earths per F-35 fighter jet.",
+  "start": 98.574,
+  "speechEnd": 102.792,
+  "next": 103.886
+ },
+ {
+  "text": "Look closer, and that figure traces back to one 2012 Pentagon study that was never released.",
+  "start": 103.886,
+  "speechEnd": 109.694,
+  "next": 110.298
+ },
+ {
+  "text": "So the weapons part is real, but nobody outside the Pentagon can say exactly how much is in each jet.",
+  "start": 110.298,
+  "speechEnd": 117.19,
+  "next": 117.78
+ },
+ {
+  "text": "To see why one missing magnet can stop a factory, follow the rare earths from the ground.",
+  "start": 118.38,
+  "speechEnd": 123.776,
+  "next": 124.767
+ },
+ {
+  "text": "In 2024, China mined about sixty-one percent of the world's main rare earths.",
+  "start": 124.767,
+  "speechEnd": 129.742,
+  "next": 130.805
+ },
+ {
+  "text": "But it did the processing for about ninety-one percent.",
+  "start": 130.805,
+  "speechEnd": 133.957,
+  "next": 135.193
+ },
+ {
+  "text": "That gap is the whole story, because mining gives you rock, and processing gives you something a factory can use.",
+  "start": 135.193,
+  "speechEnd": 141.874,
+  "next": 142.895
+ },
+ {
+  "text": "Ore from Australia, Myanmar and California is shipped to separation plants with hundreds of mixing tanks in a row.",
+  "start": 142.895,
+  "speechEnd": 149.382,
+  "next": 150.232
+ },
+ {
+  "text": "Most of those separation plants are in China, because for decades Western companies let that business go.",
+  "start": 150.232,
+  "speechEnd": 156.149,
+  "next": 157.481
+ },
+ {
+  "text": "Even America's own rare earth mine was part of it.",
+  "start": 157.481,
+  "speechEnd": 159.849,
+  "next": 160.601
+ },
+ {
+  "text": "Mountain Pass in California shipped its concentrate to China until April 2025.",
+  "start": 160.601,
+  "speechEnd": 164.943,
+  "next": 166.356
+ },
+ {
+  "text": "For the heavy rare earths, one industry estimate puts China's share of separation near ninety-nine percent.",
+  "start": 166.356,
+  "speechEnd": 171.416,
+  "next": 172.32
+ },
+ {
+  "text": "There is one big alternative: Lynas, an Australian company with a plant in Kuantan, Malaysia.",
+  "start": 172.32,
+  "speechEnd": 178.087,
+  "next": 178.85
+ },
+ {
+  "text": "In May 2025, it separated its first dysprosium outside China.",
+  "start": 178.85,
+  "speechEnd": 182.67,
+  "next": 183.838
+ },
+ {
+  "text": "Think about the scale. Lynas made about eight tonnes of dysprosium and terbium in the first quarter of 2026.",
+  "start": 183.838,
+  "speechEnd": 190.28,
+  "next": 191.006
+ },
+ {
+  "text": "China shipped about fourteen tonnes of those two to Japan alone, every month, back in 2024.",
+  "start": 191.006,
+  "speechEnd": 196.758,
+  "next": 197.837
+ },
+ {
+  "text": "So the grip isn't in the ground. It's in the separation plants between the mine and the magnet.",
+  "start": 197.837,
+  "speechEnd": 202.922,
+  "next": 203.28
+ },
+ {
+  "text": "In April 2025, Beijing showed what that grip can do, without closing a single mine.",
+  "start": 203.88,
+  "speechEnd": 209.581,
+  "next": 210.344
+ },
+ {
+  "text": "It put licences on seven medium and heavy rare earths, and on the magnets made from them.",
+  "start": 210.344,
+  "speechEnd": 215.534,
+  "next": 216.306
+ },
+ {
+  "text": "Nothing was banned. Every shipment just needed a licence signed in Beijing.",
+  "start": 216.306,
+  "speechEnd": 220.374,
+  "next": 221.488
+ },
+ {
+  "text": "Ford's CEO, Jim Farley, said the approvals came one at a time.",
+  "start": 221.488,
+  "speechEnd": 225.624,
+  "next": 226.281
+ },
+ {
+  "text": "He said Ford was living hand to mouth.",
+  "start": 226.281,
+  "speechEnd": 228.109,
+  "next": 228.888
+ },
+ {
+  "text": "Suzuki stopped production of its Swift in Japan from May twenty-sixth.",
+  "start": 228.888,
+  "speechEnd": 232.828,
+  "next": 233.625
+ },
+ {
+  "text": "In June, Europe's car-parts suppliers said some of their production lines had shut.",
+  "start": 233.625,
+  "speechEnd": 238.213,
+  "next": 239.214
+ },
+ {
+  "text": "Then, in October 2025, Beijing reached much further.",
+  "start": 239.214,
+  "speechEnd": 241.33,
+  "next": 241.802
+ },
+ {
+  "text": "A new rule said foreign-made goods with just a tenth of one percent Chinese rare earth content need a licence.",
+  "start": 241.802,
+  "speechEnd": 249.282,
+  "next": 249.669
+ },
+ {
+  "text": "In theory, that could reach a car built in Germany.",
+  "start": 249.669,
+  "speechEnd": 253.546,
+  "next": 254.39
+ },
+ {
+  "text": "The next day, President Trump threatened tariffs of a hundred percent, and U.S. stocks fell.",
+  "start": 254.39,
+  "speechEnd": 259.027,
+  "next": 259.772
+ },
+ {
+  "text": "Beijing said the scope was limited and promised to speed up licences.",
+  "start": 259.772,
+  "speechEnd": 263.24,
+  "next": 263.908
+ },
+ {
+  "text": "Washington called it economic coercion against every country.",
+  "start": 263.908,
+  "speechEnd": 267.037,
+  "next": 267.967
+ },
+ {
+  "text": "Twenty-one days later, in Busan, they made a deal.",
+  "start": 267.967,
+  "speechEnd": 270.657,
+  "next": 271.366
+ },
+ {
+  "text": "China paused the October rules for a year, and Washington paused one of its own.",
+  "start": 271.366,
+  "speechEnd": 275.478,
+  "next": 276.36
+ },
+ {
+  "text": "In November 2026, Beijing pushed that pause to January tenth. That's the date now on the calendar.",
+  "start": 276.36,
+  "speechEnd": 282.759,
+  "next": 283.07
+ },
+ {
+  "text": "But a licence system has another power. It can choose who gets squeezed.",
+  "start": 283.67,
+  "speechEnd": 288.141,
+  "next": 288.893
+ },
+ {
+  "text": "Ten months after Busan, CSIS looked at China's exports of the controlled rare earth goods.",
+  "start": 288.893,
+  "speechEnd": 293.784,
+  "next": 294.394
+ },
+ {
+  "text": "Overall, they were down just two and a half percent.",
+  "start": 294.394,
+  "speechEnd": 296.61,
+  "next": 297.387
+ },
+ {
+  "text": "Shipments to the U.S. and Japan, added together, were down fifty-eight percent.",
+  "start": 297.387,
+  "speechEnd": 301.931,
+  "next": 302.748
+ },
+ {
+  "text": "Split those two, and nearly all of the drop was Japan.",
+  "start": 302.748,
+  "speechEnd": 305.799,
+  "next": 306.57
+ },
+ {
+  "text": "Japan fell from about a thousand tonnes to about three hundred twenty-six.",
+  "start": 306.57,
+  "speechEnd": 310.431,
+  "next": 311.019
+ },
+ {
+  "text": "America stayed about flat.",
+  "start": 311.019,
+  "speechEnd": 312.132,
+  "next": 313.04
+ },
+ {
+  "text": "Why Japan? Look at the timing.",
+  "start": 313.04,
+  "speechEnd": 315.239,
+  "next": 316.0
+ },
+ {
+  "text": "On January sixth, 2026, China banned dual-use exports to Japanese military users, after Prime Minister Takaichi's remarks on Taiwan.",
+  "start": 316.0,
+  "speechEnd": 324.135,
+  "next": 324.792
+ },
+ {
+  "text": "In the first half of that year, Japan's dysprosium imports fell eighty-two percent.",
+  "start": 324.792,
+  "speechEnd": 329.327,
+  "next": 330.206
+ },
+ {
+  "text": "Japan had seen this before. In 2010, during an islands dispute, its rare earth shipments reportedly stalled.",
+  "start": 330.206,
+  "speechEnd": 336.224,
+  "next": 336.64
+ },
+ {
+  "text": "That's why Japan helped fund Lynas.",
+  "start": 336.64,
+  "speechEnd": 338.352,
+  "next": 339.163
+ },
+ {
+  "text": "Beijing says these are normal controls on military use and national security.",
+  "start": 339.163,
+  "speechEnd": 342.763,
+  "next": 343.337
+ },
+ {
+  "text": "Tokyo called the January ban unacceptable.",
+  "start": 343.337,
+  "speechEnd": 345.692,
+  "next": 346.229
+ },
+ {
+  "text": "And one trade monitor found that, overall, China kept its side of the Busan deal.",
+  "start": 346.229,
+  "speechEnd": 350.304,
+  "next": 350.946
+ },
+ {
+  "text": "So the switch works both ways. It can stay on for some countries and go dim for others.",
+  "start": 350.946,
+  "speechEnd": 357.01,
+  "next": 357.01
+ },
+ {
+  "text": "Now go back to Washington, and the other date on the calendar.",
+  "start": 357.61,
+  "speechEnd": 361.34,
+  "next": 362.228
+ },
+ {
+  "text": "From January first, defense contractors can't deliver these magnets if the rare earths in them were mined, refined or separated in China.",
+  "start": 362.228,
+  "speechEnd": 370.089,
+  "next": 370.733
+ },
+ {
+  "text": "The same goes for Russia, Iran and North Korea.",
+  "start": 370.733,
+  "speechEnd": 373.39,
+  "next": 374.34
+ },
+ {
+  "text": "Congress set that date back in 2021. It hasn't moved.",
+  "start": 374.34,
+  "speechEnd": 377.684,
+  "next": 378.805
+ },
+ {
+  "text": "Defense contractors have reportedly lobbied for another delay. As of mid-November, there was no blanket extension.",
+  "start": 378.805,
+  "speechEnd": 385.036,
+  "next": 386.032
+ },
+ {
+  "text": "So what's Washington's plan? It's betting on one company.",
+  "start": 386.032,
+  "speechEnd": 389.536,
+  "next": 390.144
+ },
+ {
+  "text": "In July 2025, the Pentagon bought four hundred million dollars of preferred stock in MP Materials.",
+  "start": 390.144,
+  "speechEnd": 396.103,
+  "next": 396.581
+ },
+ {
+  "text": "MP runs the Mountain Pass mine in California.",
+  "start": 396.581,
+  "speechEnd": 398.806,
+  "next": 400.065
+ },
+ {
+  "text": "The deal also guarantees MP a floor price for neodymium and praseodymium: a hundred ten dollars a kilo, for ten years.",
+  "start": 400.065,
+  "speechEnd": 404.986,
+  "next": 405.576
+ },
+ {
+  "text": "That matters because, according to one analysis, the Chinese price was under sixty dollars at the time.",
+  "start": 405.576,
+  "speechEnd": 413.995,
+  "next": 414.636
+ },
+ {
+  "text": "In other words, Washington is paying almost double so that it never has to ask Beijing again.",
+  "start": 414.636,
+  "speechEnd": 419.211,
+  "next": 420.21
+ },
+ {
+  "text": "MP's big new magnet plant is meant to start up in 2028, at about ten thousand tonnes a year.",
+  "start": 420.21,
+  "speechEnd": 425.376,
+  "next": 426.017
+ },
+ {
+  "text": "That's a year after the Pentagon's deadline.",
+  "start": 426.017,
+  "speechEnd": 427.981,
+  "next": 428.833
+ },
+ {
+  "text": "And this December, Energy Fuels says its mill in Utah is pausing rare earth processing to run uranium instead.",
+  "start": 428.833,
+  "speechEnd": 434.936,
+  "next": 436.024
+ },
+ {
+  "text": "Meanwhile, the metals cost more outside China.",
+  "start": 436.024,
+  "speechEnd": 438.868,
+  "next": 439.715
+ },
+ {
+  "text": "Platts priced dysprosium oxide at four thousand one hundred dollars a kilo, delivered in North America, on October thirtieth.",
+  "start": 439.715,
+  "speechEnd": 445.832,
+  "next": 446.589
+ },
+ {
+  "text": "In Europe, buyers paid about sixteen times the price inside China.",
+  "start": 446.589,
+  "speechEnd": 450.431,
+  "next": 451.464
+ },
+ {
+  "text": "That's the bill for building a second supply chain.",
+  "start": 451.464,
+  "speechEnd": 453.725,
+  "next": 454.4
+ },
+ {
+  "text": "So here are the nine days.",
+  "start": 455.0,
+  "speechEnd": 456.726,
+  "next": 457.273
+ },
+ {
+  "text": "First comes Miami, on December fourteenth and fifteenth, where Trump and Xi are both expected.",
+  "start": 457.273,
+  "speechEnd": 462.874,
+  "next": 463.871
+ },
+ {
+  "text": "There's one hint already. On November twenty-fourth, China extended a separate pause, on gallium, germanium and antimony, to January twenty-seventh.",
+  "start": 463.871,
+  "speechEnd": 473.236,
+  "next": 474.244
+ },
+ {
+  "text": "If Beijing extends the rare earth pause too, January tenth comes and goes quietly.",
+  "start": 474.244,
+  "speechEnd": 478.859,
+  "next": 479.718
+ },
+ {
+  "text": "If it doesn't, the October licence rules come back.",
+  "start": 479.718,
+  "speechEnd": 482.62,
+  "next": 483.577
+ },
+ {
+  "text": "Then a car factory in Germany, Japan or the U.S. could need Chinese paperwork for one magnet in one motor.",
+  "start": 483.577,
+  "speechEnd": 490.179,
+  "next": 490.981
+ },
+ {
+  "text": "Dysprosium prices would likely jump again.",
+  "start": 490.981,
+  "speechEnd": 492.951,
+  "next": 493.862
+ },
+ {
+  "text": "Beijing would say it's doing what Washington already does with chips, using export controls as a normal security tool.",
+  "start": 493.862,
+  "speechEnd": 499.77,
+  "next": 500.887
+ },
+ {
+  "text": "And on January first, the Pentagon's rule starts either way.",
+  "start": 500.887,
+  "speechEnd": 504.347,
+  "next": 505.224
+ },
+ {
+  "text": "Which brings us back to that car factory in Chicago, and one missing magnet.",
+  "start": 505.224,
+  "speechEnd": 509.266,
+  "next": 510.276
+ },
+ {
+  "text": "America is building its own magnet supply. The question is whether it's ready before the switch moves again.",
+  "start": 510.276,
+  "speechEnd": 518.452,
+  "next": 519.195
+ },
+ {
+  "text": "Nobody can say for sure yet. Nine days in January will tell us.",
+  "start": 519.195,
+  "speechEnd": 522.834,
+  "next": 523.56
+ }
+]

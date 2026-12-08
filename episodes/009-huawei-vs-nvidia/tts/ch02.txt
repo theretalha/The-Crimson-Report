@@ -1,0 +1,9 @@
+For years, Chinese firms had a simple workaround. They couldn't buy Nvidia's best chips. But they could rent them. Data centers in Malaysia and Singapore filled their racks with Nvidia servers. A Chinese company could log in from Shenzhen and use them like its own.
+
+The chips never left Malaysia. Only the work crossed the sea. It was legal. <short pause> Until last month. On November nineteenth, Washington closed that door.
+
+A new Commerce Department rule now covers data centers anywhere in the world. If they serve a company headquartered in China above a set computing limit, they need a US license. Existing deals get ninety days. That deadline is February seventeenth, 2027. <short pause> The same rule adds five countries that now need a license for these chips.
+
+Malaysia, Singapore, Thailand, Indonesia and Brazil. That's the rented route, shut. And buying was never simple either. In December 2025, President Trump allowed sales of Nvidia's H200 chip to approved Chinese buyers. The US government would take a twenty-five percent cut of each sale.
+
+Beijing reportedly approved more than four hundred thousand of them. <short pause> But according to reports, ByteDance and Tencent each received only around ten thousand. Approved on paper. Barely delivered. So why would buyers with approvals in hand take so few? <long pause> The answer isn't in Washington.

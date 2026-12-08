@@ -1,18 +1,64 @@
 ---
 name: crimson-retention
 description: |
-  Write or rewrite a Crimson Forecast narration script so a viewer stays for the whole ~11 minutes.
-  Use for any new episode script (stage 1 of the pipeline in AGENTS.md), any Short script, and any request
-  to make narration less dry. Combines the `humanizer` skill with the channel's Audience Retention Rules:
-  open loops, physical-action-only lines, spoken rhythm, Charon TTS tags, and on-screen hedging.
+  Write or rewrite a Crimson Forecast narration script in the channel's permanent house style, "Investigative Cinema",
+  so a viewer stays for the whole video. Use for any new episode script (stage 1 of the pipeline in AGENTS.md), any Short
+  script, and any request to make narration less dry. Combines the `humanizer` skill with the house style and the channel's
+  Audience Retention Rules: opening formula, stakes before statistics, open loops, physical-action-only lines, spoken rhythm,
+  Charon TTS performance, and on-screen hedging.
 license: MIT
 ---
 
-# Crimson retention writing
+# Crimson retention writing: Investigative Cinema
 
 You write for the ear, for one voice (Google AI Studio, "Charon"), and for a drawing engine (`Compose`).
 Every line must be something a person can say aloud in one breath AND something the studio can draw.
-Run the `humanizer` skill on the draft, then check every rule below, then run the linter.
+Run the `humanizer` skill on the draft, then check the house style and every rule below, then run the linter.
+
+## House style: Investigative Cinema (permanent, owner, Dec 2, 2026)
+
+The Crimson Forecast is a premium investigative documentary channel on geopolitics, economics, energy, global power and the systems shaping the future.
+The narrator is an intelligent storyteller uncovering a fascinating, consequential investigation, and the viewer discovers it alongside them.
+
+- **Blend:** 60% conversational investigative curiosity, 40% cinematic documentary storytelling.
+- **Voice:** calm, grounded, confident, controlled. **Writing:** sharp, engaging, emotionally intelligent.
+- **Final principle:** do not make the narration louder. Make the story more interesting.
+
+### A. The opening formula
+Physical scene -> unexpected event -> contradiction -> personal or geopolitical stakes -> central investigation.
+- Start on a specific physical scene, a surprising event or a stark contradiction, and tie it at once to a meaningful question or consequence.
+- No generic introduction, channel greeting or long background. Do not reveal the conclusion; leave a genuine unanswered question.
+- This sits with rule 2 below: the contradiction or the stakes still land inside 5 s (DIRECTOR-NOTES 28/46).
+
+### B. Stakes before statistics
+Never introduce an important number without saying why it matters.
+- Weak: "Oil prices increased by five percent."
+- Better: "Oil prices jumped nearly five percent. That matters because energy costs feed into the price of moving goods around the world."
+- Geopolitical, military, economic and strategic consequences are valid stakes. Do not force an irrelevant consumer analogy.
+- Do not stack statistic sentences: one number, its meaning, then move the story.
+
+### C. Scene-setting
+When the research supports it, anchor an event in a specific time, a specific place, a physical event, a relevant actor and a visible consequence, then move from the concrete event to the larger system.
+Never invent sensory details, dialogue, eyewitness experiences or cinematic scenes the evidence does not support. A hypothetical ("picture one captain...") is labelled as one in the line and in the shot list.
+
+### D. Retention architecture
+Each chapter is a narrative progression, for example: event -> complication -> consequence -> investigation -> revelation -> next question.
+- Open loops about every **30-45 seconds** where the material naturally supports them (the hard floor stays one every 90 s, checked by `script_lint.py`).
+- A loop can be an unresolved contradiction, a question about consequences, a missing piece of evidence, an unexpected connection, or a decision whose outcome is uncertain.
+- Resolve earlier questions as the story moves. No artificial cliffhangers, no repeated "this changes everything".
+- A chapter transition gives a genuine reason to continue.
+
+### E. Conversational bridges
+Natural spoken transitions are welcome where they carry the story: "Here's the catch." "Look closer at the map." "But that creates another problem." "Think about what that means." "And this is where the story gets interesting."
+- Never the same bridge twice in an episode, and about one per chapter at most.
+- A bridge must lead straight into a new fact or turn. If the next line only repeats the point, cut the bridge (this is how it stays clear of the humanizer's staged-opener and one-line-closer tells).
+- The narrator should sound like a person, not an AI working through a phrase list.
+
+### F. Investigative credibility
+Distinguish, in the words of the line, between confirmed facts, official claims, independent reporting, estimates, unverified information, and analysis or speculation.
+- Tension comes from verified contradictions and genuine uncertainty, never from unsupported accusations.
+- Never imply that a government, company or person is lying without evidence.
+- Accuracy always beats retention.
 
 ## The four rules
 
@@ -29,9 +75,9 @@ Every line names a concrete object, person, place or action that `Compose` can d
 Before keeping a line, ask: "what would a camera see?" If the answer is "nothing", rewrite it or merge it into the line next to it.
 A line that names a new physical thing (tanker, cable, missile battery, wafer) is a **custom prop demand**: the render stage must code a new prop for it (see AGENTS.md rule 1). Never plan to reuse a prop that does not match the object.
 
-### 2. Open loops every 60-90 seconds
-Plant an unanswered mystery or contradiction at least every 60-90 seconds, and pay each one off later, so there is always one thing the viewer is waiting to learn.
-- Cold open: **line 1 is the paradox or the stakes** (inside 5 s, DIRECTOR-NOTES 28). Not atmosphere, not a date, not background.
+### 2. Open loops (target every 30-45 s, never more than 90 s apart)
+Plant an unanswered mystery or contradiction often enough that there is always one thing the viewer is waiting to learn, and pay each one off later.
+- Cold open: **line 1 is the paradox or the stakes** (inside 5 s, DIRECTOR-NOTES 28), built with the opening formula (A). Not atmosphere, not a date, not background.
   Bad: "In May 2025, a car factory in Chicago stopped building the Ford Explorer." (the why arrives 6 s later)
   Good: "One small magnet stopped a Ford factory in Chicago." (the contradiction is the first sentence)
 - Plant loop 1 on line 1 or 2 (`script_lint.py` warns after 8 s, errors after 25 s).
@@ -41,11 +87,12 @@ Plant an unanswered mystery or contradiction at least every 60-90 seconds, and p
 - Write the loops into `episodes/<NNN-slug>/retention-map.md` (format in AGENTS.md). `tools/script_lint.py` checks the gaps.
 
 ### 3. Spoken rhythm
-- 8-15 words per sentence on average. One short punch line (3-6 words) after a long one is fine. Hard cap: 22 words.
-- Contractions everywhere they sound natural (don't, it's, they'd). Read each line aloud; if you would not say it to a friend, change it.
+- Contrast short and explanatory sentences: occasional 3-5-word sentences for emphasis, clear 10-14-word sentences for explanation, a longer one only when the context needs it. Average 8-15 words; hard cap 22 (lint).
+- Not every sentence short; never the same sentence shape through a chapter (DIRECTOR-NOTES 47: a sentence of 5 words or fewer in every 5, never 3 similar lengths in a row).
+- Contractions everywhere they sound natural (don't, it's, they'd). Read each line aloud; if you would not say it to a friend, change it. Write for the ear, not for silent reading.
 - No stacked clauses, no lists of three for rhythm, no em-dash chains (TTS reads them as nothing). Use full stops.
 - Numbers and dates are said the way people say them ("forty tankers", "the twelfth of November").
-- Tags from `studio/TTS-TAGS.md` instead of dots or punctuation tricks: `<short pause>` after a key number or date, `<long pause>` before a reveal or twist, `<whispers>` for "nobody can say for sure". Max about one tag per 2-3 sentences. Calm documentary voice: no laughter, no shouting.
+- Tags from `studio/TTS-TAGS.md` instead of dots or punctuation tricks: `<short pause>` after a key number or date, `<long pause>` before a reveal, contradiction or twist, `<whispers>` for "nobody can say for sure". Max about one tag per 2-3 sentences. No laughter, no shouting.
 
 ### 4. Accuracy on the page
 - Every allegation is hedged **in the line** ("reportedly", "according to the New York Times") AND shown on screen with `ACCORDING TO REPORTS` plus the source line. The shot list carries `SRC:` and `HEDGE:` for that line.
@@ -53,18 +100,31 @@ Plant an unanswered mystery or contradiction at least every 60-90 seconds, and p
 - Balanced: give the other side's view in one line. Verify numbers against a primary source; unverified numbers are listed in `fact-check.md`, never stated as fact.
 - No sexual detail. No invented documents, quotes or photos.
 
+## TTS performance (Google AI Studio, voice Charon)
+Paste this in the "Style instructions" box of every long-form chapter and every Short (also in `studio/TTS-TAGS.md`):
+
+> Speak like a warm, grounded investigative documentary storyteller revealing a consequential mystery to an intelligent friend. Maintain a calm, confident, conversational tone with controlled cinematic tension. Never sound like a news anchor or a sensational YouTube narrator. Move slightly faster through chronological explanations; slow down on important revelations, contradictions and short statements. Give slightly more weight to contrast words such as but, however, except, and nobody. Pause briefly before major revelations and let important questions breathe. Sound curious and engaged, never monotonous, robotic, excessively dramatic, or artificially excited.
+
+**TTS paste format (owner, Dec 3, 2026):** `narration-tts.txt` stays one line per shot (the shot list and gates need it), but the files the owner pastes into Google AI Studio (`tts/chNN.txt`, plus `narration-paragraphs.txt`) are short paragraphs of 3-5 sentences, broken at a beat, a question or a pause tag. Google AI Studio pauses at every line break, so one-line-per-sentence pastes sound choppy and dry.
+
+The style box does not create retention on its own: the script must carry the rhythm, contrast, curiosity and progression.
+
 ## How to work (stage 1)
 1. Research -> `research.md`, `fact-check.md` (every number has a source or is marked UNVERIFIED).
-2. Draft the narration chapter by chapter: one idea per line, one line per breath, the line count is the shot count.
-3. Run the `humanizer` skill on the draft (file mode on `narration-tts.txt`). Keep intact: `[CHAPTER n - NAME]` lines, the style-instructions box, the `<tags>`, numbers, names, dates, quotes. Humanizer must not turn contractions back into full forms or add dashes.
-4. Apply rules 1-4 above and write `retention-map.md`.
+2. Draft the narration chapter by chapter in the house style: one idea per line, one line per breath, the line count is the shot count.
+3. Run the `humanizer` skill on the draft (file mode on `narration-tts.txt`). Keep intact: `[CHAPTER n - NAME]` lines, the style-instructions box, the `<tags>`, numbers, names, dates, quotes, and the house-style bridges that pass rule E. Humanizer must not turn contractions back into full forms or add dashes.
+4. Apply the house style, rules 1-4 above, and write `retention-map.md`.
 5. Run `python3 studio/tools/script_lint.py episodes/<NNN-slug>` and fix every `ERROR`. Fix `WARN` where it makes the line better.
 6. Only then write `shot-list.md` (1:1 with the lines), `edit-sheet.md`, `shorts-package.md`, `youtube-metadata.md`.
 
-## Self-check before you hand over
-- Does line 1 state the contradiction? Would a stranger scrolling past stop within 5 seconds?
-- Does every number or comparison get a chart, split screen or pull-quote (not only a paper card)?
-- Could a viewer with the sound off follow the story from the pictures alone?
-- Is there an open loop in every 90-second window?
+## Final narration audit (before any TTS)
+- Does the opening create immediate curiosity, and would a stranger scrolling past stop within 5 seconds?
+- Are the stakes clear before every important statistic?
+- Does every paragraph advance the investigation? Any stretch of disconnected facts?
+- Are the chapters connected by meaningful questions? Is there an open loop in every 90-second window, ideally every 30-45 s?
+- Does it sound natural spoken aloud, with varied sentence shapes and a bridge that never repeats?
+- Is every claim attributed at the right level (fact, official claim, independent report, estimate, unverified, analysis)?
+- Does every number or comparison get a chart, split screen or pull-quote (not only a paper card)? Could a viewer with the sound off follow the story from the pictures alone?
 - Is any line only an opinion or a summary? Delete it or give it an object.
-- Did anything sound like a press release? Rewrite it as something a person said at a table.
+- Does the ending deliver a satisfying payoff?
+If it sounds like a news report or an encyclopedia read aloud, rewrite it.

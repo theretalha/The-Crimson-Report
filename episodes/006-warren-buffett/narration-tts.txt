@@ -1,0 +1,373 @@
+THE CRIMSON FORECAST — EP 006 — "Warren Buffett Dies at 96: How a Paperboy Built Berkshire"
+NARRATION ONLY — paste into Google AI Studio (Generate speech), one chapter per run
+Target: ~13.5 min (~2,100 words), 9 chapters
+
+=====================================================================
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+
+Read this like a calm, serious documentary narrator talking to one person.
+Slightly low voice, warm but never sentimental. Do NOT read every line with the same falling tone.
+Vary the pace: slow down and lower your voice on short lines, move a little faster through stories.
+Lift slightly on questions. Land short punch lines firmly, then let the silence sit.
+Pause briefly at every line break. Obey the tags in angle brackets as pauses
+or soft delivery, and do not read them aloud.
+Stress numbers and dates. Never sound excited, gossipy or salesy.
+
+VOICE: Charon (informative). Backup: Orus (firm).
+Generate one CHAPTER at a time. Do not paste the [CHAPTER] lines.
+=====================================================================
+
+
+[CHAPTER 0 — THE LAST STATEMENT]
+
+Warren Buffett is dead, and the company that made him a legend started as the dumbest stock he'd ever bought.
+
+So how does a grudge over one textile mill become a company worth more than a trillion dollars? <long pause>
+
+On Tuesday, December first, Berkshire Hathaway sent out a short statement from Omaha.
+
+Warren Buffett had died peacefully. He was ninety-six.
+
+No cause of death.
+
+Within hours, tributes poured in from CEO Greg Abel and Apple's Tim Cook.
+
+That evening the company was worth about one point two trillion dollars.
+
+His own shares? Reportedly over a hundred fifty billion. <short pause>
+
+And none of it goes to the charity that once expected most of it.
+
+So who gets it instead? <long pause>
+
+To see how he piled up all that, you've got to start with six bottles of Coke.
+
+
+[CHAPTER 1 — THE BOY WITH THE BOTTLES]
+
+Omaha, Nebraska, in the 1930s.
+
+A boy buys a six-pack of Coke at his grandfather's grocery store for a quarter.
+
+He walks the neighborhood and sells each bottle for a nickel.
+
+Five cents profit a pack.
+
+At eleven, he buys his first stock. <short pause>
+
+Three shares of Cities Service Preferred, at thirty-eight dollars each.
+
+The price falls to about twenty-seven.
+
+He waits. When it's back to about forty, he sells.
+
+Then it keeps climbing, to around two hundred dollars a share.
+
+He'd sold too early. <short pause> He won't forget it.
+
+In 1942 his father wins a seat in Congress, and the family moves to Washington.
+
+He hates it there. So he throws himself into newspapers.
+
+He's soon running delivery routes for the Washington Post, hundreds of papers before school.
+
+At thirteen, he files taxes.
+
+The story goes that he deducts his bicycle as a business expense.
+
+In high school, he and a friend buy a used pinball machine. Twenty-five dollars.
+
+They put it in a barbershop and split the coins with the barber.
+
+Soon there's a machine in another shop. Then another.
+
+By the time he finishes college, he's saved about ninety-eight hundred dollars.
+
+Then a top business school turns him down. <long pause>
+
+That rejection changes everything.
+
+
+[CHAPTER 2 — THE TEACHER IN NEW YORK]
+
+In 1950, Harvard Business School rejects him after a short interview.
+
+So he picks up a book instead. The Intelligent Investor, by Benjamin Graham.
+
+Graham teaches at Columbia. Buffett enrolls.
+
+Graham's idea is simple. Buy a business for far less than it's worth.
+
+Then wait.
+
+Buffett later called it cigar-butt investing. <short pause>
+
+You find a soggy cigar on the sidewalk with one free puff left in it.
+
+You take the puff.
+
+Then he spots something in Graham's own portfolio. A small car insurer called GEICO.
+
+One Saturday in January 1951, Buffett takes the train to Washington to see it.
+
+The office is closed. <short pause> He bangs on the door until a janitor lets him in.
+
+Is anyone working? One man, the janitor says. Sixth floor.
+
+That man would later run the whole company.
+
+He sits with the twenty-year-old student for about four hours.
+
+Buffett walks out knowing how an insurer gets paid before it pays a single claim.
+
+Remember that. <long pause> It'll make him a fortune.
+
+That same year, he puts a big slice of his savings into GEICO stock.
+
+He offers to work for Graham for free. Graham says no.
+
+In 1954 Graham finally hires him.
+
+Two years later Graham retires, and Buffett heads home to Omaha.
+
+In May 1956 he starts a partnership with seven family members and friends.
+
+They put in a hundred five thousand dollars.
+
+He puts in a hundred. <short pause>
+
+So how does the man with the smallest share end up running the money?
+
+Simple. His partners keep every dollar of gains up to six percent a year.
+
+He only takes a quarter of what's above that.
+
+Year after year, it beats the market.
+
+
+[CHAPTER 3 — THE SALAD OIL BET]
+
+Then, in late 1963, a New Jersey company borrows millions against tanks it says are full of salad oil.
+
+Inspectors open the tanks. <short pause> They're mostly seawater.
+
+American Express had vouched for that oil, and its stock drops by about forty percent.
+
+Wall Street wants out. So why would anyone buy the most hated stock in America? <long pause>
+
+Buffett walks into Ross's Steak House in Omaha and sits by the cashier.
+
+He watches the diners pay.
+
+They're still handing over the green card.
+
+So he puts about forty percent of the partnership into American Express.
+
+When the stock recovers, his partners make millions.
+
+Meanwhile, since 1962, it's been buying a struggling textile company in New Bedford, Massachusetts.
+
+Its name is Berkshire Hathaway.
+
+So why would a cigar-butt hunter end up owning the whole factory? <long pause>
+
+
+[CHAPTER 4 — THE MILL IN NEW BEDFORD]
+
+The mill keeps shutting plants. Each time, it buys back some of its stock.
+
+Buffett's plan is easy. He'll sell his shares back at a profit.
+
+In 1964 he meets the mill's president, and they agree on a price.
+
+Eleven dollars and fifty cents a share.
+
+A few weeks later, the formal offer arrives in the mail.
+
+It's eleven and three-eighths. <short pause>
+
+That's an eighth of a dollar less than the handshake.
+
+Buffett's furious.
+
+Instead of selling, he buys.
+
+In 1965 his partnership takes control of Berkshire. The president's out.
+
+He owns a dying mill.
+
+Decades later, in his fiftieth-anniversary letter, he called it a monumentally stupid decision.
+
+Fortune put the cost of that blunder at about a hundred billion dollars.
+
+The looms in New Bedford lost money for years. The last ones stopped in 1985.
+
+That explains the grudge. It doesn't explain the trillion dollars. <long pause>
+
+
+[CHAPTER 5 — THE INSURANCE TRICK]
+
+The answer is a small insurance company in Omaha.
+
+In 1967 Berkshire buys National Indemnity and a sister insurer for about eight and a half million dollars.
+
+Here's the trick.
+
+Customers pay their premiums today.
+
+Claims arrive later, sometimes years later.
+
+In between, the money sits with the insurer. Buffett calls it float. <short pause>
+
+He can invest that float. If the policies don't lose money, it's almost free.
+
+The mill becomes a shell. Insurance money flows in, and he buys whole companies with it.
+
+In 1972 he pays twenty-five million dollars for See's Candies in California.
+
+By 2011 that candy maker had sent back more than one and a half billion dollars in pretax earnings.
+
+His partner Charlie Munger had pushed him toward businesses like that. <short pause>
+
+Munger had a rule.
+
+Buffett wrote it down himself.
+
+A wonderful company at a fair price beats a fair company at a wonderful price.
+
+In 1988 Berkshire starts buying Coca-Cola. Just over a billion dollars. About seven percent.
+
+The boy who sold Coke for a nickel now owns a slice of it.
+
+In 1996 Berkshire buys the rest of GEICO, the insurer he'd visited by train at twenty. The float grows again.
+
+Then come railroads and power companies. And later, Apple. <short pause>
+
+That last bet would end up splitting his fans.
+
+From 1965 through 2024, Berkshire's stock rose about five point five million percent. <long pause>
+
+The S&P 500, with dividends, rose about thirty-nine thousand percent.
+
+Twenty percent a year. Against ten.
+
+In 2008 Forbes ranked him the richest person on Earth.
+
+That same autumn, the banks are failing.
+
+In September 2008, he's putting five billion dollars into Goldman Sachs. <short pause>
+
+In return he gets a ten percent dividend every year.
+
+The rule dates to 1986.
+
+Be fearful when others are greedy, and greedy when others are fearful.
+
+
+[CHAPTER 6 — THE MAN IN THE OMAHA HOUSE]
+
+He's still living in the Omaha house he bought in 1958.
+
+His Berkshire salary? A hundred thousand dollars a year, unchanged since 1980.
+
+Breakfast was McDonald's, on the drive to the office.
+
+In a 2017 HBO documentary, he said the stock market picked his order.
+
+On a good day, a bacon, egg and cheese biscuit for three seventeen.
+
+On a bad day, two sausage patties for two sixty-one. <short pause>
+
+And a Coke.
+
+Every year he'd auction off a lunch with himself for a San Francisco charity.
+
+The last one, in 2022, sold for nineteen million dollars.
+
+And here's the strangest number of all. <long pause>
+
+By one analysis, about ninety-five percent of his fortune came after his sixty-fifth birthday.
+
+That's compounding. <short pause> Time did most of the work.
+
+So was he right about everything? <long pause>
+
+
+[CHAPTER 7 — THE OTHER SIDE OF THE LEDGER]
+
+No. He wrote his mistakes down every year, in the same letters.
+
+In 1993 he bought Dexter Shoe, a shoemaker in Maine.
+
+He paid about four hundred thirty-three million dollars. In Berkshire stock.
+
+Cheap imports crushed it.
+
+In his 2007 letter, he called Dexter the worst deal he'd made.
+
+And since he'd paid in shares, the real cost kept growing as Berkshire's price climbed.
+
+In 1991, Salomon Brothers admitted that one of its traders had placed false bids at U.S. Treasury auctions.
+
+Berkshire was one of Salomon's biggest investors.
+
+Buffett stepped in as interim chairman. <short pause>
+
+He told Congress he'd forgive lost money, but not a lost shred of reputation.
+
+His record's got critics too.
+
+In many years from 2009 into the early 2020s, Berkshire's stock trailed the S&P 500.
+
+He'd sat out the early tech boom. Apple came late, in 2016.
+
+Then in 2024 he sold about two thirds of it. The cash piled up.
+
+By early 2026 Berkshire held about three hundred ninety-seven billion dollars in cash.
+
+Some investors called that pile caution. Others said he'd lost his nerve.
+
+Taxes split people too. <short pause>
+
+In 2011 he wrote that he paid a lower tax rate than anyone else in his office.
+
+Supporters called that honest. Critics said a billionaire could just write a bigger check.
+
+So when a fortune like his ends, who decides where it goes? <long pause>
+
+
+[CHAPTER 8 — WHERE THE MONEY GOES]
+
+He'd decided that years ago. On paper.
+
+In 2006 he pledged most of his Berkshire stock to charity, much of it to the Gates Foundation.
+
+In 2010 he helped launch the Giving Pledge, asking billionaires to give most of their wealth away.
+
+More shares, every summer.
+
+But in June 2024 he changed the plan for after he's gone. <short pause>
+
+He told the Wall Street Journal the Gates Foundation has no money coming after he dies.
+
+Instead, his estate goes to a new charitable trust run by his three children.
+
+They'll have to agree unanimously on every gift.
+
+So who's running Berkshire now?
+
+The handover's already done. Greg Abel became CEO at the start of 2026.
+
+In September, Buffett stepped down as chairman, and his son Howard took the seat.
+
+Howard doesn't run the businesses. His job's to guard the culture.
+
+Berkshire says it'll honor Warren Buffett at its next annual meeting in Omaha.
+
+For decades, tens of thousands of shareholders filled an arena there. They'd listen to him for hours.
+
+Now Abel answers them alone. Nearly four hundred billion dollars is waiting to be spent.
+
+It all started with six bottles of Coke. A nickel each. <long pause>
+
+<whispers> Whether his way of investing outlives him, nobody can say yet.

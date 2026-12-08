@@ -1,0 +1,79 @@
+[
+ {
+  "text": "In one year, ASML earned eight point one nine billion euros from fixing and upgrading machines it had already sold.",
+  "start": 0.0,
+  "speechEnd": 7.96,
+  "next": 8.72,
+  "conf": 0.8
+ },
+ {
+  "text": "That's the line in its annual report called installed base management.",
+  "start": 8.72,
+  "speechEnd": 12.82,
+  "next": 14.18,
+  "conf": 1.0
+ },
+ {
+  "text": "It matters because a machine sold once can be serviced for decades.",
+  "start": 14.18,
+  "speechEnd": 18.66,
+  "next": 19.48,
+  "conf": 1.0
+ },
+ {
+  "text": "That's steady money.",
+  "start": 19.48,
+  "speechEnd": 20.38,
+  "next": 21.7,
+  "conf": 1.0
+ },
+ {
+  "text": "One bank, JPMorgan, modelled what the MATCH Act could do in a downside case.",
+  "start": 21.7,
+  "speechEnd": 26.36,
+  "next": 26.88,
+  "conf": 0.86
+ },
+ {
+  "text": "Revenue in twenty twenty-eight, about ten percent lower.",
+  "start": 26.88,
+  "speechEnd": 29.86,
+  "next": 31.04,
+  "conf": 0.44
+ },
+ {
+  "text": "That's one estimate, not a forecast anyone has confirmed.",
+  "start": 31.04,
+  "speechEnd": 34.06,
+  "next": 35.02,
+  "conf": 1.0
+ },
+ {
+  "text": "And ASML's CEO warns that pushing too far could make China build its own tools faster.",
+  "start": 35.02,
+  "speechEnd": 41.06,
+  "next": 42.52,
+  "conf": 1.0
+ },
+ {
+  "text": "The lesson?",
+  "start": 42.52,
+  "speechEnd": 42.98,
+  "next": 43.56,
+  "conf": 1.0
+ },
+ {
+  "text": "The money isn't only in the machine.",
+  "start": 43.56,
+  "speechEnd": 45.34,
+  "next": 46.2,
+  "conf": 1.0
+ },
+ {
+  "text": "It's in the repair contract.",
+  "start": 46.2,
+  "speechEnd": 47.36,
+  "next": 49.02,
+  "conf": 1.0
+ }
+]

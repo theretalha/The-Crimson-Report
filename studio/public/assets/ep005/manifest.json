@@ -1,0 +1,137 @@
+[
+ {
+  "save_as": "jamieson-greer.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Office of the United States Trade Representative · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_U.S._Trade_Representative_Jamieson_Greer_(cropped_2).jpg",
+  "title": "File:Official portrait of U.S. Trade Representative Jamieson Greer (cropped 2).jpg"
+ },
+ {
+  "save_as": "maros-sefcovic.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "CC BY 4.0",
+  "credit": "European Commission Audiovisual Service · CC BY 4.0 · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:%C5%A0ef%C4%8Dovi%C4%8D_EC_Portrait_2024_(cropped).jpg",
+  "title": "File:Šefčovič EC Portrait 2024 (cropped).jpg"
+ },
+ {
+  "save_as": "sjoerd-sjoerdsma.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "CC BY-SA 4.0",
+  "credit": "Ministerie van Buitenlandse Zaken · CC BY-SA 4.0 · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Sjoerd_Sjoerdsma,_February_2026.jpg",
+  "title": "File:Sjoerd Sjoerdsma, February 2026.jpg"
+ },
+ {
+  "save_as": "michael-baumgartner.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Ike Hayman, House Creative Services · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Baumgartner_Michael_119th_Congress_(cropped).jpg",
+  "title": "File:Baumgartner Michael 119th Congress (cropped).jpg"
+ },
+ {
+  "save_as": "pete-ricketts.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "United States Congress · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Sen._Pete_Ricketts_official_portrait,_118th_Congress.jpg",
+  "title": "File:Sen. Pete Ricketts official portrait, 118th Congress.jpg"
+ },
+ {
+  "save_as": "christophe-fouquet.jpg",
+  "dest": "photos",
+  "status": "ok",
+  "license": "CC BY 4.0",
+  "credit": "Dati Bendo / European Union, 2025 / EC - Audiovisual Service · CC BY 4.0 · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_%26_Christophe_Fouquet_-_2025.jpg",
+  "title": "File:Ursula von der Leyen & Christophe Fouquet - 2025.jpg"
+ },
+ {
+  "save_as": "flag-netherlands.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Zscout370 · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg",
+  "title": "File:Flag of the Netherlands.svg"
+ },
+ {
+  "save_as": "flag-europe.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "User:Verdy p, User:-xfi-, User:Paddu, User:Nightstallion, User:Funakoshi, User:Jeltz, User:Dbenbenn, User:Zscout370 · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Europe.svg",
+  "title": "File:Flag of Europe.svg"
+ },
+ {
+  "save_as": "flag-germany.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "PD",
+  "credit": "Wikimedia Commons · PD · Wikimedia Commons",
+  "url": "https://en.wikipedia.org/wiki/File:Flag_of_Germany.svg",
+  "title": "File:Flag of Germany.svg"
+ },
+ {
+  "save_as": "flag-japan.svg",
+  "dest": "flags",
+  "status": "ok",
+  "license": "PD",
+  "credit": "Wikimedia Commons · PD · Wikimedia Commons",
+  "url": "https://en.wikipedia.org/wiki/File:Flag_of_Japan.svg",
+  "title": "File:Flag of Japan.svg"
+ },
+ {
+  "save_as": "world-map.svg",
+  "dest": "maps",
+  "status": "ok",
+  "license": "Public domain",
+  "credit": "Canuckguy (talk) and many others (see File history) · Public domain · Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:BlankMap-World.svg",
+  "title": "File:BlankMap-World.svg"
+ },
+ {
+  "save_as": "europe-globe-dark.mp4",
+  "dest": "footage",
+  "status": "ok",
+  "license": "Pixabay Content License (free, commercial use)",
+  "credit": "Pixabay · TBIT",
+  "url": "https://pixabay.com/videos/id-1236/",
+  "title": "europe globe dark"
+ },
+ {
+  "save_as": "semiconductor-cleanroom.mp4",
+  "dest": "footage",
+  "status": "ok",
+  "license": "Pixabay Content License (free, commercial use)",
+  "credit": "Pixabay · doktorkleinmusic",
+  "url": "https://pixabay.com/videos/id-362312/",
+  "title": "semiconductor cleanroom"
+ },
+ {
+  "save_as": "silicon-wafer-laser.mp4",
+  "dest": "footage",
+  "status": "ok",
+  "license": "Pixabay Content License (free, commercial use)",
+  "credit": "Pixabay · tommyvideo",
+  "url": "https://pixabay.com/videos/id-5530/",
+  "title": "silicon wafer laser"
+ },
+ {
+  "save_as": "container-ship-ocean.mp4",
+  "dest": "footage",
+  "status": "ok",
+  "license": "Pixabay Content License (free, commercial use)",
+  "credit": "Pixabay · TungArt7",
+  "url": "https://pixabay.com/videos/id-203404/",
+  "title": "container ship ocean"
+ }
+]

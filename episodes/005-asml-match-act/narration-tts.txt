@@ -1,0 +1,106 @@
+THE CRIMSON FORECAST - EP 005 - "ASML Export Controls: Why Europe Just Confronted the U.S." (v3, Investigative Cinema)
+NARRATION ONLY - one line per shot (for the shot list). Paste the paragraph files in tts/ into Google AI Studio, one chapter per run.
+
+=====================================================================
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+
+Speak like a warm, grounded investigative documentary storyteller revealing a consequential mystery to an intelligent friend. Maintain a calm, confident, conversational tone with controlled cinematic tension. Use varied pacing and natural emphasis. Give slightly more weight to contrast words such as but, however, except, and nobody. Pause briefly before important revelations and meaningful contradictions. Sound curious and engaged, never monotonous, robotic, excessively dramatic, or artificially excited.
+Obey the tags in angle brackets as pauses or soft delivery, and do not read them aloud.
+
+VOICE: Charon (informative). Backup: Orus (firm).
+=====================================================================
+
+[CHAPTER 0 - THE CALL FROM BRUSSELS]
+On November thirtieth, Europe's trade ministers got on a video call with Washington and told it to back off a Dutch machine.
+The man on the other end was U.S. Trade Representative Jamieson Greer.
+EU trade chief Maroš Šefčovič put it in one line. "Controls between allies must be agreed, not imposed." <short pause>
+Here's the strange part. The machine they were fighting over is already banned from China.
+So why is Washington still chasing it? <long pause>
+Four days earlier, in The Hague, Dutch Trade Minister Sjoerd Sjoerdsma stood up in parliament.
+He said America is not the boss of Veldhoven.
+Veldhoven is a small Dutch town. It's where ASML builds the machines that print the world's most advanced chips.
+And a bill in the U.S. Congress, the MATCH Act, could force ASML to stop servicing its machines inside China within a hundred fifty days.
+To see why a quiet Dutch town started a fight between allies, we need to open the machine. <short pause>
+
+[CHAPTER 1 - THE MACHINE IN VELDHOVEN]
+Inside ASML's cleanroom stands the EUV scanner, a machine about the size of a city bus.
+Its job sounds simple. Print circuits onto a silicon wafer with light.
+The way it makes that light is not simple at all.
+A nozzle fires fifty thousand droplets of molten tin every second.
+A laser hits each droplet, turning the tin into plasma far hotter than the surface of the sun. <short pause>
+That plasma glows at thirteen point five nanometers, a light so short that ordinary glass lenses would swallow it.
+So mirrors from Germany's Carl Zeiss bounce it onto the wafer instead.
+The newest versions, called High-NA, cost an estimated three hundred fifty to four hundred million dollars each. Only ASML makes them.
+Now look closer at where that light comes from. <short pause>
+In 2013, ASML bought a San Diego company called Cymer. Cymer builds the light source.
+That American part is why Washington says its export rules reach inside a Dutch machine.
+Since 2019, those EUV machines have been kept out of China.
+So if China can't buy the best machine, how is it still making advanced chips? <long pause>
+
+[CHAPTER 2 - THE WATER TRICK]
+It uses an older machine, and water.
+The older tool is called DUV immersion. It shines light through a thin layer of pure water onto the wafer.
+The water bends the light tighter, so the lines come out finer. <short pause>
+To get down to seven nanometers, China's SMIC runs each wafer through the scanner several times.
+Engineers call it multi-patterning. It's slower, it wastes material, and more chips come out broken.
+But it works.
+Before the Netherlands tightened DUV licences in 2023 and 2024, Chinese fabs bought a large fleet of these machines. Analysts say hundreds.
+So new shipments slowed, but the machines already inside China kept running. <short pause>
+Here's the catch. These machines don't run on their own.
+Mirrors drift by nanometers. Laser parts wear out. The water stages need constant calibration and software updates.
+Most of that work comes from ASML's own field engineers and spare parts.
+Cut that off, and defects start to climb. Lines slow down. <long pause>
+That's the wire the MATCH Act wants to cut.
+
+[CHAPTER 3 - THE 150-DAY CLOCK]
+The MATCH Act reached Congress in April 2026.
+Representative Michael Baumgartner filed it in the House. Senator Pete Ricketts led the Senate version, with Democrats Andy Kim and Chuck Schumer on board.
+Ricketts said China gets around patchwork rules by using front companies.
+Baumgartner said the bill closes the back doors, together with allies. <short pause>
+The bill names Chinese chipmakers, including SMIC, Huawei and the memory makers YMTC and CXMT.
+It goes after new DUV sales, and, in the versions reported this autumn, the servicing of machines already in China.
+Then comes the clock. <short pause>
+The Netherlands and Japan would get a hundred fifty days to match the American rules.
+If they don't, Washington could apply its own export law to their companies directly.
+So the bill doesn't only hit ASML. Japan's toolmakers are on the same clock. <short pause>
+In late November, lawmakers were reported to be weighing it for December's defense bill, the NDAA.
+That's what put Brussels on the video call. <long pause>
+But to see why the Dutch minister took it so personally, look at ASML's books.
+
+[CHAPTER 4 - THE MONEY]
+ASML's 2025 annual report shows thirty-two point seven billion euros in sales.
+About thirty percent of that came from China. <short pause>
+One line in that report matters more than the rest here. Installed base management.
+That's the servicing and the spare parts.
+It brought in eight point one nine billion euros in a single year.
+That matters because servicing is steady money. A machine sold once can be serviced for decades. <short pause>
+JPMorgan modelled what the MATCH Act could do.
+In its downside case, up to half of ASML's China DUV servicing disappears, and 2028 revenue lands about ten percent below forecast.
+That's one bank's estimate. But it's a big number for a company Europe sees as its crown jewel. <long pause>
+And the Dutch minister made clear it isn't only about money.
+He told parliament America feels a certain jealousy toward what the Netherlands and ASML have built.
+The deeper question is who gets to write Dutch law.
+
+[CHAPTER 5 - TWO SIDES OF THE WRENCH]
+So who's right? Take Washington's side first.
+American toolmakers already face strict China bans. Lawmakers say ASML and Japan's firms keep servicing where Americans can't.
+Lawmakers say every serviced DUV machine helps Beijing print seven-nanometer AI chips. <short pause>
+Now Veldhoven's side.
+In late November, ASML's CEO Christophe Fouquet warned that pushing the curbs too far would backfire.
+He said it could push China to build its own tools two or three times faster.
+Chinese firms like SMEE are already testing homegrown scanners. <short pause>
+There's a money argument too. Servicing pays for research, including the High-NA machines that Intel and TSMC are counting on.
+Europe has tools of its own if it decides to push back.
+The EU Blocking Statute can bar European companies from obeying foreign rules like this one.
+And the Anti-Coercion Instrument lets Brussels answer with tariffs or market limits. <short pause>
+Officials have raised both. Nobody has pulled either trigger yet. <long pause>
+
+[CHAPTER 6 - WHAT HAPPENS NEXT]
+Everything now turns on December's defense bill in Washington.
+One path: European and Japanese pressure keeps the MATCH Act out of it.
+On the call, Greer reportedly noted that the bill comes from Congress, and agreed to keep talking. <short pause>
+Another path: it passes, and Veldhoven, Tokyo and Washington start a hundred-fifty-day countdown over spare parts.
+The third path is the sharpest. Brussels takes the Blocking Statute off the shelf, and a fight about China becomes a fight between allies. <long pause>
+Whichever way it goes, one physical fact stays bolted to the floor of every Chinese cleanroom.
+Borders can stop new machines quickly.
+<whispers> But whoever controls the wrench decides how long the old ones keep running. <long pause>

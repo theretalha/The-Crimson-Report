@@ -11,6 +11,7 @@ Every named person gets a real photo (R-REALPIC). Named people in the script: Do
 | Save as | Wikimedia file title (or a search) | Licence |
 |---|---|---|
 | `jim-farley.jpg` | File:Jim Farley portrait photo, 2024 (cropped).jpg | check licence |
+| `sanae-takaichi.jpg` | search "Sanae Takaichi" | check licence |
 
 ## 2. Flags and maps -> `studio/public/flags/` and `studio/public/maps/`
 | Save as | Wikimedia file title | Licence |

@@ -1,0 +1,770 @@
+[
+ {
+  "text": "China's three biggest tech companies are reportedly moving billions of dollars away from Nvidia.",
+  "start": 0.0,
+  "speechEnd": 5.201,
+  "next": 5.946
+ },
+ {
+  "text": "And Washington's own rules may be the reason Huawei gets that money.",
+  "start": 5.946,
+  "speechEnd": 9.285,
+  "next": 10.235
+ },
+ {
+  "text": "So did America just hand its rival a customer list?",
+  "start": 10.235,
+  "speechEnd": 13.521,
+  "next": 15.049
+ },
+ {
+  "text": "Nvidia's chief, Jensen Huang, says his share of China's AI chip market was once about ninety-five percent.",
+  "start": 15.049,
+  "speechEnd": 20.968,
+  "next": 21.797
+ },
+ {
+  "text": "Today he puts it at zero.",
+  "start": 21.797,
+  "speechEnd": 22.89,
+  "next": 24.184
+ },
+ {
+  "text": "That's the world's biggest AI chipmaker, locked out of the second-biggest AI market on Earth.",
+  "start": 24.184,
+  "speechEnd": 28.796,
+  "next": 29.788
+ },
+ {
+  "text": "Now that money is moving. It's heading somewhere else.",
+  "start": 29.788,
+  "speechEnd": 32.54,
+  "next": 33.457
+ },
+ {
+  "text": "To Huawei, to smaller Chinese chip startups, and to chips these giants design themselves.",
+  "start": 33.457,
+  "speechEnd": 39.125,
+  "next": 40.041
+ },
+ {
+  "text": "But there's a problem nobody in Beijing can wish away.",
+  "start": 40.041,
+  "speechEnd": 42.998,
+  "next": 43.794
+ },
+ {
+  "text": "China still can't make enough of those chips.",
+  "start": 43.794,
+  "speechEnd": 45.659,
+  "next": 46.849
+ },
+ {
+  "text": "To see why that matters, start with one budget inside Tencent.",
+  "start": 46.849,
+  "speechEnd": 50.257,
+  "next": 50.67
+ },
+ {
+  "text": "On December second, Reuters published an exclusive. It cites four people familiar with the plans.",
+  "start": 51.27,
+  "speechEnd": 56.39,
+  "next": 56.818
+ },
+ {
+  "text": "Start with Tencent. It's the company behind WeChat.",
+  "start": 56.818,
+  "speechEnd": 59.778,
+  "next": 60.316
+ },
+ {
+  "text": "Reuters' sources say it had planned to spend at least thirty billion yuan on Nvidia chips in 2027.",
+  "start": 60.316,
+  "speechEnd": 66.284,
+  "next": 67.006
+ },
+ {
+  "text": "That's about four point two billion dollars, from one buyer, in one year.",
+  "start": 67.006,
+  "speechEnd": 71.227,
+  "next": 71.854
+ },
+ {
+  "text": "Now, reportedly, up to half of that money could move to Chinese suppliers.",
+  "start": 71.854,
+  "speechEnd": 76.17,
+  "next": 76.839
+ },
+ {
+  "text": "So who gets it?",
+  "start": 76.839,
+  "speechEnd": 77.48,
+  "next": 78.059
+ },
+ {
+  "text": "Huawei stays Tencent's biggest domestic supplier, according to the report.",
+  "start": 78.059,
+  "speechEnd": 81.857,
+  "next": 82.32
+ },
+ {
+  "text": "And shares of Enflame, a Tencent-backed chip startup, jumped about twenty percent on the news.",
+  "start": 82.32,
+  "speechEnd": 87.069,
+  "next": 87.982
+ },
+ {
+  "text": "Now look up the coast to Hangzhou. Alibaba had set aside even more, the report says.",
+  "start": 87.982,
+  "speechEnd": 93.041,
+  "next": 93.482
+ },
+ {
+  "text": "Part of that is moving to T-Head. That's Alibaba's own chip unit.",
+  "start": 93.482,
+  "speechEnd": 97.22,
+  "next": 98.197
+ },
+ {
+  "text": "ByteDance, the owner of TikTok, is reportedly designing its own chips too.",
+  "start": 98.197,
+  "speechEnd": 102.23,
+  "next": 102.844
+ },
+ {
+  "text": "It's also buying from Huawei and from Cambricon, a chip designer in Beijing.",
+  "start": 102.844,
+  "speechEnd": 106.573,
+  "next": 107.339
+ },
+ {
+  "text": "Here's what the report doesn't say.",
+  "start": 107.339,
+  "speechEnd": 108.793,
+  "next": 109.515
+ },
+ {
+  "text": "The amounts aren't final. The three companies didn't respond, and Nvidia declined to comment.",
+  "start": 109.515,
+  "speechEnd": 114.104,
+  "next": 114.798
+ },
+ {
+  "text": "So this is a plan described by sources. It isn't a signed purchase order.",
+  "start": 114.798,
+  "speechEnd": 118.914,
+  "next": 119.605
+ },
+ {
+  "text": "But why would three of the richest buyers on Earth walk away from the best chips money can buy?",
+  "start": 119.605,
+  "speechEnd": 124.164,
+  "next": 124.976
+ },
+ {
+  "text": "The answer starts in Malaysia.",
+  "start": 124.976,
+  "speechEnd": 126.48,
+  "next": 126.8
+ },
+ {
+  "text": "For years, Chinese firms had a simple workaround.",
+  "start": 127.4,
+  "speechEnd": 130.695,
+  "next": 131.261
+ },
+ {
+  "text": "They couldn't buy Nvidia's best chips. But they could rent them.",
+  "start": 131.261,
+  "speechEnd": 134.164,
+  "next": 134.976
+ },
+ {
+  "text": "Data centers in Malaysia and Singapore filled their racks with Nvidia servers.",
+  "start": 134.976,
+  "speechEnd": 139.267,
+  "next": 139.815
+ },
+ {
+  "text": "A Chinese company could log in from Shenzhen and use them like its own.",
+  "start": 139.815,
+  "speechEnd": 143.542,
+  "next": 144.052
+ },
+ {
+  "text": "The chips never left Malaysia. Only the work crossed the sea.",
+  "start": 144.052,
+  "speechEnd": 147.777,
+  "next": 148.667
+ },
+ {
+  "text": "It was legal. Until last month.",
+  "start": 148.667,
+  "speechEnd": 150.626,
+  "next": 151.746
+ },
+ {
+  "text": "On November nineteenth, Washington closed that door.",
+  "start": 151.746,
+  "speechEnd": 154.445,
+  "next": 155.335
+ },
+ {
+  "text": "A new Commerce Department rule now covers data centers anywhere in the world.",
+  "start": 155.335,
+  "speechEnd": 159.212,
+  "next": 159.756
+ },
+ {
+  "text": "If they serve a company headquartered in China above a set computing limit, they need a US license.",
+  "start": 159.756,
+  "speechEnd": 165.084,
+  "next": 165.836
+ },
+ {
+  "text": "Existing deals get ninety days. That deadline is February seventeenth, 2027.",
+  "start": 165.836,
+  "speechEnd": 170.767,
+  "next": 171.852
+ },
+ {
+  "text": "The same rule adds five countries that now need a license for these chips.",
+  "start": 171.852,
+  "speechEnd": 175.704,
+  "next": 176.128
+ },
+ {
+  "text": "Malaysia, Singapore, Thailand, Indonesia and Brazil.",
+  "start": 176.128,
+  "speechEnd": 179.686,
+  "next": 180.467
+ },
+ {
+  "text": "That's the rented route, shut. And buying was never simple either.",
+  "start": 180.467,
+  "speechEnd": 183.634,
+  "next": 184.336
+ },
+ {
+  "text": "In December 2025, President Trump allowed sales of Nvidia's H200 chip to approved Chinese buyers.",
+  "start": 184.336,
+  "speechEnd": 190.567,
+  "next": 190.908
+ },
+ {
+  "text": "The US government would take a twenty-five percent cut of each sale.",
+  "start": 190.908,
+  "speechEnd": 193.729,
+  "next": 194.557
+ },
+ {
+  "text": "Beijing reportedly approved more than four hundred thousand of them.",
+  "start": 194.557,
+  "speechEnd": 197.904,
+  "next": 198.221
+ },
+ {
+  "text": "But according to reports, ByteDance and Tencent each received only around ten thousand.",
+  "start": 198.221,
+  "speechEnd": 202.945,
+  "next": 203.423
+ },
+ {
+  "text": "Approved on paper. Barely delivered.",
+  "start": 203.423,
+  "speechEnd": 205.25,
+  "next": 205.969
+ },
+ {
+  "text": "So why would buyers with approvals in hand take so few?",
+  "start": 205.969,
+  "speechEnd": 209.37,
+  "next": 209.776
+ },
+ {
+  "text": "The answer isn't in Washington.",
+  "start": 209.776,
+  "speechEnd": 211.648,
+  "next": 211.94
+ },
+ {
+  "text": "In September 2025, China's internet regulator reportedly sent big tech firms a message.",
+  "start": 212.54,
+  "speechEnd": 218.062,
+  "next": 218.771
+ },
+ {
+  "text": "According to the Financial Times, the order was simple. Stop buying and testing one Nvidia chip made for China.",
+  "start": 218.771,
+  "speechEnd": 225.416,
+  "next": 226.162
+ },
+ {
+  "text": "That chip was designed to fit inside American rules. Beijing didn't want it anyway.",
+  "start": 226.162,
+  "speechEnd": 230.599,
+  "next": 231.742
+ },
+ {
+  "text": "Two months later, Reuters reported a second order.",
+  "start": 231.742,
+  "speechEnd": 234.353,
+  "next": 235.016
+ },
+ {
+  "text": "New data centers built with state money must use only Chinese AI chips.",
+  "start": 235.016,
+  "speechEnd": 239.274,
+  "next": 240.117
+ },
+ {
+  "text": "Think about what that means.",
+  "start": 240.117,
+  "speechEnd": 241.031,
+  "next": 241.721
+ },
+ {
+  "text": "Two governments that agree on almost nothing are pushing the same way.",
+  "start": 241.721,
+  "speechEnd": 245.293,
+  "next": 246.075
+ },
+ {
+  "text": "Washington limits what Nvidia sells. Beijing limits what its firms buy.",
+  "start": 246.075,
+  "speechEnd": 250.367,
+  "next": 251.445
+ },
+ {
+  "text": "Reports say Beijing's H200 approvals also came with conditions that were never fully settled.",
+  "start": 251.445,
+  "speechEnd": 256.593,
+  "next": 257.299
+ },
+ {
+  "text": "For a buyer planning a data center, that's hard to bet on.",
+  "start": 257.299,
+  "speechEnd": 260.091,
+  "next": 260.723
+ },
+ {
+  "text": "That explains the missing H200s. It doesn't explain the next step.",
+  "start": 260.723,
+  "speechEnd": 265.35,
+  "next": 266.145
+ },
+ {
+  "text": "If Nvidia's out, what goes into those racks instead?",
+  "start": 266.145,
+  "speechEnd": 269.09,
+  "next": 269.56
+ },
+ {
+  "text": "Meet the chip China is betting on. Huawei's Ascend.",
+  "start": 270.16,
+  "speechEnd": 273.542,
+  "next": 274.346
+ },
+ {
+  "text": "Huawei isn't new to this fight. The US put it on a trade blacklist back in 2019.",
+  "start": 274.346,
+  "speechEnd": 279.061,
+  "next": 279.763
+ },
+ {
+  "text": "A year later, Taiwan's TSMC had to stop making chips for it.",
+  "start": 279.763,
+  "speechEnd": 283.526,
+  "next": 284.45
+ },
+ {
+  "text": "That could've ended Huawei's chip plans. It didn't.",
+  "start": 284.45,
+  "speechEnd": 286.544,
+  "next": 287.373
+ },
+ {
+  "text": "Huawei moved production to SMIC, China's biggest chip factory.",
+  "start": 287.373,
+  "speechEnd": 292.109,
+  "next": 292.966
+ },
+ {
+  "text": "And the money is starting to show.",
+  "start": 292.966,
+  "speechEnd": 294.577,
+  "next": 295.525
+ },
+ {
+  "text": "Huawei reportedly expects about twelve billion dollars from AI chips this year.",
+  "start": 295.525,
+  "speechEnd": 299.23,
+  "next": 299.844
+ },
+ {
+  "text": "That's up from about seven and a half billion in 2025.",
+  "start": 299.844,
+  "speechEnd": 302.524,
+  "next": 303.403
+ },
+ {
+  "text": "It's small next to Nvidia. But every dollar comes from a market Nvidia can't reach.",
+  "start": 303.403,
+  "speechEnd": 308.121,
+  "next": 308.954
+ },
+ {
+  "text": "Huawei's roadmap put its newest chip, the Ascend 950, into production this year.",
+  "start": 308.954,
+  "speechEnd": 313.451,
+  "next": 314.01
+ },
+ {
+  "text": "A bigger version built for training is due before the year ends. Another follows in 2027.",
+  "start": 314.01,
+  "speechEnd": 318.606,
+  "next": 319.65
+ },
+ {
+  "text": "So how does a weaker chip compete?",
+  "start": 319.65,
+  "speechEnd": 321.736,
+  "next": 322.637
+ },
+ {
+  "text": "One Ascend chip can't match Nvidia's best. So Huawei doesn't fight one on one.",
+  "start": 322.637,
+  "speechEnd": 324.942,
+  "next": 325.514
+ },
+ {
+  "text": "It wires thousands of them together into one giant cluster. It calls that a SuperPoD.",
+  "start": 325.514,
+  "speechEnd": 330.866,
+  "next": 331.312
+ },
+ {
+  "text": "Huawei says the whole cluster can rival Nvidia's biggest systems.",
+  "start": 331.312,
+  "speechEnd": 336.085,
+  "next": 336.927
+ },
+ {
+  "text": "It burns more power to get there. China has power to spare.",
+  "start": 336.927,
+  "speechEnd": 340.188,
+  "next": 341.075
+ },
+ {
+  "text": "That answers what goes into the racks. But can Huawei make enough of them?",
+  "start": 341.075,
+  "speechEnd": 344.947,
+  "next": 345.33
+ },
+ {
+  "text": "Here's the catch.",
+  "start": 345.93,
+  "speechEnd": 346.726,
+  "next": 347.378
+ },
+ {
+  "text": "Every AI chip needs a special kind of memory stacked right beside it. It's called HBM.",
+  "start": 347.378,
+  "speechEnd": 352.412,
+  "next": 353.187
+ },
+ {
+  "text": "Without it, the chip waits for data and sits idle.",
+  "start": 353.187,
+  "speechEnd": 355.82,
+  "next": 356.609
+ },
+ {
+  "text": "The US blocked exports of that memory to China in December 2024.",
+  "start": 356.609,
+  "speechEnd": 360.182,
+  "next": 361.12
+ },
+ {
+  "text": "China's memory makers? Still catching up.",
+  "start": 361.12,
+  "speechEnd": 363.223,
+  "next": 364.344
+ },
+ {
+  "text": "And the shortage is already showing up in prices.",
+  "start": 364.344,
+  "speechEnd": 366.459,
+  "next": 367.117
+ },
+ {
+  "text": "Huawei and Cambricon reportedly raised their chip prices as memory costs climbed.",
+  "start": 367.117,
+  "speechEnd": 371.15,
+  "next": 371.902
+ },
+ {
+  "text": "According to TrendForce, some of that memory has reportedly been smuggled in, hidden inside server packages.",
+  "start": 371.902,
+  "speechEnd": 377.316,
+  "next": 378.364
+ },
+ {
+  "text": "On December third, Nvidia's own chief told senators that hardware does slip through.",
+  "start": 378.364,
+  "speechEnd": 382.806,
+  "next": 393.108
+ },
+ {
+  "text": "How much? Nobody outside the trade can say.",
+  "start": 393.108,
+  "speechEnd": 395.646,
+  "next": 396.635
+ },
+ {
+  "text": "One research group, Epoch AI, has tried to measure the gap.",
+  "start": 396.635,
+  "speechEnd": 399.562,
+  "next": 400.202
+ },
+ {
+  "text": "It estimates Huawei will make less than four percent of Nvidia's AI computing power this year.",
+  "start": 400.202,
+  "speechEnd": 404.976,
+  "next": 405.807
+ },
+ {
+  "text": "Four percent. That's the gap these new budgets have to cross.",
+  "start": 405.807,
+  "speechEnd": 408.94,
+  "next": 409.857
+ },
+ {
+  "text": "And memory isn't the only wall.",
+  "start": 409.857,
+  "speechEnd": 411.412,
+  "next": 412.2
+ },
+ {
+  "text": "SMIC can't buy the most advanced Dutch chipmaking machines. They're barred from China.",
+  "start": 412.2,
+  "speechEnd": 416.641,
+  "next": 417.559
+ },
+ {
+  "text": "So Huawei's chips are made the harder way, with more steps and, reportedly, more chips thrown away.",
+  "start": 417.559,
+  "speechEnd": 422.856,
+  "next": 423.855
+ },
+ {
+  "text": "Then there's the software.",
+  "start": 423.855,
+  "speechEnd": 424.919,
+  "next": 425.706
+ },
+ {
+  "text": "Nvidia launched CUDA in 2007. That's nearly twenty years of software built around it.",
+  "start": 425.706,
+  "speechEnd": 430.555,
+  "next": 431.201
+ },
+ {
+  "text": "In August 2025, DeepSeek reportedly tried training a new model on Huawei chips and fell back to Nvidia.",
+  "start": 431.201,
+  "speechEnd": 437.409,
+  "next": 438.373
+ },
+ {
+  "text": "Can Chinese AI even run on Chinese chips?",
+  "start": 438.373,
+  "speechEnd": 440.955,
+  "next": 442.216
+ },
+ {
+  "text": "A Huawei-led team says yes.",
+  "start": 442.216,
+  "speechEnd": 443.69,
+  "next": 444.19
+ },
+ {
+  "text": "It says it ran the final training stage of a DeepSeek model on more than a thousand Ascend chips.",
+  "start": 444.19,
+  "speechEnd": 449.09,
+  "next": 449.778
+ },
+ {
+  "text": "That's the team's own claim. Nobody outside has tested it yet.",
+  "start": 449.778,
+  "speechEnd": 452.761,
+  "next": 453.909
+ },
+ {
+  "text": "Even Reuters' sources say China's own supply can't keep pace with what these companies want.",
+  "start": 453.909,
+  "speechEnd": 458.409,
+  "next": 459.31
+ },
+ {
+  "text": "So is this switch a win for Washington, or for Huawei?",
+  "start": 459.31,
+  "speechEnd": 462.939,
+  "next": 463.33
+ },
+ {
+  "text": "There are two fair readings.",
+  "start": 463.93,
+  "speechEnd": 465.655,
+  "next": 466.048
+ },
+ {
+  "text": "The first comes from export-control hawks in Washington.",
+  "start": 466.048,
+  "speechEnd": 469.004,
+  "next": 469.541
+ },
+ {
+  "text": "The rules work, they say. Chinese firms are being pushed onto slower, scarcer chips.",
+  "start": 469.541,
+  "speechEnd": 474.59,
+  "next": 475.095
+ },
+ {
+  "text": "Reuters' sources back part of that. China's total AI spending is expected to slow.",
+  "start": 475.095,
+  "speechEnd": 480.183,
+  "next": 480.807
+ },
+ {
+  "text": "If your goal is to slow China's AI, that's what success looks like.",
+  "start": 480.807,
+  "speechEnd": 484.895,
+  "next": 486.014
+ },
+ {
+  "text": "The second comes from Nvidia.",
+  "start": 486.014,
+  "speechEnd": 487.578,
+  "next": 488.185
+ },
+ {
+  "text": "In November 2025, Huang said China is nanoseconds behind America in AI.",
+  "start": 488.185,
+  "speechEnd": 493.701,
+  "next": 494.293
+ },
+ {
+  "text": "His argument is simple. Every chip Nvidia can't sell there becomes an order for Huawei.",
+  "start": 494.293,
+  "speechEnd": 497.624,
+  "next": 497.987
+ },
+ {
+  "text": "In June, Huang said Nvidia still hadn't made money from H200 sales in China.",
+  "start": 497.987,
+  "speechEnd": 499.362,
+  "next": 499.989
+ },
+ {
+  "text": "Its own forecast now assumes zero data center sales there.",
+  "start": 499.989,
+  "speechEnd": 504.279,
+  "next": 504.827
+ },
+ {
+  "text": "And the prize keeps growing.",
+  "start": 504.827,
+  "speechEnd": 507.91,
+  "next": 508.956
+ },
+ {
+  "text": "Morgan Stanley expects China's AI chip market to reach about sixty-seven billion dollars by 2030.",
+  "start": 508.956,
+  "speechEnd": 516.186,
+  "next": 516.849
+ },
+ {
+  "text": "It estimates about eighty-six percent of that would go to Chinese suppliers.",
+  "start": 516.849,
+  "speechEnd": 520.478,
+  "next": 521.549
+ },
+ {
+  "text": "Both can be true.",
+  "start": 521.549,
+  "speechEnd": 522.176,
+  "next": 522.989
+ },
+ {
+  "text": "The rules may slow China today and build its suppliers for tomorrow.",
+  "start": 522.989,
+  "speechEnd": 526.548,
+  "next": 527.295
+ },
+ {
+  "text": "That's the trade-off Washington is living with.",
+  "start": 527.295,
+  "speechEnd": 529.073,
+  "next": 529.43
+ },
+ {
+  "text": "So who's winning? Right now, nobody can say for sure.",
+  "start": 530.03,
+  "speechEnd": 534.307,
+  "next": 534.824
+ },
+ {
+  "text": "But three things will tell us more.",
+  "start": 534.824,
+  "speechEnd": 536.492,
+  "next": 537.184
+ },
+ {
+  "text": "First, February seventeenth. That's when rented Nvidia servers abroad need their US licenses.",
+  "start": 537.184,
+  "speechEnd": 543.424,
+  "next": 544.146
+ },
+ {
+  "text": "Watch whether data centers in Malaysia get approvals, or turn their Chinese clients away.",
+  "start": 544.146,
+  "speechEnd": 548.539,
+  "next": 549.566
+ },
+ {
+  "text": "Second, Huawei's bigger training chip. Does it ship on time, and with enough memory?",
+  "start": 549.566,
+  "speechEnd": 554.567,
+  "next": 555.84
+ },
+ {
+  "text": "Third, Tencent's 2027 budget. Does half really move, or does it drift back to Nvidia?",
+  "start": 555.84,
+  "speechEnd": 562.275,
+  "next": 563.449
+ },
+ {
+  "text": "Back to Shenzhen.",
+  "start": 563.449,
+  "speechEnd": 564.168,
+  "next": 565.085
+ },
+ {
+  "text": "Four billion dollars, waiting on chips China can't yet make enough of.",
+  "start": 565.085,
+  "speechEnd": 568.811,
+  "next": 569.646
+ },
+ {
+  "text": "Washington built a wall to slow China down.",
+  "start": 569.646,
+  "speechEnd": 572.02,
+  "next": 572.568
+ },
+ {
+  "text": "Whether it also built Huawei's best customer list is something nobody can see yet.",
+  "start": 572.568,
+  "speechEnd": 576.882,
+  "next": 577.45
+ }
+]

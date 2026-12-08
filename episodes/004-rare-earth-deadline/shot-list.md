@@ -1,1085 +1,798 @@
-# EP 004: Shot list (rebuild v1, for approval)
+# EP 004: Shot list (v3, Investigative Cinema + motion toolbox)
 
-Rules: `studio/DIRECTOR-BRAIN.md`, `studio/DIRECTOR-NOTES.md` (incl. 46-49 from the Dec 1 audit), `AGENTS.md` sections 1 and 4. 1:1 with `narration-tts.txt` (entry `### L<N>` = narration line N, 0-based).
-Times are ESTIMATES (2.4 words/s + 0.5 s per line) until Stage 2 writes the real word timing; TIMING marks are word positions on that clock.
-Props: `[built]` exists now; `[CUSTOM ep004.slug]` is coded in Stage 3 (`custom-props.md`). A scene keeps its objects until it ends; PROP names what the line adds or draws.
-Global look: one style for the whole video, the 2D dossier on the dark grid (rule 49). NO burnt-in bottom captions (rule 48): YouTube gets the SRT; the screen keeps small labels beside the drawing. Small top header only where a date matters. Never a blank frame between scenes (rule 29). Screen never static over 5 s (rule 39). SFX 18-24 dB under the voice, no two identical sounds in a row, no risers (rules 33-35).
+Line N = `### L<N>` (0-based, 1:1 with `narration-tts.txt`). Times are from `src/data/ep004-timing.json` (Stage 2, Dec 3, the owner's v3 recording, 8:44); word @times are interpolated inside each line.
+Look (DIRECTOR-NOTES 54): four-colour dossier backdrop rotated per chapter (navy, forest, plum, slate, see edit-sheet), crimson accent only, `captions: false` on every scene. Motion toolbox (55): strait map flyover + route draw-on, match cuts on the tanker/mine carry-overs, string/compare panels, kinetic numbers.
+Motion: `motion: true` on every scene; a prop that carries across lines is a match cut (`matchFrom`, note 53); the supply chain (mine -> separation -> magnet -> motor) is one infinite-canvas board (note 55); maps fly in before routes draw.
 
-## Chapter: THE SWITCH
+## Chapter: 00 / ONE MISSING MAGNET  (mood: navy)
 
 ### L0 · 0.0 s
-> On January first, America bars Chinese rare earths from the magnets in its new weapons.
-SEE: Frame 0, no logo, no intro: dark dossier grid. A stealth fighter jet banks in from the right; a grey magnet inside its fuselage glows. On 'Chinese rare earths' a small China flag tag clips to the magnet; on 'bars' a crimson gate bar slams down between the flag and the jet. Top header (small): JAN 1, 2027.
-PROP: fighter-jet [CUSTOM ep004.fighter-jet], magnet [CUSTOM ep004.magnet], flag [built], calendar [built]
-TIMING: january@0.4 bars@1.7 chinese@2.1 magnets@4.2 weapons@5.8   (estimate)
-SOUND: whoosh, slam
-SRC: DFARS 252.225-7052; Federal Register May 30, 2024
+> In May 2025, one missing magnet stopped a Ford factory in Chicago for about a week.
+SEE: Frame 0: a car factory line freezes mid-motion; a single small magnet slot on the conveyor glows empty; tag `MAY 2025 · CHICAGO`.
+PROP: car-factory [CUSTOM ep004.car-factory], magnet [CUSTOM ep004.magnet], tag [built]
+TIMING: May@0.4 magnet@2.0 Ford@3.2 Chicago@4.4
+SOUND: impact, tick
+SRC: CBS News; KBB (NYT); Fortune (May 2025)
 
-### L1 · 6.8 s
-> Nine days later, China's pause on its toughest export controls runs out.
-SEE: A wall calendar slides in beside the jet: 1 JAN ringed. Nine small squares draw one by one to the right, ending on 10 JAN, ringed in crimson; a China flag pins to 10 JAN. On 'runs out' a pause bar on the calendar drains to empty.
-PROP: calendar [built], flag [built], ribbon [built]
-TIMING: nine@6.8 later@7.6 china@8.0 controls@10.5 runs@10.9   (estimate)
-SOUND: tick, tick, ping
-SRC: MOFCOM/GAC announcement, Nov 9, 2026 (S&P Global)
-
-### L2 · 12.2 s
-> Washington is turning away the one supplier it can't replace.
-SEE: Split screen: left a US flag over the Pentagon-side gate, right a China flag over a stack of magnets. On 'turning away' the gate arm swings shut on the US side; on 'can't replace' a stamp NO SUBSTITUTE lands on the empty US shelf.
-PROP: split-compare [built], flag [built], stamp [built]
-TIMING: washington@12.2 turning@13.1 supplier@14.8 replace@16.0   (estimate)
-SOUND: paper, stamp
-
-### L3 · 16.9 s
-> Just as Beijing gets the switch back.
-SEE: On the China side a big wall switch draws on next to the magnets; a hand silhouette closes on the switch lever on 'switch'. Slow push-in.
-PROP: icon [built], flag [built]
-TIMING: beijing@17.8 switch@19.0   (estimate)
-SOUND: tick
-
-### L4 · 20.3 s
-> Who blinks first?
-SEE: Both flags face each other across the nine squares; an on-screen question WHO BLINKS FIRST? types in the centre; hold the frame with a slow push (no static frame over 5 s).
-PROP: split-compare [built], text [built], flag [built]
-TIMING: blinks@20.8   (estimate)
-SOUND: ping
-
-### L5 · 22.1 s
-> That switch has stopped a car factory before.
-SEE: The switch tilts down; cut on the grid to a car factory drawing on: assembly line, robot arms, a half-built SUV on the belt.
-PROP: assembly-line [CUSTOM ep004.assembly-line], icon [built]
-TIMING: switch@22.5 stopped@23.3 factory@24.6   (estimate)
-SOUND: whoosh
-
-### L6 · 25.9 s
-> In May 2025, Ford's Explorer assembly line in Chicago stood still for about seven days.
-SEE: Label FORD EXPLORER · CHICAGO on the line; map pin Chicago in a corner inset. On 'stood still' the belt stops, the lamp turns red; a 7-square day counter fills under the line. Ribbon MAY 2025.
-PROP: assembly-line [CUSTOM ep004.assembly-line], map [built], ribbon [built], clock-calendar [built]
-TIMING: may@26.3 explorer@27.6 chicago@29.2 still@30.1 seven@31.3   (estimate)
-SOUND: tick, slam
-SRC: CBS News; KBB (citing NYT); Fortune, May 2025
-
-### L7 · 32.7 s
-> The missing part? A magnet.
-SEE: Zoom into the empty slot in the half-built SUV: a dashed magnet outline with a crimson ?; on 'magnet' the dashed outline snaps into a grey magnet.
+### L1 · 7.0 s
+> Not an engine. Not a chip. A magnet.
+SEE: Match cut: the magnet slides out of the line and fills the frame; a thumb outline for scale.
 PROP: magnet [CUSTOM ep004.magnet]
-TIMING: missing@33.1 magnet@34.3   (estimate)
-SOUND: ping
-
-### L8 · 35.3 s
-> It sat in China, waiting for a licence.
-SEE: The magnet slides into a box on a China map; an export licence form lands on top; a stamp hovers and never comes down; WAITING ticks on the form.
-PROP: licence-form [CUSTOM ep004.licence-form], map [built]
-TIMING: china@36.5 waiting@36.9 licence@38.2   (estimate)
-SOUND: paper, tick
-SRC: Ford CEO Jim Farley, CBS News, June 2025
-
-### L9 · 39.1 s
-> Now Trump and Xi are both expected in Miami for the G20, on December fourteenth.
-SEE: Map of the US slides in, pin on Miami; real photos of Trump and Xi drop in as two framed cards either side of the pin; ribbon G20 · DEC 14-15. Small tag EXPECTED (not confirmed).
-PROP: map [built], card:photo:donald-trump [built], card:photo:xi-jinping [built], ribbon [built], tag [built]
-TIMING: trump@39.5 xi@40.3 miami@42.4 g20@43.7 december@44.5   (estimate)
-SOUND: whoosh, paper
-SRC: G20 Miami (Dec 14-15, 2026); SAN; Seoul Economic Daily
-
-### L10 · 45.8 s
-> What they say there could decide January.
-SEE: The two cards slide toward each other; between them the January calendar from L1 returns with its nine squares, the 10 JAN square pulsing.
-PROP: card:photo:donald-trump [built], card:photo:xi-jinping [built], calendar [built]
-TIMING: say@46.7 january@48.3   (estimate)
-SOUND: tick
-
-## Chapter: THE METAL
-
-### L11 · 49.3 s
-> First, what's being rationed.
-SEE: Chapter card on the grid: 1 · THE METAL. The magnet from L7 sits centre, alone, with a WHAT IS IT? tag.
-PROP: text [built], icon [built]
-TIMING: rationed@50.5   (estimate)
-SOUND: paper
-
-### L12 · 51.4 s
-> Spin a magnet inside copper coils, and you've got an electric motor.
-SEE: Cut-away electric motor draws on: copper coils first, then a magnet rotor drops in; on 'electric motor' the rotor spins up and a small light bulb on the wire glows.
-PROP: ev-motor [CUSTOM ep004.ev-motor], magnet [CUSTOM ep004.magnet]
-TIMING: spin@51.4 magnet@52.3 coils@53.5 motor@56.0   (estimate)
+TIMING: engine@7.4 chip@8.0 magnet@8.3
 SOUND: whoosh
 
-### L13 · 56.9 s
-> The best magnets need rare earths. There are seventeen on the periodic table.
-SEE: The rotor magnet lifts out and opens like a capsule: element chips tumble into a periodic table that draws on cell by cell; on 'seventeen' 17 cells light crimson (lanthanides + Sc + Y).
-PROP: magnet [CUSTOM ep004.magnet], periodic-table [CUSTOM ep004.periodic-table]
-TIMING: magnets@57.8 rare@58.6 seventeen@60.3 table@61.9   (estimate)
-SOUND: tick, tick, ping
-SRC: USGS / IEA
-
-### L14 · 62.8 s
-> Most aren't rare at all. You could mine them on every continent.
-SEE: A world map with small mine icons popping on every continent as the line runs; on 'mine' one terraced open-pit mine draws on in front.
-PROP: map [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine]
-TIMING: rare@63.7 mine@65.8 continent@67.4   (estimate)
-SOUND: tick
-SRC: USGS Mineral Commodity Summaries
-
-### L15 · 68.3 s
-> The hard part is the refining. Chemically, they're almost twins.
-SEE: A row of mixing tanks draws on; two near-identical powder piles (Nd and Pr) sit side by side and a magnifier shows they look the same; tag ALMOST TWINS.
-PROP: separation-plant [CUSTOM ep004.separation-plant], tag [built]
-TIMING: refining@70.4 twins@72.1   (estimate)
-SOUND: paper
-
-### L16 · 73.0 s
-> Two of them, neodymium and praseodymium, make the strongest permanent magnets we can build.
-SEE: Two jars labelled Nd and Pr pour into one magnet block, which slams down and grows field lines; tag STRONGEST PERMANENT MAGNETS.
-PROP: oxide-jars [CUSTOM ep004.oxide-jars], magnet [CUSTOM ep004.magnet]
-TIMING: neodymium@74.3 praseodymium@75.1 strongest@76.3 magnets@77.2   (estimate)
-SOUND: slam
-SRC: USGS; IEA
-
-### L17 · 79.3 s
-> Add a pinch of dysprosium, and the magnet survives the heat inside a motor.
-SEE: A pinch of a third powder (Dy) sprinkles onto the magnet; cut to the motor running hot (heat shimmer, red glow) with the Dy magnet still holding its field lines.
-PROP: magnet [CUSTOM ep004.magnet], ev-motor [CUSTOM ep004.ev-motor], oxide-jars [CUSTOM ep004.oxide-jars]
-TIMING: pinch@80.2 dysprosium@81.0 heat@83.5 motor@84.8   (estimate)
-SOUND: tick, whoosh
-SRC: USGS; IEA
-
-### L18 · 85.7 s
-> Without it, a hot motor starts to lose its pull.
-SEE: Same motor without the Dy chip: field lines fade, the rotor slows, the bulb dims.
-PROP: ev-motor [CUSTOM ep004.ev-motor]
-TIMING: without@85.7 motor@87.3 pull@89.4   (estimate)
-SOUND: tick
-
-### L19 · 90.3 s
-> That's why they're everywhere.
-SEE: Quick row of four small objects, each popping in on the beat with a magnet glow: car, turbine, phone, jet (silhouettes only, small).
-PROP: icon [built]
-TIMING: everywhere@91.6   (estimate)
-SOUND: tick
-
-### L20 · 92.5 s
-> One data review puts about one and a half kilos of magnet in the average electric car.
-SEE: An electric car body slides over the motor; a kitchen-scale readout under the magnet counts up to 1.5 KG; tag ONE DATA REVIEW (range 0-4 kg).
-PROP: ev-motor [CUSTOM ep004.ev-motor], stat-viz [built], tag [built], magnet [CUSTOM ep004.magnet]
-TIMING: data@92.9 kilos@96.3 magnet@97.1 electric@98.8   (estimate)
-SOUND: tick, ping
-SRC: Thunder Said Energy data review
-
-### L21 · 100.1 s
-> Wind turbines use them by the tonne.
-SEE: A wind turbine draws on and spins up; its nacelle opens to show a big magnet ring.
-PROP: wind-turbine [CUSTOM ep004.wind-turbine]
-TIMING: wind@100.1 tonne@102.6   (estimate)
-SOUND: whoosh
-SRC: IEA (direct-drive turbines)
-
-### L22 · 103.5 s
-> And then there's the fighter jet.
-SEE: The fighter jet from L0 banks back in, contrail drawing on.
-PROP: fighter-jet [CUSTOM ep004.fighter-jet]
-TIMING: fighter@105.2   (estimate)
-SOUND: whoosh
-
-### L23 · 106.5 s
-> You've probably heard an F-35 carries four hundred seventeen kilos of rare earths.
-SEE: Tag F-35 on the jet; a big counter 417 KG slams up beside it with a crimson '?' hanging off it.
-PROP: fighter-jet [CUSTOM ep004.fighter-jet], stat-viz [built], magnet [CUSTOM ep004.magnet]
-TIMING: f-35@108.2 four@109.0 kilos@110.3 rare@111.1   (estimate)
-SOUND: slam
-SRC: Widely quoted figure (Adamas Intelligence traces it)
-
-### L24 · 112.4 s
-> Here's the catch.
-SEE: The 417 KG counter tilts; a red string pulls it toward an off-screen document.
-PROP: string [built], stat-viz [built]
-TIMING: catch@113.3   (estimate)
-SOUND: paper
-
-### L25 · 114.2 s
-> That number traces back to one Pentagon report from 2012.
-SEE: A Pentagon report cover slides in: DEPARTMENT OF DEFENSE · 2012; the string pins 417 KG to it. Ribbon 2012.
-PROP: letter [built], string [built], ribbon [built]
-TIMING: number@114.6 pentagon@116.7 report@117.1 2012@117.9   (estimate)
+### L2 · 9.2 s
+> Ford's CEO said the hold-up was a Chinese export licence.
+SEE: A licence form slides in beside the magnet and gets a grey `PENDING` stamp.
+PROP: licence-form [CUSTOM ep004.licence-form], stamp [built]
+TIMING: Ford's@9.2 Chinese@12.9 licence@13.9
 SOUND: paper, stamp
-SRC: Adamas Intelligence; Rare Earth Exchanges
+SRC: CBS News; Farley interviews (2025)
 
-### L26 · 118.8 s
-> The report's never been made public.
-SEE: Redaction reveal (rule 42): the report pages fan open, every line blacked out; a stamp NOT PUBLISHED lands across it.
-PROP: letter [built], stamp [built]
-TIMING: report@119.3 public@120.9   (estimate)
-SOUND: stamp
-SRC: Adamas Intelligence
-
-### L27 · 121.8 s
-> Nobody outside can check it.
-SEE: A padlock icon clicks shut on the report; a magnifier slides away empty.
-PROP: icon [built], document [built]
-TIMING: nobody@121.8 check@123.1   (estimate)
+### L3 · 15.0 s
+> Now look at the calendar for January 2027.
+SEE: Calendar flips to `JAN 2027`; two squares start to glow.
+PROP: clock-calendar [built]
+TIMING: calendar@16.5 January@17.2
 SOUND: tick
 
-### L28 · 124.4 s
-> What anyone can check is who makes the magnets.
-SEE: The report slides off; a magnet factory map board draws on with a big empty name slot over it: WHO MAKES THE MAGNETS?
-PROP: magnet [CUSTOM ep004.magnet], board [built], text [built]
-TIMING: anyone@124.8 makes@126.9 magnets@127.8   (estimate)
-SOUND: paper
+### L4 · 18.6 s
+> On January first, a Pentagon rule bars magnets made with Chinese-mined or Chinese-refined rare earths from American weapons.
+SEE: The Pentagon draws on; a magnet on a jet's fin gets a crimson `JAN 1` tag.
+PROP: pentagon [CUSTOM ep004.pentagon], magnet [CUSTOM ep004.magnet], tag [built]
+TIMING: January@19.0 Pentagon@20.3 rare@24.2 magnets@21.6 weapons@25.9
+SOUND: paper, tick
+SRC: DFARS 252.225-7052; Federal Register 2024-11513
 
-### L29 · 128.7 s
-> That's China.
-SEE: The name slot flips to a China flag; map highlights China in crimson.
-PROP: flag [built], map [built]
-TIMING: china@129.1   (estimate)
-SOUND: slam
+### L5 · 27.1 s
+> Nine days later, China's pause on its toughest export controls is set to run out.
+SEE: The calendar jumps nine squares to `JAN 10`; a paused licence form starts to tick.
+PROP: clock-calendar [built], licence-form [CUSTOM ep004.licence-form]
+TIMING: Nine@27.1 China's@27.9 export@29.3 controls@29.5
+SOUND: tick, tick
+SRC: MOFCOM via S&P Global, Nov 9, 2026
 
-## Chapter: THE GRIP
+### L6 · 31.4 s
+> So Washington turns away from the one supplier it can't yet replace, right as Beijing gets its hand back on the switch.
+SEE: Split screen: a U.S. door closing on a supply route on the left, a Chinese hand hovering over a switch on the right.
+PROP: split-compare [built], container-ship [CUSTOM ep004.container-ship]
+TIMING: Washington@31.8 supplier@34.0 Beijing@36.5 switch@39.1
+SOUND: whoosh
 
-### L30 · 130.0 s
-> In 2024, China mined about sixty-one percent of the world's major rare earths.
-SEE: Chapter card 2 · THE GRIP, then a split bar: MINED: big ring fills to 61% around a mine icon; China flag beside it. Small source line IEA 2024.
-PROP: split-compare [built], stat-viz [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine], flag [built]
-TIMING: 2024@130.4 china@130.8 sixty-one@132.1 rare@134.6   (estimate)
-SOUND: tick, ping
-SRC: IEA via S&P Global (2024 data)
+### L7 · 40.3 s
+> And in between, Trump and Xi are expected in Miami for the G20 on December fourteenth.
+SEE: Map pin on Miami; two portrait cards (Trump, Xi) slide in; tag `EXPECTED · DEC 14-15`.
+PROP: map [built], card:photo [built], card:photo [built], tag [built]
+TIMING: Trump@41.2 Xi@41.9 Miami@43.1 fourteenth@45.0
+SOUND: tick
+SRC: Wikipedia 2026 G20 Miami summit; Seoul Economic Daily, Nov 24, 2026
+HEDGE: ACCORDING TO REPORTS
 
-### L31 · 135.9 s
-> That's a lot.
-SEE: Hold on the 61% ring; a second empty ring draws on next to it (no number yet).
-PROP: stat-viz [built]
-TIMING: lot@136.8   (estimate)
-
-### L32 · 137.7 s
-> China processed about ninety-one percent.
-SEE: The second ring fills to 91% over a separation plant icon; it overshoots the first ring; label PROCESSED.
-PROP: stat-viz [built], separation-plant [CUSTOM ep004.separation-plant], flag [built]
-TIMING: china@137.7 processed@138.1 ninety-one@138.9   (estimate)
-SOUND: slam
-SRC: IEA via S&P Global
-
-### L33 · 140.3 s
-> How does China control more than it mines?
-SEE: On-screen question over the two rings: HOW? The 91 ring pulses.
-PROP: text [built], stat-viz [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine]
-TIMING: control@141.5 mines@143.2   (estimate)
-SOUND: ping
-
-### L34 · 144.1 s
-> It owns the middle.
-SEE: A supply chain ribbon draws left to right: MINE → [ ? ] → MAGNET; on 'middle' the centre box lights crimson.
-PROP: arrow [built], icon [built]
-TIMING: middle@145.3   (estimate)
+### L8 · 45.9 s
+> What happens when America walks away from the supplier it still needs?
+SEE: The empty magnet slot from L0 returns, now with a `?` inside it.
+PROP: container-ship [CUSTOM ep004.container-ship], tag [built]
+TIMING: America@46.9 walks@47.3 supplier@48.6
 SOUND: tick
 
-### L35 · 146.3 s
-> Ore comes out of mines in Australia, Myanmar and California.
-SEE: World map: three mines pop up on 'Australia', 'Myanmar', 'California'; ore trucks dot along route lines toward the centre box.
-PROP: map [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine], arrow [built]
-TIMING: ore@146.3 australia@148.8 myanmar@149.2 california@150.0   (estimate)
-SOUND: tick, tick, tick
+## Chapter: 01 / THE METAL  (mood: forest)
+
+### L9 · 51.0 s
+> Start with the magnet itself.
+SEE: Match cut from the `?` slot: the magnet grows into a cut-away of a small electric motor.
+PROP: magnet [CUSTOM ep004.magnet]
+TIMING: magnet@51.9
+SOUND: whoosh
+
+### L10 · 53.3 s
+> Inside an electric motor, a magnet spins inside a ring of copper coils.
+SEE: The motor draws on: copper coils, the magnet rotor turning; an `ELECTRICITY IN` arrow.
+PROP: ev-motor [CUSTOM ep004.ev-motor], magnet [CUSTOM ep004.magnet], arrow [built]
+TIMING: electric@53.9 motor@54.3 magnet@54.9 copper@56.8 coils@57.2
+SOUND: marker
+
+### L11 · 58.1 s
+> Electricity goes in. Movement comes out.
+SEE: Current arrow in, rotation arrow out; the rotor speeds up.
+PROP: ev-motor [CUSTOM ep004.ev-motor]
+TIMING: Electricity@58.1 Movement@59.4
+SOUND: tick
+
+### L12 · 61.5 s
+> The strongest of those magnets use rare earths, a family of seventeen elements.
+SEE: A row of seventeen oxide jars fills in one by one, two highlighted crimson.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], magnet [CUSTOM ep004.magnet]
+TIMING: magnets@62.9 rare@63.6 earths@64.0 seventeen@65.4 elements@65.7
+SOUND: tick, tick
+SRC: USGS; IEA
+
+### L13 · 67.2 s
+> Here's the catch. Most of these elements aren't rare at all.
+SEE: A jar tag flips from `RARE?` to `COMMON IN THE CRUST`.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], tag [built]
+TIMING: catch@67.8 rare@69.6
+SOUND: tick
 SRC: USGS
 
-### L36 · 150.9 s
-> Then it goes to a separation plant, with hundreds of mixing tanks in a row.
-SEE: Inside the centre box: the separation plant draws on, tank after tank in a long row; ore pours in left, the stream splits as it moves right.
-PROP: separation-plant [CUSTOM ep004.separation-plant]
-TIMING: separation@153.0 mixing@155.1 row@156.8   (estimate)
+### L14 · 71.1 s
+> The hard part is separating them, because the elements behave almost exactly alike in chemistry.
+SEE: Two nearly identical powders in two jars; a separation line wobbles between them.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], separation-plant [CUSTOM ep004.separation-plant]
+TIMING: separating@72.6 elements@74.1 chemistry@76.3
+SOUND: marker
+SRC: USGS (general)
+
+### L15 · 77.9 s
+> Neodymium and praseodymium make the strongest permanent magnets we know how to build.
+SEE: Nd and Pr jars pour into a magnet that snaps together with a pull-ring effect.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], magnet [CUSTOM ep004.magnet]
+TIMING: Neodymium@77.9 praseodymium@78.6 magnets@80.3
+SOUND: ping
+SRC: USGS; IEA
+
+### L16 · 82.9 s
+> A pinch of dysprosium keeps them working when the motor gets hot.
+SEE: A heat gauge climbs; a Dy jar adds a thin crimson rim to the magnet; it keeps spinning.
+PROP: magnet [CUSTOM ep004.magnet], oxide-jars [CUSTOM ep004.oxide-jars], ev-motor [CUSTOM ep004.ev-motor]
+TIMING: dysprosium@83.6 motor@85.0 hot@85.5
+SOUND: tick
+SRC: USGS; IEA
+
+### L17 · 87.4 s
+> One data review puts about one and a half kilos of these magnets in an average electric car.
+SEE: An electric car silhouette; a magnet stack counter `≈ 1.5 KG (ONE REVIEW)`.
+PROP: ev-motor [CUSTOM ep004.ev-motor], magnet [CUSTOM ep004.magnet], stat-viz [built]
+TIMING: data@87.6 review@87.9 kilos@89.7 magnets@90.4 electric@91.4 car@91.7
+SOUND: tick
+SRC: Thunder Said Energy data review
+HEDGE: ACCORDING TO REPORTS
+
+### L18 · 92.6 s
+> Wind turbines use these magnets by the tonne.
+SEE: A direct-drive wind turbine draws on; its hub opens to a ring of magnets.
+PROP: wind-turbine [CUSTOM ep004.wind-turbine], magnet [CUSTOM ep004.magnet]
+TIMING: Wind@92.6 turbines@92.9 tonne@94.3
+SOUND: whoosh
+SRC: IEA (general)
+
+### L19 · 95.5 s
+> Then there's the number everyone quotes about fighter jets.
+SEE: A fighter jet silhouette with a big floating `417 KG?` tag.
+PROP: fighter-jet [CUSTOM ep004.fighter-jet], tag [built]
+TIMING: number@96.3 fighter@97.4 jets@97.6
+SOUND: tick
+
+### L20 · 98.6 s
+> Four hundred seventeen kilos of rare earths per F-35 fighter jet.
+SEE: Counter slams `417 KG` over the jet.
+PROP: fighter-jet [CUSTOM ep004.fighter-jet], magnet [CUSTOM ep004.magnet], stat-viz [built]
+TIMING: Four@98.6 hundred@99.0 seventeen@99.3 rare@100.5 F-35@101.6
+SOUND: slam
+SRC: Adamas Intelligence; Rare Earth Exchanges
+
+### L21 · 103.9 s
+> Look closer, and that figure traces back to one 2012 Pentagon study that was never released.
+SEE: The `417 KG` tag gets a string back to a grey folder stamped `NEVER RELEASED · 2012`.
+PROP: pentagon [CUSTOM ep004.pentagon], stamp [built], string [built]
+TIMING: figure@105.3 2012@107.2 Pentagon@107.5 study@107.9 released@109.3
+SOUND: paper, stamp
+SRC: Adamas Intelligence; Rare Earth Exchanges
+HEDGE: UNCONFIRMED
+
+### L22 · 110.3 s
+> So the weapons part is real, but nobody outside the Pentagon can say exactly how much is in each jet.
+SEE: The jet fades to an outline with a `?` where the number was.
+PROP: fighter-jet [CUSTOM ep004.fighter-jet], tag [built]
+TIMING: weapons@111.0 Pentagon@113.7 jet@116.8
+SRC: Adamas Intelligence
+HEDGE: UNCONFIRMED
+
+## Chapter: 02 / THE GRIP  (mood: plum)
+
+### L23 · 118.4 s
+> To see why one missing magnet can stop a factory, follow the rare earths from the ground.
+SEE: Infinite-canvas board opens: stations laid out left to right, MINE, SEPARATION, MAGNET, MOTOR; the camera starts at the mine.
+PROP: rare-earth-mine [CUSTOM ep004.rare-earth-mine], magnet [CUSTOM ep004.magnet], car-factory [CUSTOM ep004.car-factory]
+TIMING: missing@119.6 magnet@120.0 factory@121.2 rare@122.2 ground@123.5
 SOUND: whoosh
 
-### L37 · 157.7 s
-> It's slow, messy chemistry.
-SEE: Bubbles and sludge in the tanks; a small waste pond darkens beside the plant; tag SOLVENT EXTRACTION.
-PROP: separation-plant [CUSTOM ep004.separation-plant], tag [built]
-TIMING: slow@158.1 chemistry@158.9   (estimate)
-SOUND: paper
+### L24 · 124.8 s
+> In 2024, China mined about sixty-one percent of the world's main rare earths.
+SEE: At the MINE station a ring fills to `61% MINED (2024)`.
+PROP: rare-earth-mine [CUSTOM ep004.rare-earth-mine], stat-viz [built]
+TIMING: 2024@125.1 China@125.5 mined@125.9 sixty-one@126.7 rare@129.0
+SOUND: tick
+SRC: IEA via S&P Global
 
-### L38 · 159.8 s
-> For decades, Western companies were happy to leave the processing plants to China.
-SEE: Timeline ribbon 1990 → 2020 slides under the plant; Western flags on plants fade out one by one and the last plant gets a China flag; label FOR DECADES.
-PROP: separation-plant [CUSTOM ep004.separation-plant], timeline [built], flag [built]
-TIMING: decades@160.2 western@160.7 processing@163.6 china@164.8   (estimate)
+### L25 · 130.8 s
+> But it did the processing for about ninety-one percent.
+SEE: The camera pans to the SEPARATION station; a second ring fills to `91% PROCESSED`.
+PROP: separation-plant [CUSTOM ep004.separation-plant], stat-viz [built]
+TIMING: processing@132.2 ninety-one@133.3
+SOUND: tick
+SRC: IEA via S&P Global
+
+### L26 · 135.2 s
+> That gap is the whole story, because mining gives you rock, and processing gives you something a factory can use.
+SEE: Split: a lump of ore on the left, a clean oxide jar on the right, `61%` vs `91%` above them.
+PROP: split-compare [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine]
+TIMING: mining@137.5 rock@138.5 processing@139.2 factory@140.9
+SOUND: tick
+
+### L27 · 142.9 s
+> Ore from Australia, Myanmar and California is shipped to separation plants with hundreds of mixing tanks in a row.
+SEE: Map: three route lines from Australia, Myanmar and California converge on a separation plant with rows of tanks.
+PROP: map [built], route [built], separation-plant [CUSTOM ep004.separation-plant]
+TIMING: Ore@142.9 Australia@143.6 Myanmar@143.9 California@144.6 separation@146.0 tanks@148.0
+SOUND: marker
+SRC: USGS Mineral Commodity Summaries
+
+### L28 · 150.2 s
+> Most of those separation plants are in China, because for decades Western companies let that business go.
+SEE: The separation plant gets a Chinese flag pin; behind it, faded Western plant outlines go dark.
+PROP: separation-plant [CUSTOM ep004.separation-plant], flag [built]
+TIMING: plants@151.6 China@152.7 Western@154.1 companies@154.4
 SOUND: tick
 SRC: General history (Mountain Pass separation closed 2002)
 
-### L39 · 165.8 s
-> The powders come out one metal at a time.
-SEE: At the end of the tank row, labelled jars fill one by one: Nd, Pr, Dy, Tb.
-PROP: oxide-jars [CUSTOM ep004.oxide-jars]
-TIMING: powders@166.2 metal@167.8   (estimate)
-SOUND: tick, tick
-
-### L40 · 170.0 s
-> Most are in China.
-SEE: Camera pulls back: most plant icons on the world map sit in China; a crimson ring draws around them.
-PROP: map [built], icon [built]
-TIMING: most@170.0 china@171.2   (estimate)
-SOUND: ping
-
-### L41 · 172.2 s
-> Even America's own mine, Mountain Pass in California, shipped its ore to China until April 2025.
-SEE: Route animation (rule 43): Mountain Pass mine in California (sign MOUNTAIN PASS) loads ore onto a dotted route across the Pacific to China; on 'until April 2025' the route line snaps and a ribbon APR 17, 2025 appears.
-PROP: rare-earth-mine [CUSTOM ep004.rare-earth-mine], route [built], map [built], ribbon [built]
-TIMING: america@172.6 mountain@173.8 california@175.1 china@177.2 april@178.0   (estimate)
-SOUND: whoosh, slam
-SRC: MP Materials Q1 2025 10-Q (SEC); Bloomberg Law
-
-### L42 · 179.3 s
-> For heavy ones like dysprosium, one industry estimate puts China near ninety-nine percent.
-SEE: Back at the jars: the Dy jar lifts; a ring fills to 99% with a China flag; tag ONE INDUSTRY ESTIMATE.
-PROP: oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built], flag [built], tag [built], magnet [CUSTOM ep004.magnet]
-TIMING: dysprosium@181.0 estimate@182.2 ninety-nine@183.9   (estimate)
-SOUND: tick, ping
-SRC: Rare Earth Exchanges (industry estimate)
-
-### L43 · 185.2 s
-> That's the grip.
-SEE: Dossier checkpoint (rule 40, ~3:00): tracker card slides in: 1 OF 3 · THE GRIP ✓ (5 s), over the 99% ring.
-PROP: board [built], stat-viz [built]
-TIMING: grip@186.1   (estimate)
-SOUND: stamp
-
-### L44 · 187.0 s
-> Outside China, the biggest effort is an Australian company, Lynas, at its plant in Malaysia.
-SEE: Map: Malaysia pin; a second, smaller separation plant draws on with an Australia flag on the roof; label LYNAS · KUANTAN.
-PROP: map [built], separation-plant [CUSTOM ep004.separation-plant], flag [built]
-TIMING: china@187.4 lynas@190.7 malaysia@192.8   (estimate)
+### L29 · 157.5 s
+> Even America's own rare earth mine was part of it.
+SEE: Match cut: the camera slides back along the board to the MINE station, labelled `MOUNTAIN PASS · CALIFORNIA`.
+PROP: rare-earth-mine [CUSTOM ep004.rare-earth-mine]
+TIMING: America's@157.7 rare@158.2 mine@158.7
 SOUND: whoosh
+
+### L30 · 160.6 s
+> Mountain Pass in California shipped its concentrate to China until April 2025.
+SEE: A container ship leaves the California coast on a dotted route to China; a date tag `UNTIL APR 17, 2025`.
+PROP: rare-earth-mine [CUSTOM ep004.rare-earth-mine], container-ship [CUSTOM ep004.container-ship], map [built]
+TIMING: Mountain@160.6 Pass@161.0 shipped@162.0 China@163.5 April@164.2
+SOUND: whoosh
+SRC: MP Materials Q1 2025 10-Q (SEC)
+
+### L31 · 166.4 s
+> For the heavy rare earths, one industry estimate puts China's share of separation near ninety-nine percent.
+SEE: The separation ring for heavy elements fills almost completely: `≈ 99% (ONE ESTIMATE)`.
+PROP: separation-plant [CUSTOM ep004.separation-plant], oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built]
+TIMING: heavy@167.0 rare@167.3 estimate@168.6 separation@170.2 ninety-nine@170.8
+SOUND: tick
+SRC: Rare Earth Exchanges (industry estimate)
+HEDGE: UNCONFIRMED
+
+### L32 · 172.3 s
+> There is one big alternative: Lynas, an Australian company with a plant in Kuantan, Malaysia.
+SEE: A second separation plant draws on in Malaysia with a Lynas name tape; flag pins Australia and Malaysia.
+PROP: separation-plant [CUSTOM ep004.separation-plant], flag [built], map [built]
+TIMING: Lynas@174.2 Australian@175.0 plant@176.5 Kuantan@177.3 Malaysia@177.7
+SOUND: paper
 SRC: Lynas; Mining Technology
 
-### L45 · 193.7 s
-> It separated its first dysprosium in May 2025.
-SEE: A first small Dy jar fills at the Lynas plant; ribbon MAY 2025.
-PROP: oxide-jars [CUSTOM ep004.oxide-jars], ribbon [built], magnet [CUSTOM ep004.magnet]
-TIMING: separated@194.2 dysprosium@195.4 may@196.2   (estimate)
-SOUND: tick
-SRC: Lynas (May 2025)
+### L33 · 178.8 s
+> In May 2025, it separated its first dysprosium outside China.
+SEE: A single Dy jar fills at the Malaysian plant; tag `MAY 2025 · FIRST DY`.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], separation-plant [CUSTOM ep004.separation-plant]
+TIMING: May@179.2 dysprosium@181.5 China@182.3
+SOUND: ping
+SRC: Lynas; Malay Mail
 
-### L46 · 197.6 s
-> In the first three months of 2026, it made about eight tonnes of dysprosium and terbium.
-SEE: Split data comparison (rule 44) begins: left panel LYNAS · Q1 2026, a jar labelled ~8 t (Dy+Tb) for three months.
-PROP: split-compare [built], oxide-jars [CUSTOM ep004.oxide-jars], magnet [CUSTOM ep004.magnet]
-TIMING: three@198.8 eight@201.7 dysprosium@203.0   (estimate)
+### L34 · 183.8 s
+> Think about the scale. Lynas made about eight tonnes of dysprosium and terbium in the first quarter of 2026.
+SEE: Compare panel: left bar `LYNAS · ≈8 T · Q1 2026`.
+PROP: compare [built], oxide-jars [CUSTOM ep004.oxide-jars]
+TIMING: scale@184.9 Lynas@185.2 eight@186.2 tonnes@186.6 dysprosium@187.2 terbium@187.9
 SOUND: tick
 SRC: Fastmarkets
 
-### L47 · 204.7 s
-> In 2024, China shipped about fourteen tonnes of those two to Japan.
-SEE: Right panel CHINA → JAPAN · 2024: a container ship icon and a jar labelled ~14 t.
-PROP: split-compare [built], stat-viz [built], route [built], flag [built]
-TIMING: 2024@205.2 china@205.6 fourteen@206.8 japan@209.3   (estimate)
-SOUND: paper
-SRC: Fastmarkets
-
-### L48 · 210.2 s
-> Every month.
-SEE: Under the right panel the label slams: PER MONTH. The left jar looks tiny beside it.
-PROP: split-compare [built], text [built]
-TIMING: month@210.7   (estimate)
+### L35 · 191.0 s
+> China shipped about fourteen tonnes of those two to Japan alone, every month, back in 2024.
+SEE: The right bar rises to `CHINA → JAPAN · ≈14 T / MONTH (2024)`; the Lynas bar looks tiny beside it.
+PROP: compare [built], container-ship [CUSTOM ep004.container-ship]
+TIMING: China@191.0 shipped@191.4 fourteen@192.1 tonnes@192.4 Japan@194.2 month@195.3
 SOUND: slam
 SRC: Fastmarkets
 
-### L49 · 211.6 s
-> The alternative is tiny.
-SEE: Hold the comparison; the left jar shrinks a little more to emphasize scale; tag TINY.
-PROP: split-compare [built], tag [built]
-TIMING: tiny@212.8   (estimate)
+### L36 · 197.8 s
+> So the grip isn't in the ground. It's in the separation plants between the mine and the magnet.
+SEE: The camera pulls out over the whole board; the SEPARATION station glows crimson between MINE and MAGNET.
+PROP: separation-plant [CUSTOM ep004.separation-plant], rare-earth-mine [CUSTOM ep004.rare-earth-mine], magnet [CUSTOM ep004.magnet]
+TIMING: plants@200.9 mine@201.8 magnet@202.6
+SOUND: tick
 
-### L50 · 213.7 s
-> And in April 2025, Beijing showed what that means.
-SEE: Ribbon APRIL 2025 slides in; the China flag rises on its pole; the dossier grid darkens.
-PROP: ribbon [built], flag [built]
-TIMING: april@214.6 beijing@215.4   (estimate)
-SOUND: whoosh
+## Chapter: 03 / THE PAPERWORK  (mood: slate)
 
-## Chapter: THE LICENCE
+### L37 · 203.9 s
+> In April 2025, Beijing showed what that grip can do, without closing a single mine.
+SEE: Calendar `APR 2025`; the mine stays open, a licence form drops onto the separation plant.
+PROP: clock-calendar [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine]
+TIMING: April@204.3 Beijing@205.0 mine@209.2
+SOUND: paper
 
-### L51 · 218.0 s
-> That April, China put a licence on seven medium and heavy rare earths, and their magnets.
-SEE: Chapter card 3 · THE LICENCE. A licence form types on: EXPORT LICENCE · 7 MEDIUM & HEAVY RARE EARTHS + MAGNETS; seven element chips line up on it.
-PROP: text [built], licence-form [CUSTOM ep004.licence-form], magnet [CUSTOM ep004.magnet]
-TIMING: april@218.4 licence@220.1 seven@220.9 magnets@224.2   (estimate)
-SOUND: paper, tick
+### L38 · 210.3 s
+> It put licences on seven medium and heavy rare earths, and on the magnets made from them.
+SEE: Seven jars each get a small licence tag; a magnet gets one too.
+PROP: licence-form [CUSTOM ep004.licence-form], oxide-jars [CUSTOM ep004.oxide-jars], magnet [CUSTOM ep004.magnet]
+TIMING: licences@211.0 seven@211.6 rare@212.8 magnets@214.3
+SOUND: stamp, tick
 SRC: CSIS; Bloomberg Law; AP
 
-### L52 · 225.2 s
-> Nothing was banned. Every shipment just needed a stamp.
-SEE: A ban stamp hovers, then is pulled away (NOT BANNED); a shipment box lands and a stamp slot opens on its lid.
-PROP: ban-stamp [built], licence-form [CUSTOM ep004.licence-form], stamp [built]
-TIMING: banned@226.0 shipment@226.8 stamp@228.5   (estimate)
-SOUND: tick, stamp
+### L39 · 216.3 s
+> Nothing was banned. Every shipment just needed a licence signed in Beijing.
+SEE: A container ship waits at a dock behind a licence form with an empty signature line.
+PROP: container-ship [CUSTOM ep004.container-ship], licence-form [CUSTOM ep004.licence-form]
+TIMING: banned@217.0 shipment@217.7 licence@219.0 Beijing@220.0
+SOUND: tick
+SRC: CSIS
 
-### L53 · 229.4 s
-> The licences didn't come fast.
-SEE: The forms queue up into a tall stack; a clock-calendar beside it flips days.
-PROP: licence-form [CUSTOM ep004.licence-form], clock-calendar [built]
-TIMING: licences@229.8 fast@231.1   (estimate)
-SOUND: tick, tick
-
-### L54 · 232.0 s
-> Ford's chief executive, Jim Farley, said approvals were trickling out one at a time.
-SEE: Real photo card of Jim Farley (FORD CEO) drops in; beside him a drip of single approved forms falls one at a time.
-PROP: card:photo:jim-farley [built], licence-form [CUSTOM ep004.licence-form]
-TIMING: farley@233.7 approvals@234.5 one@236.2   (estimate)
+### L40 · 221.5 s
+> Ford's CEO, Jim Farley, said the approvals came one at a time.
+SEE: Jim Farley's real photo card; licence forms arrive one by one in a slow stack.
+PROP: card:photo [built], licence-form [CUSTOM ep004.licence-form]
+TIMING: Ford's@221.5 Farley@222.5 approvals@223.6
 SOUND: paper
-SRC: CBS News; Mining.com; Fortune (June 2025)
+SRC: Mining.com; CBS News; Fortune
 
-### L55 · 238.3 s
+### L41 · 226.3 s
 > He said Ford was living hand to mouth.
-SEE: A parts bin on the assembly line empties to the last magnet; tag HAND TO MOUTH.
-PROP: card:photo:jim-farley [built], tag [built], icon [built]
-TIMING: ford@239.2 hand@240.4   (estimate)
+SEE: The stack of approved forms stays one deep; a tag `"HAND TO MOUTH"`.
+PROP: card:photo [built], tag [built]
+TIMING: Ford@226.7 hand@227.4 mouth@227.9
 SOUND: tick
 SRC: CBS News; Fortune
 
-### L56 · 242.2 s
-> Then Chicago stopped.
-SEE: Back on the Chicago line (from L6): belt stops, lamp red.
-PROP: assembly-line [CUSTOM ep004.assembly-line]
-TIMING: chicago@242.6   (estimate)
-SOUND: slam
-SRC: CBS News
+### L42 · 228.9 s
+> Suzuki stopped production of its Swift in Japan from May twenty-sixth.
+SEE: A second car factory line stops; tag `SUZUKI SWIFT · MAY 26, 2025`.
+PROP: car-factory [CUSTOM ep004.car-factory], tag [built]
+TIMING: Suzuki@228.9 production@229.6 Swift@230.7 Japan@231.4
+SOUND: tick
+SRC: Reuters (snippet)
+HEDGE: ACCORDING TO REPORTS
 
-### L57 · 243.9 s
-> In Japan, Suzuki halted the Swift assembly line from May twenty-sixth.
-SEE: Map inset Japan; a second assembly line labelled SUZUKI SWIFT stops; ribbon MAY 26.
-PROP: assembly-line [CUSTOM ep004.assembly-line], map [built], ribbon [built]
-TIMING: japan@244.3 suzuki@244.8 swift@246.0 may@247.7   (estimate)
-SOUND: tick, slam
-SRC: Reuters
-
-### L58 · 249.0 s
-> In June, Europe's parts makers said some of their assembly lines had stopped too.
-SEE: Map inset Europe; three small assembly line icons go red one after another; source tag CLEPA · JUNE 4, 2025.
-PROP: assembly-line [CUSTOM ep004.assembly-line], map [built], tag [built]
-TIMING: june@249.4 europe@249.8 assembly@252.8 stopped@254.0   (estimate)
-SOUND: tick, tick
+### L43 · 233.6 s
+> In June, Europe's car-parts suppliers said some of their production lines had shut.
+SEE: Three small European factory icons go dark one after another.
+PROP: car-factory [CUSTOM ep004.car-factory], flag [built]
+TIMING: June@234.0 suppliers@235.0 production@236.8 lines@237.2
+SOUND: tick
 SRC: CLEPA statement, June 4, 2025
 
-### L59 · 255.3 s
-> Then, in October 2025, Beijing drew a much bigger line.
-SEE: Ribbon OCT 9, 2025. A crimson line draws across the whole world map, much wider than China's border.
-PROP: ribbon [built], map [built]
-TIMING: october@256.2 beijing@257.0 bigger@258.7   (estimate)
-SOUND: whoosh, slam
-SRC: Jones Day; Mayer Brown
+### L44 · 239.2 s
+> Then, in October 2025, Beijing reached much further.
+SEE: Calendar `OCT 2025`; the licence form grows larger than the board.
+PROP: clock-calendar [built], tag [built]
+TIMING: October@239.7 Beijing@240.3
+SOUND: whoosh
 
-### L60 · 260.0 s
-> Any product, made anywhere, with a tenth of a percent of Chinese rare earths inside.
-SEE: Any product: a car, a phone, a radar dish icon roll in from different countries on the map; a magnifier finds a tiny chip inside each labelled 0.1%.
-PROP: icon [built], map [built], stat-viz [built], magnet [CUSTOM ep004.magnet]
-TIMING: product@260.4 anywhere@261.2 tenth@262.5 rare@265.0   (estimate)
-SOUND: tick, tick
-SRC: Jones Day; Mayer Brown (0.1% rule)
+### L45 · 241.8 s
+> A new rule said foreign-made goods with just a tenth of one percent Chinese rare earth content need a licence.
+SEE: A licence form stamped on a foreign product box with a tiny `0.1%` slice highlighted.
+PROP: licence-form [CUSTOM ep004.licence-form], oxide-jars [CUSTOM ep004.oxide-jars], tag [built]
+TIMING: rule@242.5 goods@243.7 tenth@245.2 percent@246.3 rare@247.0 licence@248.9
+SOUND: stamp
+SRC: Jones Day; Mayer Brown (law-firm reading)
+HEDGE: ACCORDING TO REPORTS
 
-### L61 · 266.8 s
-> It'd need a Chinese licence.
-SEE: A licence form drops onto each product; a China stamp slot opens on each form.
-PROP: licence-form [CUSTOM ep004.licence-form], stamp [built]
-TIMING: chinese@268.0 licence@268.4   (estimate)
+### L46 · 249.7 s
+> In theory, that could reach a car built in Germany.
+SEE: A car factory with a German flag; a long thread from the 0.1% slice to it; tag `IN THEORY`.
+PROP: car-factory [CUSTOM ep004.car-factory], flag [built], string [built]
+TIMING: theory@250.1 car@252.0 Germany@253.2
+SOUND: marker
+SRC: scenario from the 0.1% rule
+
+### L47 · 254.4 s
+> The next day, President Trump threatened tariffs of a hundred percent, and U.S. stocks fell.
+SEE: Stock chart drops; Trump photo card; tag `100% TARIFF THREAT`.
+PROP: stock-chart [built], card:photo [built], tag [built]
+TIMING: Trump@255.6 threatened@255.9 tariffs@256.2 stocks@258.4
+SOUND: slam
+SRC: Widely reported (S&P 500 about -2.7%, Oct 10, 2025)
+
+### L48 · 259.8 s
+> Beijing said the scope was limited and promised to speed up licences.
+SEE: A Chinese statement card: `LIMITED SCOPE` and `FASTER LICENCES` tags.
+PROP: document [built], licence-form [CUSTOM ep004.licence-form]
+TIMING: Beijing@259.8 limited@261.2 licences@263.0
 SOUND: paper
+SRC: MOFCOM statement (Oct 2025)
 
-### L62 · 269.3 s
-> That could reach an electric car built in Germany.
-SEE: Zoom on the car: a German flag tag; an electric car body over the motor with the Chinese-licence form clipped to it; tag COULD.
-PROP: ev-motor [CUSTOM ep004.ev-motor], flag [built], tag [built]
-TIMING: electric@271.0 germany@272.7   (estimate)
-SOUND: paper
-SRC: Law-firm reading of the 0.1% rule
-
-### L63 · 273.6 s
-> The next day, Trump threatened a hundred percent tariffs. Stocks fell.
-SEE: Real photo card of Trump slides in with a TARIFFS 100% threat tag; next to it a stock chart line drops sharply on 'Stocks fell' (OCT 10, 2025).
-PROP: card:photo:donald-trump [built], tag [built], stock-chart [built]
-TIMING: trump@274.8 hundred@276.1 tariffs@276.9 stocks@277.3   (estimate)
-SOUND: slam, tick
-SRC: Widely reported, Oct 10, 2025
-
-### L64 · 278.7 s
-> Beijing said the scope was limited, and promised to make licences easier.
-SEE: China flag side: a statement sheet slides in, a highlighter runs over LIMITED and FACILITATE LICENSING.
-PROP: document [built], flag [built], licence-form [CUSTOM ep004.licence-form]
-TIMING: beijing@278.7 limited@280.7 licences@282.8   (estimate)
-SOUND: paper
-SRC: MOFCOM statement, Oct 2025; China Daily
-
-### L65 · 284.2 s
+### L49 · 263.9 s
 > Washington called it economic coercion against every country.
-SEE: US flag side: a second statement sheet, the highlighter runs over ECONOMIC COERCION.
-PROP: document [built], flag [built]
-TIMING: washington@284.2 coercion@285.8   (estimate)
+SEE: A U.S. statement card: `COERCION` tag; the two cards face each other.
+PROP: document [built], split-compare [built]
+TIMING: Washington@263.9 coercion@265.5
 SOUND: paper
-SRC: Bessent/Greer Treasury remarks, Oct 15, 2025
+SRC: Treasury remarks, Oct 15, 2025 (paraphrase)
 
-### L66 · 288.0 s
-> Then came Busan.
-SEE: Map zooms to Busan, South Korea; pin drops.
-PROP: map [built]
-TIMING: busan@288.8   (estimate)
+### L50 · 268.0 s
+> Twenty-one days later, in Busan, they made a deal.
+SEE: Map pin Busan; two hands meet; calendar `OCT 30, 2025`.
+PROP: map [built], clock-calendar [built]
+TIMING: Twenty-one@268.0 Busan@269.2 deal@270.4
+SOUND: paper
+SRC: White House fact sheet; Al Jazeera
+
+### L51 · 271.4 s
+> China paused the October rules for a year, and Washington paused one of its own.
+SEE: The big licence form shrinks behind a `PAUSED` tag; a U.S. rule card also gets `PAUSED`.
+PROP: tag [built], stamp [built]
+TIMING: China@271.4 October@272.2 rules@272.5 Washington@273.8
+SOUND: stamp
+SRC: White House fact sheet
+
+### L52 · 276.4 s
+> In November 2026, Beijing pushed that pause to January tenth. That's the date now on the calendar.
+SEE: Calendar flips to `JAN 10, 2027`, circled in crimson.
+PROP: clock-calendar [built], tag [built]
+TIMING: November@276.7 Beijing@277.5 January@279.4 tenth@279.7 calendar@282.4
+SOUND: tick
+SRC: S&P Global, Nov 9, 2026
+
+## Chapter: 04 / WHO GETS SQUEEZED  (mood: navy)
+
+### L53 · 283.7 s
+> But a licence system has another power. It can choose who gets squeezed.
+SEE: One licence form splits into several, each pointing to a different flag.
+PROP: licence-form [CUSTOM ep004.licence-form], flag [built]
+TIMING: licence@284.4 squeezed@287.8
 SOUND: whoosh
 
-### L67 · 289.7 s
-> Twenty-one days later, Trump and Xi sat down in Busan, South Korea.
-SEE: Trump and Xi photo cards meet at a table icon under the Busan pin; counter 21 DAYS ticks from OCT 9 to OCT 30.
-PROP: card:photo:donald-trump [built], card:photo:xi-jinping [built], clock-calendar [built], map [built]
-TIMING: twenty-one@289.7 trump@291.0 xi@291.8 busan@293.5   (estimate)
-SOUND: tick, tick
-SRC: White House fact sheet; Al Jazeera (Oct 30, 2025)
-
-### L68 · 295.2 s
-> China agreed to suspend that October rule for one year.
-SEE: The world-wide crimson line from L59 freezes and turns grey; stamp SUSPENDED · 1 YEAR.
-PROP: map [built], stamp [built]
-TIMING: china@295.2 october@297.3 year@299.0   (estimate)
-SOUND: stamp
-SRC: White House fact sheet
-
-### L69 · 299.9 s
-> Washington froze a blacklist rule.
-SEE: A US document labelled AFFILIATES RULE gets the same SUSPENDED stamp.
-PROP: document [built], stamp [built]
-TIMING: washington@299.9 blacklist@301.2   (estimate)
-SOUND: stamp
-SRC: White House fact sheet
-
-### L70 · 302.5 s
-> But the April licences stayed.
-SEE: The April licence form from L51 stays on screen untouched, glowing faintly.
-PROP: licence-form [CUSTOM ep004.licence-form]
-TIMING: april@303.3 licences@303.7   (estimate)
-SRC: Bloomberg Law; Oregon Group
-
-### L71 · 305.1 s
-> The stamp didn't move.
-SEE: The rubber stamp sits on the desk next to the form, idle-bobbing; it doesn't lift.
-PROP: stamp [built], licence-form [CUSTOM ep004.licence-form]
-TIMING: stamp@305.5   (estimate)
-SOUND: tick
-
-### L72 · 307.2 s
-> So did the magnets flow again?
-SEE: On-screen binary question (rule 41): DID THE MAGNETS FLOW AGAIN?  YES / NO, over a magnet with a dashed arrow.
-PROP: text [built], magnet [CUSTOM ep004.magnet], arrow [built]
-TIMING: magnets@308.5 flow@308.9   (estimate)
-SOUND: ping
-
-## Chapter: THE CUSTOMS DATA
-
-### L73 · 310.2 s
-> Chinese customs records show what actually left the docks.
-SEE: Chapter card 4 · THE CUSTOMS DATA. A Chinese port: two cranes load containers onto a ship; a customs clipboard counts each box that leaves the docks.
-PROP: text [built], port-docks [CUSTOM ep004.port-docks]
-TIMING: customs@310.7 left@312.7 docks@313.6   (estimate)
-SOUND: whoosh, tick
-SRC: Chinese customs data (via CSIS)
-
-### L74 · 314.5 s
-> The Washington think tank CSIS went through ten months of them after Busan.
-SEE: A CSIS report cover slides in (redaction reveal: blurred except the title ONE YEAR AFTER BUSAN); a 10-month strip of calendar pages fans out under it.
-PROP: document [built], clock-calendar [built]
-TIMING: washington@314.9 csis@316.2 ten@317.4 busan@319.5   (estimate)
+### L54 · 288.9 s
+> Ten months after Busan, CSIS looked at China's exports of the controlled rare earth goods.
+SEE: A CSIS data panel slides in with a bar chart frame.
+PROP: stat-viz [built], document [built], oxide-jars [CUSTOM ep004.oxide-jars]
+TIMING: Busan@289.9 CSIS@290.2 exports@291.5 rare@292.8
 SOUND: paper
-SRC: CSIS, One Year After Busan
+SRC: CSIS "One Year After Busan"
 
-### L75 · 320.4 s
-> Total exports fell just two and a half percent.
-SEE: Bar chart: TOTAL EXPORTS, before vs after: two nearly equal bars; label -2.5%.
-PROP: chart [built], stat-viz [built]
-TIMING: total@320.4 fell@321.2 two@322.1   (estimate)
+### L55 · 294.4 s
+> Overall, they were down just two and a half percent.
+SEE: Total bar barely shrinks: `-2.5%`.
+PROP: stat-viz [built]
+TIMING: Overall@294.4 two@295.5 half@296.2 percent@296.4
 SOUND: tick
 SRC: CSIS
 
-### L76 · 324.7 s
-> Barely a dip.
-SEE: Hold: the second bar dips a hair; tag BARELY A DIP.
-PROP: chart [built], tag [built]
-TIMING: dip@325.5   (estimate)
-
-### L77 · 326.4 s
-> But shipments to America and Japan, added together, fell fifty-eight percent.
-SEE: Second chart: US + JAPAN COMBINED, 1,188 t → 500 t; the after bar drops hard; counter -58% slams.
-PROP: chart [built], stat-viz [built], flag [built]
-TIMING: shipments@326.8 america@327.7 japan@328.5 fifty-eight@330.2   (estimate)
+### L56 · 297.4 s
+> Shipments to the U.S. and Japan, added together, were down fifty-eight percent.
+SEE: A second bar labelled `US + JAPAN` drops hard to `-58%`.
+PROP: compare [built], container-ship [CUSTOM ep004.container-ship]
+TIMING: Shipments@297.4 Japan@299.3 fifty-eight@301.2
 SOUND: slam
 SRC: CSIS
 
-### L78 · 331.5 s
-> Most reports skipped the next part.
-SEE: The combined bar starts to crack down the middle; a highlighter waits over it.
-PROP: chart [built], letter [built]
-TIMING: reports@331.9 next@333.2   (estimate)
-SOUND: paper
-
-### L79 · 334.5 s
-> Split them. Nearly all of it fell on Japan.
-SEE: Split data comparison (rule 44): the bar splits into a JAPAN bar and a US bar; the whole drop falls on the Japan side.
-PROP: split-compare [built], chart [built], flag [built]
-TIMING: split@334.5 fell@337.0 japan@337.8   (estimate)
+### L57 · 302.7 s
+> Split those two, and nearly all of the drop was Japan.
+SEE: The US+JAPAN bar splits into two: the Japan bar collapses, the U.S. bar stays.
+PROP: compare [built], flag [built], flag [built]
+TIMING: Split@302.7 Japan@305.5 drop@305.0
 SOUND: whoosh
-SRC: CSIS
+SRC: CSIS; our calculation
+HEDGE: ACCORDING TO REPORTS
 
-### L80 · 338.7 s
-> Shipments to Japan fell from about a thousand tonnes to about three hundred twenty-six.
-SEE: Japan panel: 1,015 t → 326 t, bar falls; a ship on the China → Japan route shrinks to a dinghy.
-PROP: split-compare [built], port-docks [CUSTOM ep004.port-docks], arrow [built]
-TIMING: japan@339.6 thousand@341.7 three@343.3   (estimate)
-SOUND: tick, slam
-SRC: CSIS
-
-### L81 · 345.1 s
-> America bought about the same, around a hundred seventy tonnes.
-SEE: US panel: ~173 t → ~174 t, flat bars; source line CSIS DATA · OUR CALCULATION.
-PROP: split-compare [built], stat-viz [built], flag [built]
-TIMING: america@345.1 bought@345.5 seventy@348.4   (estimate)
+### L58 · 306.6 s
+> Japan fell from about a thousand tonnes to about three hundred twenty-six.
+SEE: Japan bar: `1,015 T → 326 T`.
+PROP: compare [built]
+TIMING: Japan@306.6 thousand@308.2 tonnes@308.5 three@309.5
 SOUND: tick
-SRC: CSIS tonnages; US figure derived (combined minus Japan)
+SRC: CSIS tonnages
 
-### L82 · 349.7 s
-> So the controls squeezed Tokyo.
-SEE: Dossier checkpoint (rule 40, ~6:00): tracker card 2 OF 3 · THE TARGET ✓ (5 s); a vice icon closes on the Japan panel.
-PROP: board [built], icon [built], ban-stamp [built]
-TIMING: controls@350.6 tokyo@351.4   (estimate)
-SOUND: stamp
+### L59 · 311.0 s
+> America stayed about flat.
+SEE: U.S. bar: `≈173 T → ≈174 T`; tag `CSIS DATA · OUR CALCULATION`.
+PROP: compare [built], tag [built]
+TIMING: America@311.0 flat@311.9
+SOUND: tick
+SRC: CSIS data; our calculation
 
-### L83 · 352.3 s
-> Why squeeze Tokyo and spare Washington?
-SEE: On-screen question (rule 41): WHY TOKYO, NOT WASHINGTON? over the two panels.
-PROP: text [built], split-compare [built], flag [built]
-TIMING: tokyo@353.2 washington@354.4   (estimate)
-SOUND: ping
-
-### L84 · 355.3 s
-> Look at the timing.
-SEE: A timeline ribbon slides in under the panels: NOV 2025 → JAN 2026.
+### L60 · 313.0 s
+> Why Japan? Look at the timing.
+SEE: A timeline ribbon opens with a pin on `JAN 6, 2026`.
 PROP: timeline [built]
-TIMING: timing@356.6   (estimate)
+TIMING: Japan@313.4 timing@314.9
 SOUND: tick
 
-### L85 · 357.5 s
-> In January 2026, after a row with Tokyo over Taiwan, China banned dual-use exports to Japan's military users.
-SEE: Timeline marker NOV 2025: speech bubble TAIWAN on a Japan flag; marker JAN 6, 2026: a ban stamp lands on a box labelled DUAL-USE → JAPAN MILITARY USERS. Map of Taiwan Strait inset (drawn, not a strait prop).
-PROP: timeline [built], ban-stamp [built], flag [built], map [built]
-TIMING: january@357.9 tokyo@360.4 taiwan@361.2 banned@362.1 military@364.2   (estimate)
-SOUND: paper, stamp
-SRC: Al Jazeera Jan 7, 2026; Caixin; The Standard
+### L61 · 316.0 s
+> On January sixth, 2026, China banned dual-use exports to Japanese military users, after Prime Minister Takaichi's remarks on Taiwan.
+SEE: Sanae Takaichi's real photo card; a licence form stamped `MILITARY END USE · BANNED`; Taiwan pin on the map.
+PROP: card:photo [built], stamp [built], map [built]
+TIMING: January@316.4 China@317.7 banned@318.1 exports@319.0 Japanese@319.9 Takaichi@322.4 Taiwan@323.7
+SOUND: stamp
+SRC: Al Jazeera, Jan 7, 2026; Caixin; Korea Times
 
-### L86 · 365.5 s
-> Japan's dysprosium imports fell eighty-two percent in the first half of the year.
-SEE: Bar for Japan's dysprosium imports H1 2026 falls; counter -82%; small Dy jar empties.
-PROP: chart [built], stat-viz [built], oxide-jars [CUSTOM ep004.oxide-jars], magnet [CUSTOM ep004.magnet]
-TIMING: dysprosium@365.9 fell@366.7 eighty-two@367.2   (estimate)
-SOUND: slam
+### L62 · 324.8 s
+> In the first half of that year, Japan's dysprosium imports fell eighty-two percent.
+SEE: A Dy jar on a Japan flag drains to `-82% (H1 2026)`.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built]
+TIMING: Japan's@327.2 dysprosium@327.6 eighty-two@328.6
+SOUND: tick
 SRC: TrendForce, Aug 17, 2026
 
-### L87 · 371.4 s
-> Tokyo's been here before.
-SEE: The timeline ribbon rewinds fast to the left (no riser: just a paper flick).
-PROP: timeline [built]
-TIMING: before@372.7   (estimate)
-SOUND: paper
-
-### L88 · 373.6 s
-> In 2010, during a fight over islands, Chinese rare earth shipments to Japan reportedly stalled.
-SEE: Ribbon 2010. Map: two fishing-boat icons near small disputed islands; a container ship of rare earths stalls at sea, a WAITING tag on it; tag REPORTEDLY.
-PROP: ribbon [built], map [built], port-docks [CUSTOM ep004.port-docks], tag [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine]
-TIMING: 2010@374.0 islands@376.1 rare@376.9 japan@378.6 reportedly@379.0   (estimate)
+### L63 · 330.2 s
+> Japan had seen this before. In 2010, during an islands dispute, its rare earth shipments reportedly stalled.
+SEE: Timeline jumps back to `2010`; a container ship stalls at a dock; tag `REPORTEDLY`.
+PROP: timeline [built], container-ship [CUSTOM ep004.container-ship], oxide-jars [CUSTOM ep004.oxide-jars]
+TIMING: 2010@332.3 rare@334.5 shipments@335.2 reportedly@335.5
 SOUND: tick
 SRC: CSIS; Kitco
-HEDGE: REPORTEDLY
+HEDGE: ACCORDING TO REPORTS
 
-### L89 · 380.3 s
-> After that, Japan invested in Lynas.
-SEE: A Japan flag arrow points from Tokyo to the Lynas plant in Malaysia; money-flow coins move along it; tag JOGMEC · 2011.
-PROP: money [built], flag [built], arrow [built], tag [built]
-TIMING: japan@381.2 invested@381.6 lynas@382.4   (estimate)
+### L64 · 336.6 s
+> That's why Japan helped fund Lynas.
+SEE: A string from the Japan flag to the Lynas plant in Malaysia.
+PROP: string [built], separation-plant [CUSTOM ep004.separation-plant]
+TIMING: Japan@337.2 Lynas@338.1
+SOUND: marker
+SRC: Lynas; JOGMEC and Sojitz (2011)
+
+### L65 · 339.2 s
+> Beijing says these are normal controls on military use and national security.
+SEE: Statement card: `MILITARY END USE · NATIONAL SECURITY`.
+PROP: document [built], tag [built]
+TIMING: Beijing@339.2 controls@340.7 security@342.5
+SOUND: paper
+SRC: MOFCOM statement
+
+### L66 · 343.3 s
+> Tokyo called the January ban unacceptable.
+SEE: Statement card on the other side: `"UNACCEPTABLE"`.
+PROP: document [built], split-compare [built]
+TIMING: Tokyo@343.3 January@344.5 unacceptable@345.3
+SOUND: paper
+SRC: Al Jazeera; Malay Mail
+
+### L67 · 346.2 s
+> And one trade monitor found that, overall, China kept its side of the Busan deal.
+SEE: A third card: `GLOBAL TRADE ALERT: KEPT ITS WORD (OVERALL)`.
+PROP: document [built], tag [built]
+TIMING: trade@346.8 monitor@347.0 China@348.1 Busan@349.8
 SOUND: tick
-SRC: Lynas; JOGMEC (2011)
-
-### L90 · 383.3 s
-> Beijing says today's rules target military use and protect its national security.
-SEE: Balance: China flag with a statement card MILITARY END USE · NATIONAL SECURITY.
-PROP: document [built], flag [built]
-TIMING: beijing@383.3 military@385.4 security@387.9   (estimate)
-SOUND: paper
-SRC: MOFCOM statement, Jan 2026
-
-### L91 · 388.8 s
-> Tokyo called them unacceptable.
-SEE: Japan flag with a card UNACCEPTABLE.
-PROP: document [built], flag [built]
-TIMING: tokyo@388.8 unacceptable@390.1   (estimate)
-SOUND: stamp
-SRC: Japanese government (Al Jazeera, Malay Mail)
-
-### L92 · 391.0 s
-> A trade monitor, Global Trade Alert, argues China kept its word overall.
-SEE: Global Trade Alert report cover slides in; highlighter over KEPT ITS WORD (overall); the -2.5% total bar returns beside it.
-PROP: document [built], chart [built]
-TIMING: global@392.2 china@393.9 word@395.2   (estimate)
-SOUND: paper
 SRC: Global Trade Alert
 
-### L93 · 396.5 s
-> Both are true.
-SEE: Scales: TOTALS HELD on one pan, TARGETS SQUEEZED on the other; the beam settles level.
-PROP: compare [built], split-compare [built]
-TIMING: true@397.3   (estimate)
+### L68 · 350.9 s
+> So the switch works both ways. It can stay on for some countries and go dim for others.
+SEE: The flags on the board: one dimmed (Japan), others lit; a single switch in the centre.
+PROP: flag [built], flag [built], tag [built]
+TIMING: switch@351.6 countries@355.0
 SOUND: tick
 
-### L94 · 398.2 s
-> Beijing's controls pick their targets.
-SEE: A crosshair draws on over Japan on the map while the US stays clear.
-PROP: icon [built], map [built], ban-stamp [built]
-TIMING: controls@398.7 targets@399.9   (estimate)
-SOUND: ping
+## Chapter: 05 / AMERICA'S DEADLINE  (mood: forest)
 
-### L95 · 400.8 s
-> And from January first, Washington wants its weapons free of Chinese rare earths entirely.
-SEE: The fighter jet returns with a crimson CHINA-FREE BY JAN 1 tag; the Chinese magnet inside flashes red.
-PROP: fighter-jet [CUSTOM ep004.fighter-jet], magnet [CUSTOM ep004.magnet], tag [built], calendar [built]
-TIMING: january@401.7 washington@402.5 weapons@403.8 rare@405.4   (estimate)
+### L69 · 357.6 s
+> Now go back to Washington, and the other date on the calendar.
+SEE: Match cut: the `JAN 10` square slides left to reveal `JAN 1`; the Pentagon draws on behind it.
+PROP: clock-calendar [built], tag [built]
+TIMING: Washington@358.9 calendar@361.0
 SOUND: whoosh
-SRC: DFARS 252.225-7052
 
-## Chapter: AMERICA'S DEADLINE
+### L70 · 362.2 s
+> From January first, defense contractors can't deliver these magnets if the rare earths in them were mined, refined or separated in China.
+SEE: A magnet on a conveyor into the Pentagon hits a gate; three stamps on it: `MINED`, `REFINED`, `SEPARATED` with a crimson China tag.
+PROP: pentagon [CUSTOM ep004.pentagon], magnet [CUSTOM ep004.magnet], stamp [built]
+TIMING: January@362.6 defense@363.3 contractors@363.7 magnets@365.1 rare@366.2 mined@367.9 refined@368.3 China@369.7
+SOUND: stamp
+SRC: DFARS 252.225-7052; Federal Register 2024-11513
 
-### L96 · 407.2 s
-> The rule is in the Pentagon's purchase rules, called DFARS.
-SEE: Chapter card 5 · AMERICA'S DEADLINE. The Pentagon draws on from above, stroke by stroke; a rule page DFARS 252.225-7052 drops onto it.
-PROP: text [built], pentagon [CUSTOM ep004.pentagon], document [built]
-TIMING: pentagon@409.2 dfars@410.9   (estimate)
-SOUND: whoosh, paper
-SRC: acquisition.gov DFARS 252.225-7052
-
-### L97 · 411.8 s
-> On new contracts from January first, defense contractors can't deliver magnets made with material mined or refined in China.
-SEE: The rule page zooms: MINED · REFINED · SEPARATED highlighted; a magnet with a China tag bounces off the Pentagon gate; tag NEW CONTRACTS FROM JAN 1, 2027.
-PROP: pentagon [CUSTOM ep004.pentagon], magnet [CUSTOM ep004.magnet], document [built], tag [built]
-TIMING: contracts@412.7 defense@414.3 magnets@416.0 mined@417.7 china@419.3   (estimate)
-SOUND: slam, paper
-SRC: Federal Register 2024-11513; DFARS 252.225-7052; Pillsbury (7961 deviation)
-
-### L98 · 420.2 s
-> Magnets from Russia, Iran and North Korea are banned too.
-SEE: Three more flags (Russia, Iran, North Korea) slide onto the same rule page with ban stamps.
-PROP: magnet [CUSTOM ep004.magnet], flag [built], ban-stamp [built], document [built]
-TIMING: russia@421.1 iran@421.5 korea@422.8 banned@423.6   (estimate)
-SOUND: stamp, stamp
-SRC: DFARS 252.225-7052
-
-### L99 · 424.9 s
-> Washington set it in 2021.
-SEE: Timeline ribbon: 2021 marker (FY2021 NDAA) with an arrow to JAN 1, 2027.
-PROP: timeline [built], ribbon [built], arrow [built]
-TIMING: washington@424.9 2021@426.6   (estimate)
+### L71 · 370.7 s
+> The same goes for Russia, Iran and North Korea.
+SEE: Three more flags join the gate list.
+PROP: flag [built], flag [built], flag [built]
+TIMING: Russia@371.9 Iran@372.2 Korea@373.1
 SOUND: tick
-SRC: FY2021 NDAA; 10 U.S.C. 4872
+SRC: DFARS 252.225-7052
 
-### L100 · 427.5 s
-> Contractors have reportedly asked the White House for a second delay. None had come by mid-November.
-SEE: A request letter DELAY? flies from a contractor icon to a White House building card; it bounces back; tag REPORTEDLY · NO BLANKET EXTENSION (NOV 18).
-PROP: document [built], card [built], tag [built]
-TIMING: contractors@427.5 white@429.6 delay@431.7 mid-november@433.8   (estimate)
-SOUND: paper, tick
-SRC: Adamas; Rare Earth Exchanges; Meridian
-HEDGE: REPORTEDLY
+### L72 · 374.3 s
+> Congress set that date back in 2021. It hasn't moved.
+SEE: Timeline: `2021 · SET` to `2027 · DUE`; a straight line with no detour.
+PROP: timeline [built], building:capitol [built]
+TIMING: Congress@374.3 2021@376.3
+SOUND: tick
+SRC: FY2021 NDAA, 10 U.S.C. 4872
 
-### L101 · 434.7 s
-> So where do the new magnets come from?
-SEE: The empty magnet outline (dashed, crimson ?) from L7 returns at the Pentagon gate.
-PROP: magnet [CUSTOM ep004.magnet]
-TIMING: magnets@436.8   (estimate)
+### L73 · 378.8 s
+> Defense contractors have reportedly lobbied for another delay. As of mid-November, there was no blanket extension.
+SEE: Defense contractor silhouettes pass a letter to the Pentagon; the reply stamp reads `NO BLANKET EXTENSION · NOV 18`.
+PROP: pentagon [CUSTOM ep004.pentagon], document [built], stamp [built]
+TIMING: Defense@378.8 contractors@379.2 reportedly@380.0 lobbied@380.4 delay@381.5 November@382.7 extension@384.6
+SOUND: stamp
+SRC: Adamas; Rare Earth Exchanges; Meridian (trade press)
+HEDGE: ACCORDING TO REPORTS
+
+### L74 · 386.0 s
+> So what's Washington's plan? It's betting on one company.
+SEE: The board pans to a single company card: `MP MATERIALS`.
+PROP: tag [built], card [built]
+TIMING: Washington@386.8 plan@387.2 company@389.1
+SOUND: tick
+
+### L75 · 390.1 s
+> In July 2025, the Pentagon bought four hundred million dollars of preferred stock in MP Materials.
+SEE: A money stack flows from the Pentagon to MP; tag `$400M · JULY 2025`.
+PROP: pentagon [CUSTOM ep004.pentagon], money-flow [built], tag [built]
+TIMING: July@390.5 Pentagon@391.6 four@392.4 hundred@392.8 million@393.1 MP@395.4
 SOUND: ping
+SRC: MP release; Nasdaq
 
-### L102 · 438.5 s
-> In July 2025, the Pentagon took a four hundred million dollar stake in MP Materials.
-SEE: Pentagon → MP Materials: money-flow arrow carrying $400M; ribbon JULY 2025.
-PROP: pentagon [CUSTOM ep004.pentagon], money [built], ribbon [built]
-TIMING: july@438.9 pentagon@440.2 four@441.4 mp@443.9   (estimate)
-SOUND: tick, slam
-SRC: MP Materials release; Nasdaq; Columbia CGEP
-
-### L103 · 445.2 s
-> MP runs that Mountain Pass mine in California.
-SEE: The Mountain Pass mine from L41 returns with its sign, California pin.
-PROP: rare-earth-mine [CUSTOM ep004.rare-earth-mine], map [built]
-TIMING: mountain@446.5 california@448.2   (estimate)
+### L76 · 396.6 s
+> MP runs the Mountain Pass mine in California.
+SEE: Match cut back to the MINE station: `MOUNTAIN PASS`, now lit up.
+PROP: rare-earth-mine [CUSTOM ep004.rare-earth-mine]
+TIMING: MP@396.6 Mountain@397.4 Pass@397.7 mine@398.0 California@398.5
 SOUND: whoosh
 SRC: MP Materials 10-Q
 
-### L104 · 449.1 s
-> The deal guarantees MP at least a hundred and ten dollars a kilo for its neodymium and praseodymium.
-SEE: A price floor line draws across a chart at $110/kg, under an NdPr jar; a floor plate slams under the line.
-PROP: chart [built], oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built], magnet [CUSTOM ep004.magnet]
-TIMING: hundred@452.0 kilo@454.1 neodymium@455.3   (estimate)
-SOUND: slam
-SRC: MP/DoD agreement (Nasdaq; Columbia CGEP)
-
-### L105 · 457.1 s
-> For ten years.
-SEE: A 10-year ruler stretches along the floor line.
-PROP: timeline [built], chart [built]
-TIMING: ten@457.5   (estimate)
+### L77 · 400.1 s
+> The deal also guarantees MP a floor price for neodymium and praseodymium: a hundred ten dollars a kilo, for ten years.
+SEE: A price gauge with a crimson floor line at `$110/KG · 10 YEARS`.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built]
+TIMING: floor@401.5 neodymium@402.2 praseodymium@402.6 hundred@403.1 ten@403.3
 SOUND: tick
+SRC: MP release; Columbia CGEP
 
-### L106 · 458.8 s
-> One analysis put the Chinese price under sixty at the time.
-SEE: Split comparison: US FLOOR $110 vs CHINA <$60 (one analysis); two bars.
-PROP: split-compare [built], stat-viz [built], tag [built]
-TIMING: analysis@459.2 chinese@460.5 sixty@461.8   (estimate)
+### L78 · 405.6 s
+> That matters because, according to one analysis, the Chinese price was under sixty dollars at the time.
+SEE: Split gauge: `$110 FLOOR` vs `CHINA < $60 (ONE ANALYSIS)`.
+PROP: split-compare [built], stat-viz [built]
+TIMING: matters@406.1 analysis@408.5 Chinese@409.5 price@410.0 sixty@411.5
 SOUND: tick
 SRC: Columbia CGEP
+HEDGE: ACCORDING TO REPORTS
 
-### L107 · 463.9 s
-> MP's big new magnet plant is due to start up in 2028.
-SEE: A magnet plant (10X) sketch draws on in dashed lines; ribbon 2028.
-PROP: magnet [CUSTOM ep004.magnet], ribbon [built]
-TIMING: magnet@465.2 2028@468.5   (estimate)
-SOUND: paper
-SRC: MP Materials (company projection)
-
-### L108 · 469.4 s
-> At full size, it's meant to make about ten thousand tonnes of magnets a year.
-SEE: Counter beside the dashed plant: ~10,000 t/yr; tag AT FULL SIZE.
-PROP: stat-viz [built], magnet [CUSTOM ep004.magnet], tag [built]
-TIMING: ten@472.7 tonnes@473.6 magnets@474.4   (estimate)
+### L79 · 414.6 s
+> In other words, Washington is paying almost double so that it never has to ask Beijing again.
+SEE: The gap between the two gauges fills crimson; tag `THE PRICE OF INDEPENDENCE`.
+PROP: split-compare [built], tag [built]
+TIMING: Washington@415.4 paying@416.0 double@416.5 Beijing@418.7
 SOUND: tick
-SRC: MP Materials projection
+SRC: Analysis from the MP deal terms
 
-### L109 · 476.2 s
-> That's well after January.
-SEE: The calendar from L1 slides in front: JAN 1 ringed; the 2028 ribbon sits far to the right of it.
-PROP: calendar [built], timeline [built]
-TIMING: january@477.4   (estimate)
+### L80 · 420.2 s
+> MP's big new magnet plant is meant to start up in 2028, at about ten thousand tonnes a year.
+SEE: A magnet factory outline with a `2028` scaffold and a counter `≈10,000 T/YR (PLANNED)`.
+PROP: magnet [CUSTOM ep004.magnet], tag [built]
+TIMING: MP@420.2 magnet@421.0 plant@421.3 2028@423.2 ten@424.0 thousand@424.3
+SOUND: tick
+SRC: MP Materials projection (Columbia; Nasdaq)
+HEDGE: CLAIMED
+
+### L81 · 426.0 s
+> That's a year after the Pentagon's deadline.
+SEE: Timeline: `JAN 1, 2027` deadline pin, then `2028` plant pin one notch later.
+PROP: timeline [built], pentagon [CUSTOM ep004.pentagon]
+TIMING: year@426.6 Pentagon@427.4 deadline@427.7
+SOUND: tick
+
+### L82 · 428.8 s
+> And this December, Energy Fuels says its mill in Utah is pausing rare earth processing to run uranium instead.
+SEE: A mill in Utah switches its sign from `RARE EARTHS` to `URANIUM`; tag `DECEMBER (COMPANY RELEASE)`.
+PROP: separation-plant [CUSTOM ep004.separation-plant], oxide-jars [CUSTOM ep004.oxide-jars], tag [built]
+TIMING: December@429.5 Energy@429.8 Fuels@430.1 Utah@431.7 rare@432.7 processing@433.3 uranium@434.3
+SOUND: tick
+SRC: Oilprice.com, Nov 28, 2026 (company release)
+HEDGE: CLAIMED
+
+### L83 · 436.0 s
+> Meanwhile, the metals cost more outside China.
+SEE: A price board lights up beside the separation plant.
+PROP: stat-viz [built]
+TIMING: metals@436.8 cost@437.2 China@438.5
+SOUND: tick
+
+### L84 · 439.7 s
+> Platts priced dysprosium oxide at four thousand one hundred dollars a kilo, delivered in North America, on October thirtieth.
+SEE: Dy oxide jar with a price tag `$4,100/KG · CIF N. AMERICA · OCT 30`.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built]
+TIMING: Platts@439.7 dysprosium@440.4 oxide@440.7 four@441.3 thousand@441.6
+SOUND: ping
+SRC: S&P Global Platts via S&P Global, Nov 9, 2026
+
+### L85 · 446.6 s
+> In Europe, buyers paid about sixteen times the price inside China.
+SEE: Compare bars: `EUROPE` towering over `CHINA`, `≈16x`.
+PROP: compare [built]
+TIMING: Europe@446.9 sixteen@448.3 price@449.4 China@450.1
 SOUND: slam
+SRC: Benchmark Q3 2026 price review
 
-### L110 · 478.3 s
-> In Utah, Energy Fuels runs one of the few American mills that can separate rare earths.
-SEE: Map: Utah pin; a desert mill draws on with a RARE EARTHS line lit; label ENERGY FUELS · WHITE MESA.
-PROP: map [built], uranium-mill [CUSTOM ep004.uranium-mill], separation-plant [CUSTOM ep004.separation-plant]
-TIMING: utah@478.8 energy@479.2 mills@482.5 separate@483.8   (estimate)
-SOUND: whoosh
-SRC: Oilprice.com, Nov 28, 2026
+### L86 · 451.5 s
+> That's the bill for building a second supply chain.
+SEE: The towering bar turns into an invoice slip labelled `SECOND SUPPLY CHAIN`.
+PROP: tag [built], stat-viz [built]
+TIMING: bill@452.0 supply@453.2 chain@453.5
+SOUND: paper
 
-### L111 · 485.5 s
-> This month, it's pausing rare earths to run a million pounds of uranium instead.
-SEE: The RARE EARTHS light switches off; yellow uranium drums roll out; counter 1,000,000 LB U3O8; ribbon DECEMBER.
-PROP: uranium-mill [CUSTOM ep004.uranium-mill], stat-viz [built], rare-earth-mine [CUSTOM ep004.rare-earth-mine]
-TIMING: month@485.9 rare@487.2 million@489.2 uranium@490.5   (estimate)
-SOUND: tick, slam
-SRC: Oilprice.com, Nov 28, 2026
+## Chapter: 06 / NINE DAYS  (mood: plum)
 
-### L112 · 491.8 s
-> Now look at the price tags.
-SEE: The oxide jar shelf returns; paper price tags swing onto each jar.
+### L87 · 455.0 s
+> So here are the nine days.
+SEE: The calendar from chapter 0 returns: `JAN 1` and `JAN 10`, nine squares between them.
+PROP: clock-calendar [built]
+TIMING: nine@456.2 days@456.4
+SOUND: tick
+
+### L88 · 457.3 s
+> First comes Miami, on December fourteenth and fifteenth, where Trump and Xi are both expected.
+SEE: Map pin on Miami; Trump and Xi photo cards; tag `EXPECTED`.
+PROP: map [built], card:photo [built], card:photo [built], tag [built]
+TIMING: Miami@458.0 December@458.8 Trump@460.6 Xi@461.4
+SOUND: tick
+SRC: Wikipedia 2026 G20 Miami summit; SAN
+HEDGE: ACCORDING TO REPORTS
+
+### L89 · 463.9 s
+> There's one hint already. On November twenty-fourth, China extended a separate pause, on gallium, germanium and antimony, to January twenty-seventh.
+SEE: Three oxide jars labelled Ga, Ge, Sb get a `PAUSED · JAN 27` tag.
 PROP: oxide-jars [CUSTOM ep004.oxide-jars], tag [built]
-TIMING: price@493.5   (estimate)
-SOUND: paper
-
-### L113 · 494.8 s
-> On October thirtieth, dysprosium oxide in North America cost about four thousand one hundred dollars a kilo.
-SEE: The Dy oxide jar's tag flips to $4,100/KG · CIF NORTH AMERICA · OCT 30, 2026.
-PROP: oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built], magnet [CUSTOM ep004.magnet]
-TIMING: october@495.2 dysprosium@496.1 oxide@496.5 four@499.0 kilo@501.5   (estimate)
-SOUND: tick, ping
-SRC: S&P Global Platts, Nov 9, 2026
-
-### L114 · 502.4 s
-> Europe has it worse.
-SEE: A second Dy jar with an EU flag slides in next to it.
-PROP: stat-viz [built], flag [built]
-TIMING: europe@502.4   (estimate)
-SOUND: paper
-
-### L115 · 504.6 s
-> Benchmark says buyers in Europe pay about sixteen times the price inside China.
-SEE: Split comparison: EUROPE vs INSIDE CHINA price bars; the Europe bar towers; counter ~16x.
-PROP: split-compare [built], stat-viz [built], flag [built]
-TIMING: benchmark@504.6 europe@506.2 sixteen@507.5 china@509.6   (estimate)
-SOUND: slam
-SRC: Benchmark Minerals Q3 2026 price review
-
-### L116 · 510.5 s
-> That's what China's grip costs everyone else.
-SEE: The gap between the bars fills crimson; tag THE COST OF THE GRIP.
-PROP: split-compare [built], tag [built], flag [built]
-TIMING: china@511.3 costs@512.2   (estimate)
+TIMING: hint@464.8 November@466.2 China@467.1 gallium@470.0 January@472.3
 SOUND: tick
+SRC: CASRAI; Seoul Economic Daily; metalscost
 
-### L117 · 513.9 s
-> If you want the January tenth result the day it lands, subscribe. We'll be covering it.
-SEE: Small end-card style element only (no button animation spam): the calendar with 10 JAN ringed and a bell icon; text WE'LL COVER JAN 10.
-PROP: calendar [built], icon [built], text [built]
-TIMING: january@515.6 subscribe@518.5   (estimate)
-SOUND: ping
-
-## Chapter: THREE ENDINGS
-
-### L118 · 521.1 s
-> So here's the calendar.
-SEE: Chapter card 6 · THREE ENDINGS. The calendar returns full width.
-PROP: text [built], calendar [built]
-TIMING: calendar@522.3   (estimate)
-SOUND: paper
-
-### L119 · 523.2 s
-> January first, the Pentagon rule. January tenth, China's pause runs out.
-SEE: Two rings on the calendar: JAN 1 with a Pentagon icon, JAN 10 with a China flag; the nine squares between.
-PROP: calendar [built], pentagon [CUSTOM ep004.pentagon], flag [built]
-TIMING: january@523.2 pentagon@524.5 tenth@525.7 china@526.2   (estimate)
-SOUND: tick, tick
-SRC: DFARS; MOFCOM
-
-### L120 · 528.3 s
-> And Miami comes first.
-SEE: A third ring appears earlier on the calendar: DEC 14 · MIAMI with the two photo cards.
-PROP: calendar [built], map [built], card:photo:donald-trump [built], card:photo:xi-jinping [built]
-TIMING: miami@528.7   (estimate)
-SOUND: ping
-SRC: G20 Miami
-
-### L121 · 530.5 s
-> Ending one: another delay.
-SEE: Three ending cards deal onto the grid face down; card 1 flips: ANOTHER DELAY.
-PROP: board [built], text [built]
-TIMING: ending@530.5 delay@531.7   (estimate)
-SOUND: paper
-
-### L122 · 532.7 s
-> Beijing just did that with a separate pause. On November twenty-fourth, it stretched its gallium and germanium pause to late January.
-SEE: Precedent: a gallium/germanium pause bar extends from NOV 27 to JAN 27 on a mini timeline; ribbon NOV 24.
-PROP: timeline [built], ribbon [built], stat-viz [built]
-TIMING: beijing@532.7 november@536.4 gallium@538.5 january@541.0   (estimate)
-SOUND: tick, tick
-SRC: CASRAI; Seoul Economic Daily (Nov 24, 2026)
-
-### L123 · 541.9 s
-> That keeps the truce alive, and keeps the stamp in Beijing's hand.
-SEE: The licence stamp stays in a China-flag hand; a TRUCE ribbon stretches between two flags.
-PROP: licence-form [CUSTOM ep004.licence-form], flag [built], ribbon [built]
-TIMING: truce@543.2 stamp@545.2 beijing@546.1   (estimate)
+### L90 · 474.2 s
+> If Beijing extends the rare earth pause too, January tenth comes and goes quietly.
+SEE: The `JAN 10` square fades to grey; the licence form stays folded.
+PROP: clock-calendar [built], oxide-jars [CUSTOM ep004.oxide-jars]
+TIMING: Beijing@474.6 extends@474.9 rare@475.6 January@476.9
 SOUND: tick
+SRC: Scenario
 
-### L124 · 547.4 s
-> Prices outside China could cool a little.
-SEE: Price tags on the oxide jars tick down slightly; tag COULD.
-PROP: stat-viz [built], tag [built]
-TIMING: prices@547.4 china@548.2 cool@549.1   (estimate)
-SOUND: tick
-
-### L125 · 550.8 s
-> Ending two.
-SEE: Card 2 flips: PAUSE LAPSES.
-PROP: board [built], text [built]
-TIMING: ending@550.8   (estimate)
-SOUND: paper
-
-### L126 · 552.2 s
-> The pause lapses.
-SEE: The pause bar on the calendar drains to zero at 10 JAN.
-PROP: calendar [built], stat-viz [built]
-TIMING: pause@552.6   (estimate)
-SOUND: tick
-
-### L127 · 553.9 s
-> The October controls come back, tenth of a percent test and all.
-SEE: The grey world-wide line from L68 turns crimson again; the 0.1% magnifier returns.
-PROP: map [built], stat-viz [built], ban-stamp [built]
-TIMING: october@554.3 controls@554.7 tenth@556.0   (estimate)
-SOUND: slam
-SRC: Jones Day; Mayer Brown
-
-### L128 · 559.4 s
-> Carmakers in Europe and Asia could need Chinese paperwork for parts that were never built in China.
-SEE: Assembly line icons in Europe and Asia each get a Chinese licence form clipped on; tag COULD.
-PROP: licence-form [CUSTOM ep004.licence-form], assembly-line [CUSTOM ep004.assembly-line], map [built], tag [built]
-TIMING: carmakers@559.4 europe@560.2 paperwork@562.7 china@566.1   (estimate)
-SOUND: paper, paper
+### L91 · 479.7 s
+> If it doesn't, the October licence rules come back.
+SEE: The big October licence form unfolds again across the board.
+PROP: licence-form [CUSTOM ep004.licence-form]
+TIMING: October@481.0 rules@481.7
+SOUND: stamp
 SRC: Law-firm reading of the 0.1% rule
 
-### L129 · 567.0 s
+### L92 · 483.6 s
+> Then a car factory in Germany, Japan or the U.S. could need Chinese paperwork for one magnet in one motor.
+SEE: Three car factory icons; a thread from each to a single licence form; one magnet in one motor.
+PROP: car-factory [CUSTOM ep004.car-factory], licence-form [CUSTOM ep004.licence-form], magnet [CUSTOM ep004.magnet], ev-motor [CUSTOM ep004.ev-motor]
+TIMING: car@484.2 factory@484.6 Germany@485.2 paperwork@487.9 magnet@488.9 motor@489.8
+SOUND: marker
+SRC: Scenario from the 0.1% rule ("could")
+
+### L93 · 491.0 s
 > Dysprosium prices would likely jump again.
-SEE: Dy price bar jumps; tag LIKELY.
-PROP: stat-viz [built], oxide-jars [CUSTOM ep004.oxide-jars], magnet [CUSTOM ep004.magnet], tag [built]
-TIMING: dysprosium@567.0 prices@567.4 jump@568.7   (estimate)
-SOUND: slam
-SRC: Analyst expectation (hedged)
+SEE: The Dy price gauge needle swings up; tag `LIKELY (ANALYSTS)`.
+PROP: oxide-jars [CUSTOM ep004.oxide-jars], stat-viz [built]
+TIMING: Dysprosium@491.0 prices@491.3
+SOUND: tick
+SRC: Analyst expectation
+HEDGE: UNCONFIRMED
 
-### L130 · 570.0 s
-> Ending three is quieter.
-SEE: Card 3 flips: THE QUIET ONE.
-PROP: board [built], text [built]
-TIMING: ending@570.0 quieter@571.2   (estimate)
+### L94 · 493.9 s
+> Beijing would say it's doing what Washington already does with chips, using export controls as a normal security tool.
+SEE: Split: Chinese licence form for magnets vs a U.S. export control form for chips.
+PROP: split-compare [built], licence-form [CUSTOM ep004.licence-form]
+TIMING: Beijing@493.9 Washington@495.7 chips@497.0 export@497.6 controls@497.9
 SOUND: paper
+SRC: MOFCOM statements (Oct 2025; June 2026)
 
-### L131 · 572.2 s
-> Nothing changes on paper. The licences keep moving, slower for some countries than for others.
-SEE: Two licence queues: a short fast queue (Europe) and a long slow queue (Japan); forms keep moving.
-PROP: licence-form [CUSTOM ep004.licence-form], flag [built], split-compare [built]
-TIMING: paper@573.4 licences@574.2 slower@575.5   (estimate)
-SOUND: tick, tick
-SRC: CSIS (country split)
+### L95 · 500.9 s
+> And on January first, the Pentagon's rule starts either way.
+SEE: The `JAN 1` square lights crimson no matter what happens to `JAN 10`.
+PROP: pentagon [CUSTOM ep004.pentagon], clock-calendar [built]
+TIMING: January@501.6 Pentagon@502.6 rule@503.0
+SOUND: tick
+SRC: DFARS 252.225-7052
 
-### L132 · 578.9 s
-> The customs reports say that's already happening.
-SEE: The CSIS Japan/US split bars from L79 return small in the corner; tag ALREADY HAPPENING.
-PROP: chart [built], letter [built], tag [built]
-TIMING: customs@579.3 reports@579.7 happening@581.4   (estimate)
-SOUND: ping
-SRC: CSIS
+### L96 · 505.2 s
+> Which brings us back to that car factory in Chicago, and one missing magnet.
+SEE: Match cut back to the opening shot: the car factory line, the empty magnet slot.
+PROP: car-factory [CUSTOM ep004.car-factory], magnet [CUSTOM ep004.magnet]
+TIMING: Chicago@507.8 missing@508.7 magnet@509.0
+SOUND: whoosh
 
-### L133 · 582.3 s
-> Beijing calls its export controls a normal security tool, like America's own chip controls.
-SEE: Balance: China flag + statement NORMAL SECURITY TOOL; beside it a chip icon with a US flag and tag US CHIP CONTROLS.
-PROP: document [built], flag [built], chip [built], ban-stamp [built]
-TIMING: beijing@582.3 controls@584.0 chip@587.3   (estimate)
-SOUND: paper
-SRC: MOFCOM statements
-
-### L134 · 588.7 s
-> Washington says that tool is aimed at its allies.
-SEE: US flag + statement AIMED AT ALLIES.
-PROP: document [built], flag [built]
-TIMING: washington@588.7 allies@592.0   (estimate)
-SOUND: paper
-SRC: US officials (Bessent/Greer, Oct 2025)
-
-### L135 · 592.9 s
-> Both have a case.
-SEE: Both statements sit level on a scales icon.
-PROP: compare [built], document [built]
-TIMING: case@594.2   (estimate)
+### L97 · 510.3 s
+> America is building its own magnet supply. The question is whether it's ready before the switch moves again.
+SEE: The magnet slot slowly fills with a U.S.-made magnet, then stops half way; tag `READY?`.
+PROP: magnet [CUSTOM ep004.magnet], tag [built]
+TIMING: America@510.3 supply@513.0 switch@517.1
 SOUND: tick
 
-### L136 · 595.1 s
-> Either way, the magnets America wants to buy without China don't exist at scale yet.
-SEE: The dashed empty magnet outline returns, larger; a US flag next to an empty shelf; tag NOT AT SCALE.
-PROP: magnet [CUSTOM ep004.magnet], flag [built], tag [built]
-TIMING: magnets@596.3 america@596.7 china@598.8 scale@600.5   (estimate)
-SOUND: ping
-
-### L137 · 601.8 s
-> Not by January.
-SEE: The calendar's JAN 1 ring flashes.
-PROP: calendar [built]
-TIMING: january@602.7   (estimate)
-SOUND: tick
-
-### L138 · 603.6 s
-> On January first, the Pentagon finds out how many of those magnets it's really missing.
-SEE: The Pentagon from L96: a counter of empty magnet slots under it counts up and stops on a crimson ?.
-PROP: pentagon [CUSTOM ep004.pentagon], magnet [CUSTOM ep004.magnet], stat-viz [built]
-TIMING: january@604.0 pentagon@605.2 magnets@608.2 missing@609.4   (estimate)
-SOUND: tick, tick
-
-### L139 · 610.3 s
-> Nine days later, Beijing decides how much that matters.
-SEE: Nine squares fill one by one to 10 JAN; the China switch from L3 returns, a hand on it, held still.
-PROP: calendar [built], icon [built], flag [built]
-TIMING: nine@610.3 beijing@611.6 matters@613.7   (estimate)
-SOUND: tick
-
-### L140 · 614.6 s
-> And outside two governments, nobody knows which way that goes.
-SEE: Final frame: both flags across the nine squares, the switch between them in shadow; text NOBODY KNOWS. Soft fade on the grid (no logo sting, no riser).
-PROP: flag [built], calendar [built], text [built]
-TIMING: nobody@616.2 goes@618.3   (estimate)
+### L98 · 519.2 s
+> Nobody can say for sure yet. Nine days in January will tell us.
+SEE: The two calendar squares glow side by side; the board dims.
+PROP: clock-calendar [built], tag [built]
+TIMING: Nobody@519.2 Nine@520.9 January@521.7

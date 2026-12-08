@@ -87,7 +87,7 @@ def with_soundbites(a, ep_path, chapters, wavs, marks, sb_json):
         pieces, prev, shift = [], 0, 0.0
         for m in [m for m in marks if g0 <= m['after'] < g0 + len(txt)]:
             k, r = m['after'] - g0, rows[m['id']]
-            cut = part[k]['speechEnd'] + min(0.35, (part[k + 1]['start'] - part[k]['speechEnd']) / 2) if k + 1 < len(part) else dur
+            cut = part[k]['speechEnd'] + min(0.35, (part[k + 1]['start'] - part[k]['speechEnd']) / 2) - shift if k + 1 < len(part) else dur   # `part` rows after an earlier soundbite are already shifted: cut is in the ORIGINAL chapter audio
             c = int(round(cut * SR))
             mp4, sbwav = SB.out_paths(a.ep, m['id'])
             if sbwav.exists(): clip = pcm(sbwav, f'loudnorm=I={voice_i:.1f}:TP=-2:LRA=7')[: int(r['dur'] * SR)]

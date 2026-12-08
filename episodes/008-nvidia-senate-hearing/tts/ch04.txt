@@ -1,0 +1,11 @@
+Now consider the business at the center of the controversy. Megaspeed. The company was connected to Alice Huang, and its dealings with NVIDIA attracted scrutiny over the possible diversion of advanced chips. The concern was that technology subject to U.S. export restrictions could reach Chinese customers through intermediary companies and complex distribution networks.
+
+This is not a simple problem. A manufacturer may sell to an authorized customer. That customer may operate through subsidiaries, distributors, cloud providers, and other commercial partners. And once a product moves through several layers of a supply chain, tracing its final destination becomes difficult.
+
+During the hearing, senators pressed Huang on what NVIDIA knew about the possibility of restricted chips being diverted. Huang said he first became aware of government scrutiny involving Megaspeed in 2024. NVIDIA conducted its own investigation. But Huang said the company could not substantiate the claims that Megaspeed was diverting chips to China.
+
+The company eventually placed Megaspeed on its no-sell list in June 2025. That decision matters. Because it shows the commercial relationship had become a compliance concern. But there was another important moment.
+
+Huang acknowledged that computers containing NVIDIA chips were being smuggled. That was a significant shift from earlier public confidence about the company's ability to prevent such diversion. He explained that NVIDIA could control its own sales and strengthen monitoring. But it could not independently control every stage of a complicated global supply chain.
+
+And that raises a much bigger question. If the world's most important AI chipmaker cannot completely control where its technology eventually ends up, how effective can export restrictions really be?

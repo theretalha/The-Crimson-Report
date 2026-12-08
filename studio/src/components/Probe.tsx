@@ -21,7 +21,9 @@ export const Probe: React.FC = () => {
         range.selectNodeContents(el);
         const r = range.getBoundingClientRect();
         if (!r.width) return;
-        if (r.left < -1 || r.right > W + 1 || r.top < -1 || r.bottom > H + 1) out.push(`EDGE "${own.slice(0, 40)}" at ${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`);
+        // text entirely off screen belongs to an infinite-canvas board (the camera is elsewhere): not clipped text (owner, Dec 3, 2026)
+        const fullyOff = r.right < 0 || r.left > W || r.bottom < 0 || r.top > H;
+        if (!fullyOff && (r.left < -1 || r.right > W + 1 || r.top < -1 || r.bottom > H + 1)) out.push(`EDGE "${own.slice(0, 40)}" at ${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`);
         let a: HTMLElement | null = el;
         while (a && a !== document.body) {
           const s = getComputedStyle(a);
@@ -29,7 +31,7 @@ export const Probe: React.FC = () => {
             const ar = a.getBoundingClientRect();
             // display fonts have a content box taller than their letters, so allow up to 0.55em of vertical overshoot
             const tol = 0.55 * (parseFloat(cs.fontSize) || 16);
-            if (r.right > ar.right + 2 || r.left < ar.left - 2 || r.bottom > ar.bottom + tol || r.top < ar.top - tol) {
+            if (!fullyOff && (r.right > ar.right + 2 || r.left < ar.left - 2 || r.bottom > ar.bottom + tol || r.top < ar.top - tol)) {
               out.push(`CLIPPED "${own.slice(0, 40)}" (text ${Math.round(r.width)}x${Math.round(r.height)} in box ${Math.round(ar.width)}x${Math.round(ar.height)})`);
               break;
             }
@@ -62,8 +64,10 @@ export const Probe: React.FC = () => {
         if (w > 6 && h > 6 && (w * h) / Math.min(A.r.width * A.r.height, B.r.width * B.r.height) > 0.2) out.push(`OVERLAP "${A.own.slice(0, 26)}" x "${B.own.slice(0, 26)}"`);
       }
       document.querySelectorAll<SVGTextElement>('svg text').forEach((t) => {
+        // set dressing that a virtual camera crops on purpose (the EP 009 host's office walls): marked data-probe-skip
+        if (t.closest('[data-probe-skip]')) return;
         const r = t.getBoundingClientRect();
-        if (r.width && (r.left < -1 || r.right > W + 1)) out.push(`EDGE svg "${(t.textContent || '').slice(0, 30)}"`);
+        if (r.width && !(r.right < 0 || r.left > W) && (r.left < -1 || r.right > W + 1)) out.push(`EDGE svg "${(t.textContent || '').slice(0, 30)}"`);
       });
       console.log('PROBE_RESULT ' + JSON.stringify({frame: f, issues: out}));
       continueRender(h);

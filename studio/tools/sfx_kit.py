@@ -343,3 +343,14 @@ def make_bed():
             dR += e * _voice(nf, t, ci * 2.3 + i * 1.1 + 0.5, -3 / 64) / 4
     L["dark"] = _circ_reverb(np.stack([dL, dR]), 4.5, 0.7, 22).astype(np.float32)
     return L
+
+
+def chapter_soft(d=1.0):
+    """gentle chapter marker (replaces the loud braam from EP 007 on, owner: the braam is irritating):
+    a short low round thump plus a faint falling air swish. No brass, no reverb tail, no rise."""
+    t = tt(d)
+    thump = np.sin(2 * np.pi * (58 - 18 * np.minimum(1, t / 0.25)) * t) * np.minimum(1, t / 0.012) * np.exp(-7.0 * t)
+    rng = np.random.default_rng(7)
+    air = lp(rng.standard_normal(len(t)), 1800, 2) * np.minimum(1, t / 0.04) * np.exp(-5.0 * t) * 0.25
+    m = norm(fade(norm(thump) * 0.85 + norm(air) * 0.35, 2, 40))
+    return np.stack([m, m])

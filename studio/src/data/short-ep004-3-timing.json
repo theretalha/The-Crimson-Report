@@ -1,0 +1,86 @@
+[
+ {
+  "text": "After the Busan truce, China's rare earth shipments to the U.S. and Japan, added together, fell fifty-eight percent.",
+  "start": 0.0,
+  "speechEnd": 5.68,
+  "next": 8.16,
+  "conf": 0.79
+ },
+ {
+  "text": "So who got hit?",
+  "start": 8.16,
+  "speechEnd": 9.06,
+  "next": 10.08,
+  "conf": 1.0
+ },
+ {
+  "text": "Split them, and it's almost all Japan.",
+  "start": 10.08,
+  "speechEnd": 12.28,
+  "next": 13.18,
+  "conf": 1.0
+ },
+ {
+  "text": "Its shipments dropped from about a thousand tonnes to about three hundred twenty-six.",
+  "start": 13.18,
+  "speechEnd": 16.3,
+  "next": 18.24,
+  "conf": 0.64
+ },
+ {
+  "text": "America stayed about flat.",
+  "start": 18.24,
+  "speechEnd": 19.68,
+  "next": 20.44,
+  "conf": 1.0
+ },
+ {
+  "text": "That split is our own calculation from CSIS data.",
+  "start": 20.44,
+  "speechEnd": 23.48,
+  "next": 24.66,
+  "conf": 1.0
+ },
+ {
+  "text": "The timing follows a row with Tokyo over Taiwan.",
+  "start": 24.66,
+  "speechEnd": 27.44,
+  "next": 28.23,
+  "conf": 1.0
+ },
+ {
+  "text": "Beijing points to military end use.",
+  "start": 28.23,
+  "speechEnd": 30.3,
+  "next": 31.18,
+  "conf": 1.0
+ },
+ {
+  "text": "Tokyo calls it unacceptable.",
+  "start": 31.18,
+  "speechEnd": 32.62,
+  "next": 34.04,
+  "conf": 1.0
+ },
+ {
+  "text": "The lesson?",
+  "start": 34.04,
+  "speechEnd": 34.36,
+  "next": 35.08,
+  "conf": 1.0
+ },
+ {
+  "text": "A supply switch doesn't have to turn everyone off.",
+  "start": 35.08,
+  "speechEnd": 37.92,
+  "next": 38.62,
+  "conf": 1.0
+ },
+ {
+  "text": "It can pick who feels it.",
+  "start": 38.62,
+  "speechEnd": 40.14,
+  "next": 41.63,
+  "conf": 1.0
+ }
+]

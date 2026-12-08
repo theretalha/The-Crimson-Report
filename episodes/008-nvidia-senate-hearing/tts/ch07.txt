@@ -1,0 +1,11 @@
+The hearing was also about the relationship between technology companies and the American government. NVIDIA operates in a world where commercial decisions can have national security consequences. Its customers want access to powerful chips. The United States wants to maintain its technological advantage.
+
+China wants access to advanced computing. And the government must decide which products can be exported, under what conditions, and to whom. Huang has consistently argued that American technology should remain the foundation of global AI infrastructure. His argument is that if American companies lose access to global markets, foreign competitors may gain influence.
+
+But senators raised a different concern. What if selling technology into international markets makes it harder to prevent sensitive computing capabilities from reaching restricted destinations? That is the policy conflict. One side emphasizes commercial leadership and the global reach of American technology.
+
+The other emphasizes control, security, and preventing strategic competitors from acquiring restricted capabilities. The hearing also touched on Huang's relationship with the Trump administration. He was questioned about political access, communications with the president, and the circumstances surrounding his return to NVIDIA's leadership. Huang denied receiving special treatment or making improper arrangements for personal financial benefit.
+
+But the broader issue was clear. When a company becomes central to national economic and security policy, its CEO inevitably becomes a political figure as well. Not because the CEO holds public office. But because decisions made inside that company can affect the balance of technological power between nations.
+
+And that brings us back to the chips. Because the most important question was never simply who Jensen Huang was dating. It was whether America could trust the systems responsible for controlling technology that may shape the next generation of military, economic, and artificial intelligence capabilities.

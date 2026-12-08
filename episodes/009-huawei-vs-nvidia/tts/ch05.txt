@@ -1,0 +1,13 @@
+Here's the catch. <short pause> Every AI chip needs a special kind of memory stacked right beside it. It's called HBM. Without it, the chip waits for data and sits idle. The US blocked exports of that memory to China in December 2024.
+
+China's memory makers? Still catching up. And the shortage is already showing up in prices. Huawei and Cambricon reportedly raised their chip prices as memory costs climbed. According to TrendForce, some of that memory has reportedly been smuggled in, hidden inside server packages.
+
+On December third, Nvidia's own chief told senators that hardware does slip through.
+
+<whispers> How much? Nobody outside the trade can say. One research group, Epoch AI, has tried to measure the gap. It estimates Huawei will make less than four percent of Nvidia's AI computing power this year. <short pause> Four percent. That's the gap these new budgets have to cross.
+
+And memory isn't the only wall. SMIC can't buy the most advanced Dutch chipmaking machines. They're barred from China. So Huawei's chips are made the harder way, with more steps and, reportedly, more chips thrown away. Then there's the software. <short pause>
+
+Nvidia launched CUDA in 2007. That's nearly twenty years of software built around it. In August 2025, DeepSeek reportedly tried training a new model on Huawei chips and fell back to Nvidia. Can Chinese AI even run on Chinese chips? <long pause>
+
+A Huawei-led team says yes. It says it ran the final training stage of a DeepSeek model on more than a thousand Ascend chips. That's the team's own claim. Nobody outside has tested it yet. Even Reuters' sources say China's own supply can't keep pace with what these companies want. So is this switch a win for Washington, or for Huawei?

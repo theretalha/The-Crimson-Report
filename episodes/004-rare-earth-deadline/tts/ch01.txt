@@ -1,37 +1,7 @@
-First, what's being rationed.
+Start with the magnet itself. Inside an electric motor, a magnet spins inside a ring of copper coils. Electricity goes in. Movement comes out. The strongest of those magnets use rare earths, a family of seventeen elements.
 
-Spin a magnet inside copper coils, and you've got an electric motor.
+Here's the catch. Most of these elements aren't rare at all. The hard part is separating them, because the elements behave almost exactly alike in chemistry. Neodymium and praseodymium make the strongest permanent magnets we know how to build. A pinch of dysprosium keeps them working when the motor gets hot.
 
-The best magnets need rare earths. There are seventeen on the periodic table.
+One data review puts about one and a half kilos of these magnets in an average electric car. Wind turbines use these magnets by the tonne. Then there's the number everyone quotes about fighter jets. Four hundred seventeen kilos of rare earths per F-35 fighter jet. <short pause>
 
-Most aren't rare at all. You could mine them on every continent.
-
-The hard part is the refining. Chemically, they're almost twins.
-
-Two of them, neodymium and praseodymium, make the strongest permanent magnets we can build.
-
-Add a pinch of dysprosium, and the magnet survives the heat inside a motor. <short pause>
-
-Without it, a hot motor starts to lose its pull.
-
-That's why they're everywhere.
-
-One data review puts about one and a half kilos of magnet in the average electric car.
-
-Wind turbines use them by the tonne.
-
-And then there's the fighter jet.
-
-You've probably heard an F-35 carries four hundred seventeen kilos of rare earths.
-
-Here's the catch.
-
-That number traces back to one Pentagon report from 2012. <short pause>
-
-The report's never been made public.
-
-Nobody outside can check it.
-
-What anyone can check is who makes the magnets.
-
-That's China.
+Look closer, and that figure traces back to one 2012 Pentagon study that was never released. So the weapons part is real, but nobody outside the Pentagon can say exactly how much is in each jet. <whispers>

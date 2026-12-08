@@ -28,7 +28,7 @@ MAX_TITLE_SHARE = 0.10     # title cards as share of runtime (punchlines only)
 MAX_STATIC_TITLE_S = 3.0   # a title card longer than this is a dry screen
 MAX_FIRST_REVEAL_S = 0.7   # a scene must show its first real picture within this many seconds (no empty starts)
 MAX_SAME_TEMPLATE_RUN = 2  # consecutive scenes of the same template
-CONTINUOUS = {'recipe', 'entities', 'chart'}   # one idea built across several scenes (same place on screen), allowed to repeat
+CONTINUOUS = {'recipe', 'entities', 'chart', 'component'}   # 'component' = hand-built technique scenes (canvas, map, parallax): each is a different picture, so a run of them is not repetition (owner, Dec 3, 2026)
 TEXTISH = {'title', 'cards', 'split', 'stat', 'icon'}     # no real objects / action on screen
 PRIORITY = {'action': 0, 'object': 1, 'document': 2, 'person': 3, 'place': 4, 'money': 5, 'org': 6, 'concept': 7, 'date': 8}
 VISUAL_CATS = {'action', 'object', 'document'}            # these MUST be drawn, never only written
@@ -215,9 +215,27 @@ def custom_quality(cid, c):
     if re.search(r"kind:\s*'riser'", src): miss.append('NO risers allowed')
     return miss
 
+# FLEXIBLE PROPS (owner, Dec 3, 2026): a prop may stay on screen when its evidence words were said in this line OR in the
+# previous CARRY lines of the same chapter (a thing that was just named can keep its picture), and a shot-list entry may give a
+# `WHY:` line to justify a prop the words do not cover (the reason is kept in the file). Applies to R-REUSE only; R-NOCUSTOM
+# (a named physical thing needs its prop) is unchanged. EP 003 has no item list, so it is not affected.
+CARRY = 4
+
+def carry_text(analysis, i):
+    """The narration of line i plus up to CARRY earlier lines of the same chapter."""
+    by = {a['line']: a for a in analysis}
+    cur = by.get(i)
+    if cur is None: return ''
+    out = [cur['text']]
+    for j in range(i - 1, max(-1, i - 1 - CARRY), -1):
+        a = by.get(j)
+        if a is None or a.get('chapter') != cur.get('chapter'): break
+        out.append(a['text'])
+    return ' '.join(out)
+
 def line_text(analysis, cue):
     ln = cue.get('line')
-    base = next((a['text'] for a in analysis if a['line'] == ln), '') if ln is not None and ln >= 0 else ''
+    base = carry_text(analysis, ln) if ln is not None and ln >= 0 else ''
     return f"{base} {cue.get('caption', '')}".strip()
 
 def item_evidence(it, rules):
@@ -230,7 +248,7 @@ def item_evidence(it, rules):
         return f"building:{k}", R['by_kind'].get(k, R['by_kind']['office']), 'generic'
     if it['p'] == 'card':
         if it.get('kind') in ('photo', 'person'):
-            toks = [t for t in re.findall(r"[A-Za-z]{2,}", it.get('name') or '')]   # 2+ letters so short names (XI) count
+            toks = [t for t in re.findall(r"[^\W\d_]{2,}", it.get('name') or '')]   # 2+ letters so short names (XI) and diacritics (Šefčovič) count
             return f"card:{it.get('name')}", ('|'.join(re.escape(t) for t in toks) if toks else None), 'name'
         if it.get('kind') == 'building':
             k = it.get('text') or 'office'
@@ -250,7 +268,7 @@ def check_items(cues, analysis, rules, custom):
         text = line_text(analysis, c)
         for it in items:
             name, ev, role = item_evidence(it, rules)
-            if ev and not ev_match(ev, text):
+            if ev and not c.get('why') and not ev_match(ev, text):   # `why` on a scene (Dec 3, 2026): the owner's flexible-props rule, reason kept in the scene data
                 what = 'custom prop' if role == 'custom' else 'name card' if role == 'name' else 'generic prop'
                 issues.append({'rule': 'R-REUSE', 'at': round(c['start'], 1), 'line': c.get('line'),
                                'msg': f"{what} '{name}' is on screen but the narration never says {ev.split('|')[:5]}. Build a custom prop for what the line really names, or remove it"})
@@ -273,8 +291,10 @@ def check_items(cues, analysis, rules, custom):
         need = sorted({(slug, w.lower()) for b in a['beats'] for slug, w in b.get('custom_needed', [])})
         if not need: continue
         scenes = by_line.get(a['line'], [])
-        if not scenes or not any('items' in c for c in scenes): continue
-        have = [it['custom'] for c in scenes for it in (c.get('items') or []) if it.get('custom')]
+        if not scenes or not any('items' in c for c in scenes) or any(c.get('cleanVideo') for c in scenes): continue
+        # flexible props: a custom prop drawn in the previous CARRY lines of the same chapter also covers this line
+        near = [c for ln in range(a['line'] - CARRY, a['line']) for c in by_line.get(ln, []) if c.get('chapter') == scenes[0].get('chapter')]
+        have = [it['custom'] for c in scenes + near for it in (c.get('items') or []) if it.get('custom')]
         for slug, word in need:
             if not any(ev_match(h['evidence'], word) for h in have) and (slug, a['line']) not in seen:
                 seen.add((slug, a['line']))
@@ -294,7 +314,7 @@ def parse_shotlist(path):
         m = re.match(r'^#{2,4}\s*L(\d+)\b', raw.strip())
         if m: cur = blocks.setdefault(int(m.group(1)), {}); key = None; continue
         if cur is None: continue
-        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT)\s*:\s*(.*)$', raw, re.I)
+        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT|WHY)\s*:\s*(.*)$', raw, re.I)
         if m: key = m.group(1).upper(); cur[key] = m.group(2).strip(); continue
         if key and raw.startswith('  ') and raw.strip(): cur[key] += ' ' + raw.strip()
     return blocks
@@ -303,6 +323,7 @@ PROP_TOKEN = re.compile(r'([A-Za-z0-9._:-]+)\s*\[\s*(built|partial|missing|new|c
 
 def check_shotlist(path, lines, lex, props, rules, custom, planned=None):
     planned = planned or {}
+    lines_a = [{'line': k, 'chapter': l.get('chapter'), 'text': l['text']} for k, l in enumerate(lines)]
     issues = []; blocks = parse_shotlist(path)
     P = props['props']; compose = rules['compose']
     allege = re.compile(rules['allegation_re'], re.I); hedge = re.compile(rules['hedge_re'], re.I); onscreen = re.compile(rules['on_screen_hedge_re'])
@@ -313,6 +334,8 @@ def check_shotlist(path, lines, lex, props, rules, custom, planned=None):
         if not b.get('SEE') or not b.get('PROP'):
             issues.append({'rule': 'R-SHOT-INCOMPLETE', 'line': i, 'msg': 'entry needs SEE: and PROP:'}); continue
         used_custom = []
+        ctx = carry_text(lines_a, i) if lines_a else text
+        why = bool(b.get('WHY'))
         for name, status, cid in PROP_TOKEN.findall(b['PROP']):
             status = status.lower(); base = name.split(':')[0]
             if status in ('custom', 'new'):
@@ -322,7 +345,7 @@ def check_shotlist(path, lines, lex, props, rules, custom, planned=None):
                     issues.append({'rule': 'R-CUSTOM-MISSING', 'line': i, 'msg': f"PROP '{name}' is a custom prop ('{cid}') but it is not coded in src/props/custom/ yet (render stage must build it)"})
                 if known:
                     used_custom.append(cid)
-                    if known['evidence'] and not ev_match(known['evidence'], text):
+                    if known['evidence'] and not why and not ev_match(known['evidence'], ctx):
                         issues.append({'rule': 'R-REUSE', 'line': i, 'msg': f"custom prop {cid} is planned but the line never says {known['evidence'].split('|')[:5]}"})
                 continue
             R = compose.get(base)
@@ -330,7 +353,7 @@ def check_shotlist(path, lines, lex, props, rules, custom, planned=None):
                 ev = R.get('evidence')
                 if base == 'building':
                     k = name.split(':')[1] if ':' in name else 'office'; ev = R_by_kind(rules, k)
-                if ev and not ev_match(ev, text):
+                if ev and not why and not ev_match(ev, ctx):
                     issues.append({'rule': 'R-REUSE', 'line': i, 'msg': f"PROP '{name}' is lazy reuse: the line never says {ev.split('|')[:5]}. Build a custom prop for what it really names"})
             elif not R and base not in P and base not in {'map', 'timeline', 'chart', 'photos', 'headline', 'document', 'tweet', 'newspaper', 'entity-map', 'entities'}:
                 issues.append({'rule': 'R-SHOT-INCOMPLETE', 'line': i, 'msg': f"PROP '{name}' is unknown (not in props.json, reuse-rules.json or templates)"})

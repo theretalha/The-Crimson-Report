@@ -1,0 +1,23 @@
+THE CRIMSON FORECAST - EP 005 - SHORT 1: Not the boss of Veldhoven
+NARRATION ONLY - paste into Google AI Studio (Generate speech), one run for this Short (~25-30 s)
+
+=====================================================================
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+
+Read this like a calm, serious investigative documentary narrator talking to one person.
+Slightly low voice. Do NOT read every line with the same falling tone.
+Vary the pace: slow down and lower your voice on short lines, move a little faster through explanations.
+Lift slightly on questions. Land short punch lines firmly, then let the silence sit.
+Pause briefly at every line break. Obey the tags in angle brackets as pauses
+or soft delivery, and do not read them aloud.
+Stress numbers and dates. Never sound excited, gossipy or salesy.
+
+=====================================================================
+TEXT (paste in the text box). Save the audio as studio/audio-in/ep005/short1.wav
+
+Washington could hit Europe's top chip company with sanctions in one hundred fifty days.
+Why? <short pause>
+A U.S. bill called the MATCH Act orders Dutch giant ASML to stop servicing China's older chip machines.
+If the Netherlands doesn't match U.S. rules in five months, Commerce acts unilaterally.
+Dutch Trade Minister Sjoerd Sjoerdsma snapped back: America isn't Veldhoven's boss.
+And on November thirtieth, Europe backed him in Brussels. <long pause>
