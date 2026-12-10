@@ -24,7 +24,7 @@ const ENV: ('net' | 'city' | 'dc' | 'capitol' | 'paper')[] = ['net', 'city', 'dc
 const SPECS: Spec[] = [
   // ---- CHAPTER 0: THE WALL ----
   {a: 0, b: 3, component: 'ep010.canvas', board: 1, source: 'IDC via Reuters, Oct 13, 2026 · estimate'},
-  {a: 4, b: 4, items: [C('ascend-chip', 560, 830, "Huawei's", {mode: 'pile', n: 12, s: 0.95, label: "HUAWEI'S CHIPS ARE ARRIVING"}), tag('ARRIVING', 1350, 400, 'arriving'), C('ai-model', 560, 830, 'biggest models', {label: 'THE BIGGEST MODELS', s: 1.0}), C('gpu-card', 1380, 830, 'Nvidia hardware', {mode: 'board', s: 0.95, label: 'STILL BUILT ON NVIDIA'})]},
+  {a: 4, b: 4, items: [C('ascend-chip', 380, 830, "Huawei's", {mode: 'pile', n: 8, s: 0.7, label: 'HUAWEI'}), tag('ARRIVING', 380, 520, 'arriving'), C('ai-model', 900, 830, 'biggest models', {label: 'THE BIGGEST MODELS', s: 0.9}), C('ascend-chip', 1400, 830, 'Nvidia hardware', {mode: 'pile', n: 10, tone: 'nvidia', s: 0.7, label: 'STILL ON NVIDIA'})]},
   {a: 5, b: 5, source: 'South China Morning Post, Oct 2026 · ACCORDING TO REPORTS', items: [C('dev-desk', 520, 830, 'researcher', {label: 'AI RESEARCHER'}), tag('SHANGHAI', 520, 340, 'Shanghai'), tag('SOUTH CHINA MORNING POST', 1360, 420, 'South China'), tag('ACCORDING TO REPORTS', 1360, 540, 'told'), C('cuda-wall', 1400, 830, 'CUDA', {s: 0.6, label: 'CUDA'})]},
   {a: 6, b: 6, items: [C('code-port', 600, 830, 'Moving', {s: 1.0}), C('ascend-chip', 1500, 830, 'Huawei', {s: 0.9, label: 'HUAWEI'}), tag('MOVING IT TO HUAWEI', 1050, 360, 'Moving'), text('+50%', 960, 640, 'fifty', 300, CRIMSON), tag('TIME AND COST', 960, 760, 'time')]},
   {a: 7, b: 7, items: [C('code-port', 760, 830, 'rewrite', {mode: 'misfit', s: 0.8}), qMark(1500, 640, 'Then')]},
@@ -178,7 +178,10 @@ export const build = (): Scene[] => {
       checkWords(sp, caption);
       const beats = t.slice(sp.a, sp.b + 1).map((l, q) => (q === 0 ? 0 : l.start - start));
       const texts = t.slice(sp.a, sp.b + 1).map((l) => l.text);
-      return {template: 'component', component: sp.component, board: sp.board, part: 0, beats, texts, t0abs: start, ...common, source: sp.source, smooth: true} as unknown as Scene;
+      // chip piles in the canvas pop in one by one with a pop sound (same times as Ep010Canvas)
+      const pops = (t0: number, n: number) => Array.from({length: n}, (_, i) => ({t: t0 + (i * 5) / 30, kind: 'pop', db: -20, f: 520 + (i % 6) * 48}));
+      const events = sp.component === 'ep010.canvas' && sp.board === 1 ? [...pops(4 / 30, 10), ...pops(75 / 30, 12), ...pops(beats[2] ?? 13, 12)] : undefined;
+      return {template: 'component', component: sp.component, board: sp.board, part: 0, beats, texts, t0abs: start, ...common, source: sp.source, smooth: true, ...(events ? {events} : {})} as unknown as Scene;
     }
     if (pl.kind === 'host') {
       const ans = pl.specs[1];

@@ -8,7 +8,7 @@ import {Easing, interpolate, spring} from 'remotion';
 export type Ev = {t: number; kind: string; db?: number; f?: number; v?: number; count?: number};
 
 /** Sound kinds the offline mixer (tools/mix_audio.py) can play. NO risers (owner rule, DIRECTOR-NOTES 15). */
-export const SFX_KINDS = ['impact', 'braam', 'whoosh', 'tick', 'ping', 'shutter', 'paper', 'marker', 'stamp', 'slam', 'keys', 'glitch'] as const;
+export const SFX_KINDS = ['impact', 'braam', 'whoosh', 'tick', 'ping', 'shutter', 'paper', 'marker', 'stamp', 'slam', 'keys', 'glitch', 'pop'] as const;
 
 export type CustomCompProps = {
   f: number;        // current frame of the scene

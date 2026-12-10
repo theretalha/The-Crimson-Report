@@ -218,7 +218,7 @@ def custom_quality(cid, c):
     if not re.search(r'drawOn\(|strokeDashoffset', src): miss.append('draw-on strokes (drawOn)')
     if not re.search(r'overshoot\(|spring\(', src): miss.append('overshoot (overshoot/spring)')
     if not re.search(r'groundShadowProps\(|shadow', src, re.I): miss.append('depth (ground shadow / layered fills)')
-    if not re.search(r"kind:\s*'(?:impact|braam|whoosh|tick|ping|shutter|paper|marker|stamp|slam|keys|glitch)'", src): miss.append('sound events (events: [{kind: ...}])')
+    if not re.search(r"kind:\s*'(?:impact|braam|whoosh|tick|ping|shutter|paper|marker|stamp|slam|keys|glitch|pop)'", src): miss.append('sound events (events: [{kind: ...}])')
     if re.search(r"kind:\s*'riser'", src): miss.append('NO risers allowed')
     return miss
 

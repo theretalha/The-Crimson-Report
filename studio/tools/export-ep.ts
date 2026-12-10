@@ -40,7 +40,7 @@ if (!num || !/^\d{3}$/.test(num)) { console.error('usage: npx tsx tools/export-e
     const cue = {
       i, firstReveal: first, start: +t.toFixed(3), dur: +s.seconds.toFixed(3), template: s.template, mood: s.mood, chapter: s.chapter,
       fx: s.fx ?? null, line: s.line, part: s.part, n, glitch: !!s.glitch, cleanVideo: !!s.cleanVideo, caption: s.caption ?? '', source: s.source ?? null, why: (s as any).why ?? null, title: s.title ?? null, items, keyframe, hasCustom,
-      events: s.template === 'recipe' ? R.events(s) : (s.template === 'component' && Array.isArray((s as any).stops)) ? (s as any).stops.flatMap((st: any) => RECIPES.compose.events(st.scene).map((e: any) => ({...e, t: e.t + st.t0}))) : s.template === 'chart' ? chartEvents(s, Math.round(s.seconds * FPS))
+      events: s.template === 'recipe' ? R.events(s) : (s.template === 'component' && Array.isArray((s as any).stops)) ? (s as any).stops.flatMap((st: any) => RECIPES.compose.events(st.scene).map((e: any) => ({...e, t: e.t + st.t0}))) : (s.template === 'component' && Array.isArray((s as any).events)) ? (s as any).events : s.template === 'chart' ? chartEvents(s, Math.round(s.seconds * FPS))
         : s.template === 'stat' ? statEvents(s) : s.template === 'timeline' ? timelineEvents(s) : s.template === 'entities' ? entityEvents(s) : [],
     };
     if (s.template === 'component' && !Array.isArray(s.stops)) delete (cue as any).items;   // technique scenes are hand-built: no compose items to audit

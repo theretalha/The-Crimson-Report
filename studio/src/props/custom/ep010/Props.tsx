@@ -136,25 +136,62 @@ export const gpuCardEvents: Evs = (t, it) => [{t, kind: 'whoosh', db: -22, v: 1}
 
 // ------------------------------------------------------------------ ep010.ascend-chip
 // Wraps the EP 009 chip package and adds modes: pile (a pile that rises), conveyor (belt + buyer queue), slot (BACKUP -> DEFAULT). Others (grid, glow, idle) pass through.
-const MiniChip: React.FC<{x: number; y: number; f: number; a: number; s?: number}> = ({x, y, f, a, s = 1}) => {
-  const k = Math.min(1.1, overshoot(f, a));
+// A flat 2D chip seen from the top: ink-outlined package, bevel line, die with a fine grid, gold pins on all four sides, pin-1 dot, flat offset shadow.
+// tone 'ascend' = crimson package (Huawei), 'nvidia' = slate package with a green die. Drawn around (0,0) = the chip's centre, 104 px package.
+const TONES = {
+  ascend: {body: KC.crimsonDeep, bevel: '#B3262C', die: '#E8D9C2', dieLine: KC.crimson, dot: '#F2EEE6'},
+  nvidia: {body: '#3B4757', bevel: '#5B6B80', die: '#1F6B47', dieLine: '#8FE3B1', dot: '#8FE3B1'},
+} as const;
+type Tone = keyof typeof TONES;
+export const ChipArt: React.FC<{tone?: Tone}> = ({tone = 'ascend'}) => {
+  const c = TONES[tone];
+  const pins = [-36, -18, 0, 18, 36];
   return (
-    <g transform={`translate(${x} ${y}) scale(${s * k})`} opacity={Math.min(1, k)}>
-      <rect x={-34} y={-68} width={68} height={68} fill={KC.crimsonDeep} stroke={INK} strokeWidth={4} />
-      <rect x={-18} y={-52} width={36} height={36} fill="none" stroke={KC.cream} strokeWidth={3} />
+    <g strokeLinejoin="round">
+      <rect x={-52 + 7} y={-52 + 9} width={104} height={104} rx={14} fill={INK} opacity={0.22} />
+      {pins.map((q) => (
+        <g key={q} fill={GOLD} stroke={INK} strokeWidth={2.5}>
+          <rect x={q - 5} y={-66} width={10} height={16} rx={2.5} /><rect x={q - 5} y={50} width={10} height={16} rx={2.5} />
+          <rect x={-66} y={q - 5} width={16} height={10} rx={2.5} /><rect x={50} y={q - 5} width={16} height={10} rx={2.5} />
+        </g>
+      ))}
+      <rect x={-52} y={-52} width={104} height={104} rx={14} fill={c.body} stroke={INK} strokeWidth={4.5} />
+      <rect x={-43} y={-43} width={86} height={86} rx={9} fill="none" stroke={c.bevel} strokeWidth={2.5} />
+      <rect x={-26} y={-26} width={52} height={52} rx={6} fill={c.die} stroke={INK} strokeWidth={3.5} />
+      {[-8, 8].map((q) => <g key={q} stroke={c.dieLine} strokeWidth={2.2} strokeLinecap="round" opacity={0.85}><line x1={-17} y1={q} x2={17} y2={q} /><line x1={q} y1={-17} x2={q} y2={17} /></g>)}
+      <circle cx={-37} cy={-37} r={4.5} fill={c.dot} stroke={INK} strokeWidth={1.8} />
     </g>
   );
 };
+// One chip pops in: it drops a little, overshoots, settles, with a small ring of sparks; paired with a 'pop' sound (pileEvents).
+const MiniChip: React.FC<{x: number; y: number; f: number; a: number; s?: number; tone?: Tone; i?: number}> = ({x, y, f, a, s = 1, tone = 'ascend', i = 0}) => {
+  const k = Math.min(1.14, overshoot(f, a)), u = prog(f, a, 14), burst = prog(f, a, 10);
+  const c = TONES[tone];
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {f >= a && burst < 1 && Array.from({length: 6}).map((_, q) => {
+        const ang = (q / 6) * Math.PI * 2 + 0.3, r0 = 62 * s + burst * 22, r1 = r0 + 14 * (1 - burst);
+        return <line key={q} x1={Math.cos(ang) * r0} y1={-52 * s + Math.sin(ang) * r0} x2={Math.cos(ang) * r1} y2={-52 * s + Math.sin(ang) * r1} stroke={tone === 'ascend' ? KC.crimson : c.dieLine} strokeWidth={4} strokeLinecap="round" opacity={1 - burst} />;
+      })}
+      <g transform={`translate(0 ${-52 * s - (1 - u) * 26 * s}) rotate(${(1 - u) * (i % 2 ? -9 : 9)}) scale(${s * k})`} opacity={Math.min(1, k * 1.4)}>
+        <ChipArt tone={tone} />
+      </g>
+    </g>
+  );
+};
+export const PILE_STEP = 5; // frames between chips
+export const pileEvents = (t: number, n: number): {t: number; kind: string; db: number; f: number}[] =>
+  Array.from({length: n}, (_, i) => ({t: t + (i * PILE_STEP) / 30, kind: 'pop', db: -20, f: 520 + (i % 6) * 48}));
 export const AscendChip: Comp = (p) => {
   const {f, t0, fg, it} = p;
   const mode = it.mode;
   if (mode === 'pile') {
-    const n = it.n ?? 10;
+    const n = it.n ?? 10, tone: Tone = it.tone === 'nvidia' ? 'nvidia' : 'ascend';
     return (
       <g>
-        <ellipse {...groundShadowProps(240, 12)} fill={INK} />
-        {Array.from({length: n}).map((_, i) => <MiniChip key={i} x={-150 + (i % 5) * 76 + (Math.floor(i / 5) % 2) * 38} y={-Math.floor(i / 5) * 56} f={f} a={t0 + i * 3} />)}
-        {it.label && <Plate x={0} y={46} text={it.label} f={f} t0={t0 + 30} size={22} />}
+        <ellipse {...groundShadowProps(640, 12)} fill={INK} />
+        {Array.from({length: n}).map((_, i) => <MiniChip key={i} x={-264 + (i % 5) * 132 + (Math.floor(i / 5) % 2) * 66} y={-Math.floor(i / 5) * 104} f={f} a={t0 + i * PILE_STEP} tone={tone} i={i} />)}
+        {it.label && <Plate x={0} y={46} text={it.label} f={f} t0={t0 + n * PILE_STEP + 6} size={24} />}
       </g>
     );
   }
@@ -164,7 +201,7 @@ export const AscendChip: Comp = (p) => {
       <g>
         <ellipse {...groundShadowProps(420, 10)} fill={INK} />
         <path d="M -380 -8 L 380 -8" stroke={INK} strokeWidth={14} {...drawOn(f, t0, 16)} />
-        {Array.from({length: 6}).map((_, i) => <MiniChip key={i} x={-340 + i * 120 + off} y={-14} f={f} a={t0 + 6} s={0.8} />)}
+        {Array.from({length: 6}).map((_, i) => <MiniChip key={i} x={-340 + i * 120 + off} y={-14} f={f} a={t0 + 6} s={0.7} i={i} />)}
         {Array.from({length: 8}).map((_, i) => (
           <g key={i} transform={`translate(${420 + i * 54} -4)`} opacity={prog(f, t0 + 12 + i * 2, 6)}>
             <circle cy={-86} r={18} fill={fg} stroke={INK} strokeWidth={3} /><rect x={-16} y={-66} width={32} height={62} rx={10} fill={fg} stroke={INK} strokeWidth={3} />
@@ -192,7 +229,7 @@ export const AscendChip: Comp = (p) => {
   }
   return <g><AscendBase {...p} it={{...it, label: undefined}} />{it.label && <Plate x={0} y={it.mode === 'grid' || it.mode === 'pile' ? 46 : 46} text={it.label} f={f} t0={t0 + 26} size={it.mode === 'pile' ? 24 : 22} />}</g>;
 };
-export const ascendChipEvents: Evs = (t, it) => (it.mode === 'pile' ? [{t, kind: 'tick', db: -19, f: 523.3}, {t: t + 0.25, kind: 'tick', db: -19, f: 659.3}, {t: t + 0.5, kind: 'tick', db: -19, f: 784}]
+export const ascendChipEvents: Evs = (t, it) => (it.mode === 'pile' ? pileEvents(t, it.n ?? 10)
   : it.mode === 'conveyor' ? [{t, kind: 'whoosh', db: -23, v: 1}, {t: t + 0.6, kind: 'tick', db: -20, f: 587.3}]
   : it.mode === 'slot' ? [{t, kind: 'tick', db: -19, f: 440}, {t: t + 1.0, kind: 'ping', db: -17, f: 784}]
   : ascendBaseEvents(t, it));

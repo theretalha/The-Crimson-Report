@@ -237,6 +237,7 @@ def main():
         elif kind == "whoosh": x = K.whoosh(p.get("v", 0))
         elif kind == "tick": x = K.tick(p["f"])
         elif kind == "ping": x = K.ping(p["f"])
+        elif kind == "pop": x = K.pop(p.get("f", 620.0))
         elif kind == "shutter": x = K.shutter(p.get("v", 0))
         elif kind == "paper": x = K.paper(p.get("v", 0))
         elif kind == "marker": x = K.marker()

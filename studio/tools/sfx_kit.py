@@ -173,6 +173,17 @@ def tick(freq=880.0):
     return norm(fade(reverb(norm(x), 0.45, 0.35, 8, 7000)))
 
 
+def pop(freq=620.0):
+    """soft bubble pop for a chip appearing: a quick upward pitch chirp, a tiny click, a short room tail"""
+    t = tt(0.17)
+    n = len(t)
+    f = freq * (0.62 + 0.38 * (1 - np.exp(-t * 110)))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(ph) + 0.28 * np.sin(2 * ph)) * decay(n, 34, 0.0006)
+    x += hp(rng(11).standard_normal(n), 2800) * decay(n, 900, 0.0002) * 0.22
+    return norm(fade(reverb(norm(x), 0.35, 0.22, 4, 6500)))
+
+
 def ping(freq=1318.5):
     """sonar ping for map pins"""
     t = tt(1.1)

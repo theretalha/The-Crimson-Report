@@ -111,8 +111,8 @@ export const Ep010Canvas: React.FC<SceneProps> = ({scene}) => {
                 <text x={0} y={-20} textAnchor="middle" fontFamily={KF.display} fontSize={120} fill={PAPER} opacity={ap(0, 14, 10) * 0.9}>CHINA</text>
               </svg>
             </At>
-            <Prop x={-690} y={420} k={0.8}><D id="ep010.ascend-chip" f={f} t0={4} it={{mode: 'pile', n: 10, label: 'HUAWEI ASCEND'}} /></Prop>
-            <Prop x={-100} y={420} k={0.8}><D id="ep010.gpu-card" f={f} t0={14} it={{mode: 'pair', label: 'NVIDIA'}} /></Prop>
+            <Prop x={-700} y={370} k={0.85}><D id="ep010.ascend-chip" f={f} t0={4} it={{mode: 'pile', n: 10, label: 'HUAWEI ASCEND'}} /></Prop>
+            <Prop x={-20} y={370} k={0.85}><D id="ep010.ascend-chip" f={f} t0={75} it={{mode: 'pile', n: 12, tone: 'nvidia', label: 'NVIDIA'}} /></Prop>
             {/* B: the wall with its 2006 -> 2026 ruler */}
             <Prop x={1360} y={420} k={1.15}><D id="ep010.cuda-wall" f={f} t0={140} it={{label: 'CUDA'}} /></Prop>
             {/* C: twenty years old, free to download */}
@@ -122,16 +122,16 @@ export const Ep010Canvas: React.FC<SceneProps> = ({scene}) => {
             </svg>
             {/* D: first half of 2026, Huawei's pile */}
             {near(4760) && <>
-            <Prop x={4560} y={420} k={0.9}><D id="ep010.ascend-chip" f={f} t0={bf(scene, 2)} it={{mode: 'pile', n: 12, label: 'HUAWEI · AI CHIPS IN CHINA'}} /></Prop>
+            <Prop x={4480} y={430} k={0.75}><D id="ep010.ascend-chip" f={f} t0={bf(scene, 2)} it={{mode: 'pile', n: 12, label: 'HUAWEI · AI CHIPS IN CHINA'}} /></Prop>
             <Card x={5060} y={-300} o={ap(2, 14, 8)} w={520}><CardKicker t="IDC · ESTIMATE" /><CardBig t="1ST HALF 2026" size={92} /><CardSmall t="CHINA AI CHIP SHIPMENTS" /></Card>
             </>}
             {/* highlight hits on the narrated reveals (no zoom pulses) */}
-            <Hit f={f} t={18} x={-100} y={300} r={420} />
+            <Hit f={f} t={78} x={-20} y={250} r={420} />
             <Hit f={f} t={158} x={1360} y={300} r={460} />
             <Hit f={f} t={bf(scene, 1) + 80} x={3060} y={-200} r={420} />
             <Hit f={f} t={bf(scene, 1) + 98} x={3060} y={380} r={360} />
             <Hit f={f} t={bf(scene, 2) + 14} x={5060} y={-250} r={420} />
-            <Hit f={f} t={bf(scene, 2) + 66} x={4560} y={300} r={420} />
+            <Hit f={f} t={bf(scene, 2) + 66} x={4480} y={300} r={420} />
             <Hit f={f} t={bf(scene, 2) + 120} x={4760} y={100} r={400} />
             <Hit f={f} t={bf(scene, 3) + 38} x={8160} y={200} r={420} c="#8A96A6" />
             <Hit f={f} t={bf(scene, 3) + 102} x={8160 + 280} y={300} r={400} />
