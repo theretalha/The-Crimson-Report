@@ -45,6 +45,35 @@ const Bar: React.FC<{x: number; w: number; h: number; p: number; color: string; 
   </g>
 );
 
+// A highlight beat (DIRECTOR-NOTES 73): a soft glow and an expanding ring around the thing the narrator just named. ~0.5 s, no camera zoom.
+const Hit: React.FC<{f: number; t: number; x?: number; y?: number; r?: number; c?: string}> = ({f, t, x = 0, y = 0, r = 360, c = KC.crimson}) => {
+  const u = interpolate(f, [t, t + 22], [0, 1], cl);
+  if (f < t || u >= 1) return null;
+  const id = `hit-${Math.round(t)}-${Math.round(x)}-${Math.round(y)}`;
+  return (
+    <svg width={1} height={1} style={{position: 'absolute', left: x, top: y, overflow: 'visible', pointerEvents: 'none'}}>
+      <defs><radialGradient id={id}><stop offset="0" stopColor={c} stopOpacity={0.55 * (1 - u * u)} /><stop offset="0.6" stopColor={c} stopOpacity={0.2 * (1 - u * u)} /><stop offset="1" stopColor={c} stopOpacity={0} /></radialGradient></defs>
+      <circle r={r * (0.8 + 0.4 * u)} fill={`url(#${id})`} />
+      <circle r={r * (0.3 + 0.55 * u)} fill="none" stroke={c} strokeWidth={8 * (1 - u) + 1} opacity={0.75 * (1 - u)} />
+    </svg>
+  );
+};
+const itemFrames = (sc: any): {t: number; x: number; y: number}[] => {
+  const its: any[] = sc?.items ?? [];
+  const sp = sc?.speak ?? (sc?.seconds ?? 0) * 0.9;
+  const cap = String(sc?.caption ?? '').toLowerCase();
+  const out: {t: number; x: number; y: number}[] = [];
+  for (const it of its) {
+    if (typeof it.at !== 'string' || typeof it.x !== 'number') continue;
+    const i = cap.indexOf(it.at.toLowerCase());
+    if (i < 0) continue;
+    const t = Math.round(((i / Math.max(1, cap.length)) * sp + (it.lead ?? 0)) * FPS);
+    if (t < 8) continue; // the first picture of a scene is the cut itself
+    out.push({t, x: it.x, y: it.y});
+  }
+  return out.sort((a, b) => a.t - b.t);
+};
+
 // ------------------------------------------------------------------ 1. INFINITE CANVAS
 export const Ep010Canvas: React.FC<SceneProps> = ({scene}) => {
   const f = useCurrentFrame();
@@ -58,10 +87,8 @@ export const Ep010Canvas: React.FC<SceneProps> = ({scene}) => {
       [0, -340, 1.0], [130, -340, 1.0], [152, 1360, 1.0], [b1 + 52, 1360, 1.1], [b1 + 74, 3060, 1.0], [b2 - 14, 3060, 1.0], [b2 + 8, 4760, 1.0],
       [b2 + 152, 4760, 1.0], [b2 + 174, 6460, 1.0], [b3 - 14, 6460, 1.0], [b3 + 8, 8160, 1.0], [b3 + 150, 8160, 1.0],
     ];
-    // quick punch-ins on emphasis words (a beat every ~3 s): zoom up 0.07 and back over ~16 frames
-    const pulses: [number, number, number][] = [[45, -340, 1.0], [92, -340, 1.0], [185, 1360, 1.0], [225, 1360, 1.0], [b1 + 10, 1360, 1.1], [b1 + 100, 3060, 1.0], [b2 + 44, 4760, 1.0], [b2 + 86, 4760, 1.0], [b2 + 200, 6460, 1.0], [b2 + 240, 6460, 1.0], [b2 + 280, 6460, 1.0], [b2 + 120, 4760, 1.0], [b3 + 34, 8160, 1.0], [b3 + 80, 8160, 1.0], [b3 + 126, 8160, 1.0], [b3 + 172, 8160, 1.0], [b3 + 218, 8160, 1.0], [b3 + 264, 8160, 1.0]].filter((p) => p[0] < scene.seconds * FPS - 24) as [number, number, number][];
+    // no zoom pulses (owner, Dec 10, 2026): the camera only glides between stops; beats come from props drawing on the words
     const all: BoardCameraKeyframe[] = stops.map(([frame, x, zoom]) => ({frame, x, y: 0, zoom}));
-    for (const [fr0, x, z] of pulses) all.push({frame: fr0, x, y: 0, zoom: z}, {frame: fr0 + 5, x, y: 0, zoom: z + 0.14}, {frame: fr0 + 17, x, y: 0, zoom: z});
     keys = all.filter((k, i, arr) => arr.findIndex((o) => o.frame === k.frame) === i).sort((p, q) => p.frame - q.frame);
   }
   else if (board === 2) keys = [
@@ -98,6 +125,17 @@ export const Ep010Canvas: React.FC<SceneProps> = ({scene}) => {
             <Prop x={4560} y={420} k={0.9}><D id="ep010.ascend-chip" f={f} t0={bf(scene, 2)} it={{mode: 'pile', n: 12, label: 'HUAWEI · AI CHIPS IN CHINA'}} /></Prop>
             <Card x={5060} y={-300} o={ap(2, 14, 8)} w={520}><CardKicker t="IDC · ESTIMATE" /><CardBig t="1ST HALF 2026" size={92} /><CardSmall t="CHINA AI CHIP SHIPMENTS" /></Card>
             </>}
+            {/* highlight hits on the narrated reveals (no zoom pulses) */}
+            <Hit f={f} t={18} x={-100} y={300} r={420} />
+            <Hit f={f} t={158} x={1360} y={300} r={460} />
+            <Hit f={f} t={bf(scene, 1) + 80} x={3060} y={-200} r={420} />
+            <Hit f={f} t={bf(scene, 1) + 98} x={3060} y={380} r={360} />
+            <Hit f={f} t={bf(scene, 2) + 14} x={5060} y={-250} r={420} />
+            <Hit f={f} t={bf(scene, 2) + 66} x={4560} y={300} r={420} />
+            <Hit f={f} t={bf(scene, 2) + 120} x={4760} y={100} r={400} />
+            <Hit f={f} t={bf(scene, 3) + 38} x={8160} y={200} r={420} c="#8A96A6" />
+            <Hit f={f} t={bf(scene, 3) + 102} x={8160 + 280} y={300} r={400} />
+            <Hit f={f} t={bf(scene, 3) + 150} x={8160 + 330} y={420} r={380} />
             {/* D2 / E: the bars */}
             {near(6460) && <svg width={1500} height={720} viewBox="-750 -600 1500 720" style={{position: 'absolute', left: 6460 - 750, top: 420 - 600, overflow: 'visible'}}>
               <line x1={-440} y1={0} x2={500} y2={0} stroke={INKC} strokeWidth={6} opacity={0.6} />
@@ -253,15 +291,8 @@ export const Ep010Journey: React.FC<SceneProps> = ({scene}) => {
     const arrive = i === 0 ? 0 : sf(i) + 8;
     const leave = i + 1 < stops.length ? Math.max(arrive + 2, sf(i + 1) - 10) : Math.max(arrive + 2, Math.round(scene.seconds * FPS));
     const style = (i + (scene.line ?? 0)) % 3;
-    const [z0, z1, dx] = style === 0 ? [1.05, 1.13, 0] : style === 1 ? [1.2, 1.08, 0] : [1.08, 1.12, 50];
+    const [z0, z1, dx] = style === 0 ? [1.04, 1.11, 0] : style === 1 ? [1.04, 1.11, -70] : [1.04, 1.11, 70]; // always a slow push-in, never in-and-out
     keys.push({frame: arrive, x: st.x, y: st.y + 100, zoom: z0});
-    // quick punch-ins mid-stop (a beat every ~2-3 s while the camera rests on one picture)
-    const span = leave - arrive;
-    const nP = span > 135 ? 3 : span > 100 ? 2 : span > 66 ? 1 : 0;
-    for (let q = 1; q <= nP; q++) {
-      const pf = Math.round(arrive + (span * q) / (nP + 1)), u = (pf - arrive) / span, zz = z0 + (z1 - z0) * u, xx = st.x + dx * u;
-      keys.push({frame: pf, x: xx, y: st.y + 100, zoom: zz}, {frame: pf + 5, x: xx, y: st.y + 100, zoom: zz + 0.09}, {frame: pf + 17, x: xx, y: st.y + 100, zoom: zz});
-    }
     keys.push({frame: leave, x: st.x + dx, y: st.y + 100, zoom: z1});
   });
   const cam = sampleInfiniteCamera(keys, f);
@@ -275,6 +306,7 @@ export const Ep010Journey: React.FC<SceneProps> = ({scene}) => {
             <React.Fragment key={i}>
               <div style={{position: 'absolute', left: st.x - 960, top: st.y - 540, width: 1920, height: 1080}}>
                 <Sequence from={sf(i)} layout="none"><COMPOSE_COMP scene={st.scene} /></Sequence>
+                {itemFrames(st.scene).slice(0, 5).map((h, k) => <Hit key={k} f={f} t={sf(i) + h.t} x={h.x} y={Math.min(h.y, 800)} r={380} />)}
               </div>
               {nx && (
                 <svg width={1} height={1} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} opacity={interpolate(f, [sf(i + 1) - 14, sf(i + 1) - 2], [0, 0.9], cl)}>
