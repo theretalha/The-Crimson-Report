@@ -1,0 +1,7 @@
+Narrator: In January 2025, DeepSeek released a cheap, powerful model that shook Wall Street. Nvidia lost nearly six hundred billion dollars of market value in one day. <short pause> DeepSeek's next model, R2, was supposed to prove something bigger. That China could build it on Chinese chips. The Financial Times reported that Chinese authorities urged DeepSeek to use Huawei's Ascend chips for training.
+
+Narrator: Huawei sent its own engineers into DeepSeek's office to help. Even so, DeepSeek couldn't finish a single successful training run on Ascend. Not one. The paper's sources described unstable chips, slower links between them, and gaps in Huawei's CANN software. So DeepSeek went back to Nvidia for training. Huawei's chips got the lighter job of running the finished model.
+
+Listener: So the chips were the whole problem?
+
+Narrator: Only part of it. One complaint was Huawei's software, the exact layer CUDA had spent twenty years polishing. That left Huawei with a hard question. <long pause> Could it build its own CUDA in a few years?

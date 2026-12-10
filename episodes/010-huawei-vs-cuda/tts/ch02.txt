@@ -1,0 +1,7 @@
+Narrator: A big AI lab runs its training on thousands of chips at once. Every one obeys CUDA code. That code tells each chip how to split the math and pass results to the chip next to it. Huawei's chips speak a different language. Its toolkit is called CANN. The Shanghai researcher says CUDA code can't run directly on Huawei's chips. It needs extensive rewriting.
+
+Narrator: Even the tools that find slow spots in the code were built for Nvidia first. For a big closed model, the bill grows. One engineer estimated that moving Moonshot AI's Kimi model would take about ten engineers and more than six months. Open models are easier. Engineers can borrow each other's fixes, so a move might take a few weeks.
+
+Listener: So did anyone try a full switch?
+
+Narrator: The most famous AI lab in China did. DeepSeek.

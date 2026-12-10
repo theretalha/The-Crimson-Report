@@ -39,6 +39,7 @@
     "icon":     {"role": "neutral"}
   },
   "allegation_re": "\\b(spy|spies|espionage|affair|bribe\\w*|smuggl\\w*|fraud\\w*|illegal\\w*|laundering|embezzl\\w*|corrupt\\w*|secret deal|accus\\w*|alleg\\w*|crime|criminal|scandal|cover-?up|leak\\w*|sabotag\\w*|assassinat\\w*)\\b",
-  "hedge_re": "\\b(reportedly|according to|alleged(?:ly)?|claims?|claimed|says|said|suspected|unconfirmed|unproven|denies|denied|reports? (?:say|said|claim)|sources?)\\b",
+  "hedge_re": "\\b(reportedly|according to|alleged(?:ly)?|claims?|claimed|says|said|suspect\\w*|believ\\w*|calls?|called|unconfirmed|unproven|denies|denied|reports?|reported|sources?|testif\\w*|under oath|admit\\w*|charged|accus\\w*|told)\\b",
+  "fact_claim_re": "\\b(?:is|was|were|are|been|became)\\s+(?:(?:a|an|the)\\s+)?(?:[a-z]+\\s+){0,2}?(?:spy|spies|traitor|traitors|criminal|criminals|fraudster|mole|smuggler|smugglers|money launderer|agent for (?:china|beijing|the ccp))\\b|\\bspied for\\b",
   "on_screen_hedge_re": "ACCORDING TO REPORTS|UNCONFIRMED|ALLEGED|UNPROVEN|DENIED|CLAIMED"
 }

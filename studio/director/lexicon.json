@@ -406,6 +406,41 @@
    "re": "\\b(died|dead|death|rejects?|retires|hires|enrolls|pays|paid|pledged|handed|stepped (?:down|in)|wrote|told|crushed|piled|filled|waits|climb\\w*|deducts|split|agree\\w*)\\b",
    "prop": "person",
    "see": "the action performed by a drawn figure or object"
+  },
+  {
+   "id": "ep010_code",
+   "cat": "object",
+   "re": "\\b(cuda|cann|tilelang|code|software|toolkits?|librar(?:y|ies)|programs?|profilers?)\\b",
+   "see": "lines of code as bricks on a screen or a wall (ep010.cuda-wall / ep010.code-port)",
+   "prop": "document"
+  },
+  {
+   "id": "ep010_cards",
+   "cat": "object",
+   "re": "\\b(graphics cards?|gaming cards?|consumer cards?|nvidia cards?|home computers?|pixels)\\b",
+   "see": "a gaming graphics card with two fans (ep010.gpu-card)",
+   "prop": "chip"
+  },
+  {
+   "id": "ep010_people",
+   "cat": "person",
+   "re": "\\b(engineers?|developers?|researchers?|programmers?|chemist|physicist|team)\\b",
+   "see": "a person at a laptop with code on screen (ep010.dev-desk)",
+   "prop": "silhouette"
+  },
+  {
+   "id": "ep010_models",
+   "cat": "object",
+   "re": "\\b(models?|alexnet|deepseek|kimi|r2|v5|superpods?|training runs?)\\b",
+   "see": "an AI model drawn as a glowing block of layers, or a training-run monitor (ep010.ai-model / ep010.training-run)",
+   "prop": "chip"
+  },
+  {
+   "id": "ep010_places",
+   "cat": "place",
+   "re": "\\b(toronto|shenzhen|inner mongolia|santa clara|tsinghua)\\b",
+   "see": "map pin",
+   "prop": "map"
   }
  ],
  "date_re": "\\b(?:january|february|march|april|may|june|july|august|september|october|november|december)(?:\\s+\\d{1,2}(?:st|nd|rd|th)?(?!\\d))?(?:,?\\s+(?:19|20)\\d\\d)?\\b|\\b(?:19|20)\\d\\d\\b",

@@ -1,0 +1,13 @@
+Narrator: Huawei's first move was to give its software away. In August 2025, it promised to open up CANN. Any outside developer could read and change the code. CUDA is free to use, but Nvidia keeps its core code private. Then it gave a number. About five thousand two hundred developers now use CANN every month, Huawei says.
+
+Narrator: And for the first time, it says, most of them work outside Huawei.
+
+Listener: Is that a lot of developers?
+
+Narrator: Put it beside Nvidia's own count. Eleven million against five thousand two hundred. <short pause> The two companies count in different ways. Still, one bar is about two thousand times taller. So Huawei is betting on size. Its SuperPoD wires thousands of Ascend chips together so they work like one giant machine, Huawei says.
+
+Narrator: Huawei's rotating chairman, Eric Xu, says that starting next year, a lot of AI training will run on Ascend 950 SuperPoDs. And Huawei moved its next training chip, the Ascend 960, forward to early 2027.
+
+Listener: But can Huawei make enough of them?
+
+Narrator: By Huawei's own account, no. Eric Xu says it can't even meet demand inside China. That leaves the software problem on someone else's desk. China's AI labs.

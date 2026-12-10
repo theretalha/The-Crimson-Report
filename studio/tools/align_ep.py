@@ -24,6 +24,12 @@ import align as A   # reuses the pause-based aligner (its __main__ is not run)
 import soundbites as SB
 spec = importlib.util.spec_from_file_location('director', HERE / 'director.py'); D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
 
+def tag_voices(res, lines):
+    """Two-voice scripts (DIRECTOR-NOTES 72): mark the Listener's lines in the timing file ('voice': 'q'); one-voice scripts are untouched."""
+    if any(ln.get('voice') == 'q' for ln in lines):
+        for r, ln in zip(res, lines): r['voice'] = ln.get('voice', 'n')
+    return res
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ep'); ap.add_argument('--wav-dir')
     a = ap.parse_args()
@@ -48,6 +54,7 @@ def main():
         res += part; offset += dur + GAP
         print(f'  {name}: {len(txt)} lines, {dur:.1f} s  ({wav.name})')
     res[-1]['next'] = round(offset - GAP, 3)
+    tag_voices(res, lines)
     out = STUDIO / 'src' / 'data' / f'ep{a.ep}-timing.json'
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding='utf-8')
     audio = STUDIO / 'public' / 'audio' / f'ep{a.ep}.wav'; audio.parent.mkdir(parents=True, exist_ok=True)
@@ -110,6 +117,7 @@ def with_soundbites(a, ep_path, chapters, wavs, marks, sb_json):
         offset += cdur + GAP; g0 += len(txt)
         print(f'  {name}: {len(txt)} lines, {cdur:.1f} s  ({wav.name})' + (f'  +{shift:.1f} s soundbites' if shift else ''))
     res[-1]['next'] = round(offset - GAP, 3)
+    tag_voices(res, D.load_lines(str(ep_path / 'narration-tts.txt')))
     (STUDIO / 'src' / 'data' / f'ep{a.ep}-timing.json').write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding='utf-8')
     sb_json.write_text(json.dumps(sbs, indent=1, ensure_ascii=False), encoding='utf-8')
     audio = STUDIO / 'public' / 'audio' / f'ep{a.ep}.wav'; audio.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,688 @@
+[
+ {
+  "text": "Huawei now sells almost as many AI chips in China as Nvidia. Yet China still can't break free of Nvidia's software.",
+  "start": 0.0,
+  "speechEnd": 8.186,
+  "next": 8.809,
+  "voice": "n"
+ },
+ {
+  "text": "That software is called CUDA. It's twenty years old, and it's free to download.",
+  "start": 8.809,
+  "speechEnd": 12.508,
+  "next": 13.046,
+  "voice": "n"
+ },
+ {
+  "text": "In the first half of this year, Huawei shipped about five hundred and seventy thousand AI chips in China, IDC estimates.",
+  "start": 13.046,
+  "speechEnd": 22.31,
+  "next": 22.817,
+  "voice": "n"
+ },
+ {
+  "text": "Nvidia shipped about six hundred and eighty thousand. A year earlier, Nvidia's bar was about four times taller.",
+  "start": 22.817,
+  "speechEnd": 28.821,
+  "next": 29.267,
+  "voice": "n"
+ },
+ {
+  "text": "So Huawei's chips are arriving. But China's top AI labs still build their biggest models on Nvidia hardware.",
+  "start": 29.267,
+  "speechEnd": 37.952,
+  "next": 38.537,
+  "voice": "n"
+ },
+ {
+  "text": "One AI researcher in Shanghai told the South China Morning Post why. His team's code runs on CUDA.",
+  "start": 38.537,
+  "speechEnd": 42.646,
+  "next": 42.994,
+  "voice": "n"
+ },
+ {
+  "text": "Moving it to Huawei, he says, would add at least fifty percent to his team's time and cost.",
+  "start": 42.994,
+  "speechEnd": 50.643,
+  "next": 51.171,
+  "voice": "n"
+ },
+ {
+  "text": "Then why not just rewrite the code?",
+  "start": 51.171,
+  "speechEnd": 53.268,
+  "next": 53.774,
+  "voice": "q"
+ },
+ {
+  "text": "Because CUDA isn't one program. It's twenty years of tools that millions of engineers learned by heart.",
+  "start": 53.774,
+  "speechEnd": 58.199,
+  "next": 59.126,
+  "voice": "n"
+ },
+ {
+  "text": "So how did a free download from California become the hardest wall in China's chip war?",
+  "start": 59.126,
+  "speechEnd": 65.605,
+  "next": 66.746,
+  "voice": "n"
+ },
+ {
+  "text": "It starts with a graphics card built for video games.",
+  "start": 66.746,
+  "speechEnd": 70.36,
+  "next": 70.36,
+  "voice": "n"
+ },
+ {
+  "text": "November 2006. Nvidia announces CUDA, a way to program its graphics chips for science.",
+  "start": 70.96,
+  "speechEnd": 77.201,
+  "next": 77.827,
+  "voice": "n"
+ },
+ {
+  "text": "Until then, a graphics card did one job. It drew the pixels in your games.",
+  "start": 77.827,
+  "speechEnd": 81.935,
+  "next": 82.686,
+  "voice": "n"
+ },
+ {
+  "text": "CUDA changed that. A chemist or a physicist could hand that card any math problem.",
+  "start": 82.686,
+  "speechEnd": 88.073,
+  "next": 88.759,
+  "voice": "n"
+ },
+ {
+  "text": "And Nvidia put it on its cheap consumer cards too, so millions of home computers could run it.",
+  "start": 88.759,
+  "speechEnd": 96.552,
+  "next": 97.361,
+  "voice": "n"
+ },
+ {
+  "text": "Wait. Gaming cards?",
+  "start": 97.361,
+  "speechEnd": 98.182,
+  "next": 99.006,
+  "voice": "q"
+ },
+ {
+  "text": "Gaming cards. In 2012, a team in Toronto used two of them to build an image-recognition network called AlexNet.",
+  "start": 99.006,
+  "speechEnd": 104.907,
+  "next": 105.454,
+  "voice": "n"
+ },
+ {
+  "text": "It won a famous image contest by a huge margin.",
+  "start": 105.454,
+  "speechEnd": 108.509,
+  "next": 109.669,
+  "voice": "n"
+ },
+ {
+  "text": "After that win, researchers everywhere bought Nvidia cards. And they all learned CUDA.",
+  "start": 109.669,
+  "speechEnd": 114.838,
+  "next": 116.019,
+  "voice": "n"
+ },
+ {
+  "text": "Today Nvidia says more than eleven million developers build on CUDA, with over a thousand software libraries.",
+  "start": 116.019,
+  "speechEnd": 124.625,
+  "next": 125.742,
+  "voice": "n"
+ },
+ {
+  "text": "That's Nvidia's own count, and it's changed a lot. Still, most AI code you can download assumes CUDA is there.",
+  "start": 125.742,
+  "speechEnd": 132.707,
+  "next": 133.873,
+  "voice": "n"
+ },
+ {
+  "text": "Here's the catch for China. CUDA only runs on Nvidia chips.",
+  "start": 133.873,
+  "speechEnd": 136.268,
+  "next": 137.486,
+  "voice": "n"
+ },
+ {
+  "text": "In 2024, reporters spotted a line in Nvidia's license terms. It bars translating CUDA's output to run on other chips.",
+  "start": 137.486,
+  "speechEnd": 144.772,
+  "next": 145.489,
+  "voice": "n"
+ },
+ {
+  "text": "So a Chinese lab can buy Huawei chips. Its old CUDA code won't simply follow them.",
+  "start": 145.489,
+  "speechEnd": 151.576,
+  "next": 152.479,
+  "voice": "n"
+ },
+ {
+  "text": "How hard can rewriting code really be?",
+  "start": 152.479,
+  "speechEnd": 155.711,
+  "next": 156.267,
+  "voice": "q"
+ },
+ {
+  "text": "Ask the engineers who tried it.",
+  "start": 156.267,
+  "speechEnd": 157.93,
+  "next": 157.93,
+  "voice": "n"
+ },
+ {
+  "text": "A big AI lab runs its training on thousands of chips at once. Every one obeys CUDA code.",
+  "start": 158.53,
+  "speechEnd": 164.534,
+  "next": 164.861,
+  "voice": "n"
+ },
+ {
+  "text": "That code tells each chip how to split the math and pass results to the chip next to it.",
+  "start": 164.861,
+  "speechEnd": 169.472,
+  "next": 170.322,
+  "voice": "n"
+ },
+ {
+  "text": "Huawei's chips speak a different language. Its toolkit is called CANN.",
+  "start": 170.322,
+  "speechEnd": 174.844,
+  "next": 175.683,
+  "voice": "n"
+ },
+ {
+  "text": "The Shanghai researcher says CUDA code can't run directly on Huawei's chips. It needs extensive rewriting.",
+  "start": 175.683,
+  "speechEnd": 181.84,
+  "next": 182.484,
+  "voice": "n"
+ },
+ {
+  "text": "Even the tools that find slow spots in the code were built for Nvidia first.",
+  "start": 182.484,
+  "speechEnd": 186.764,
+  "next": 187.635,
+  "voice": "n"
+ },
+ {
+  "text": "For a big closed model, the bill grows.",
+  "start": 187.635,
+  "speechEnd": 190.217,
+  "next": 190.951,
+  "voice": "n"
+ },
+ {
+  "text": "One engineer estimated that moving Moonshot AI's Kimi model would take about ten engineers and more than six months.",
+  "start": 190.951,
+  "speechEnd": 197.46,
+  "next": 198.29,
+  "voice": "n"
+ },
+ {
+  "text": "Open models are easier. Engineers can borrow each other's fixes, so a move might take a few weeks.",
+  "start": 198.29,
+  "speechEnd": 203.824,
+  "next": 204.661,
+  "voice": "n"
+ },
+ {
+  "text": "So did anyone try a full switch?",
+  "start": 204.661,
+  "speechEnd": 207.837,
+  "next": 208.446,
+  "voice": "q"
+ },
+ {
+  "text": "The most famous AI lab in China did. DeepSeek.",
+  "start": 208.446,
+  "speechEnd": 211.744,
+  "next": 212.1,
+  "voice": "n"
+ },
+ {
+  "text": "In January 2025, DeepSeek released a cheap, powerful model that shook Wall Street.",
+  "start": 212.7,
+  "speechEnd": 218.549,
+  "next": 219.209,
+  "voice": "n"
+ },
+ {
+  "text": "Nvidia lost nearly six hundred billion dollars of market value in one day.",
+  "start": 219.209,
+  "speechEnd": 223.496,
+  "next": 224.433,
+  "voice": "n"
+ },
+ {
+  "text": "DeepSeek's next model, R2, was supposed to prove something bigger. That China could build it on Chinese chips.",
+  "start": 224.433,
+  "speechEnd": 230.942,
+  "next": 232.108,
+  "voice": "n"
+ },
+ {
+  "text": "The Financial Times reported that Chinese authorities urged DeepSeek to use Huawei's Ascend chips for training.",
+  "start": 232.108,
+  "speechEnd": 237.496,
+  "next": 238.26,
+  "voice": "n"
+ },
+ {
+  "text": "Huawei sent its own engineers into DeepSeek's office to help.",
+  "start": 238.26,
+  "speechEnd": 241.133,
+  "next": 241.864,
+  "voice": "n"
+ },
+ {
+  "text": "Even so, DeepSeek couldn't finish a single successful training run on Ascend. Not one.",
+  "start": 241.864,
+  "speechEnd": 247.236,
+  "next": 247.831,
+  "voice": "n"
+ },
+ {
+  "text": "The paper's sources described unstable chips, slower links between them, and gaps in Huawei's CANN software.",
+  "start": 247.831,
+  "speechEnd": 254.307,
+  "next": 254.983,
+  "voice": "n"
+ },
+ {
+  "text": "So DeepSeek went back to Nvidia for training. Huawei's chips got the lighter job of running the finished model.",
+  "start": 254.983,
+  "speechEnd": 260.426,
+  "next": 261.227,
+  "voice": "n"
+ },
+ {
+  "text": "So the chips were the whole problem?",
+  "start": 261.227,
+  "speechEnd": 264.511,
+  "next": 265.302,
+  "voice": "q"
+ },
+ {
+  "text": "Only part of it. One complaint was Huawei's software, the exact layer CUDA had spent twenty years polishing.",
+  "start": 265.302,
+  "speechEnd": 270.964,
+  "next": 272.024,
+  "voice": "n"
+ },
+ {
+  "text": "That left Huawei with a hard question. Could it build its own CUDA in a few years?",
+  "start": 272.024,
+  "speechEnd": 276.75,
+  "next": 276.75,
+  "voice": "n"
+ },
+ {
+  "text": "Huawei's first move was to give its software away.",
+  "start": 277.35,
+  "speechEnd": 280.221,
+  "next": 280.76,
+  "voice": "n"
+ },
+ {
+  "text": "In August 2025, it promised to open up CANN. Any outside developer could read and change the code.",
+  "start": 280.76,
+  "speechEnd": 286.963,
+  "next": 287.656,
+  "voice": "n"
+ },
+ {
+  "text": "CUDA is free to use, but Nvidia keeps its core code private.",
+  "start": 287.656,
+  "speechEnd": 292.797,
+  "next": 293.598,
+  "voice": "n"
+ },
+ {
+  "text": "Then it gave a number. About five thousand two hundred developers now use CANN every month, Huawei says.",
+  "start": 293.598,
+  "speechEnd": 298.041,
+  "next": 298.677,
+  "voice": "n"
+ },
+ {
+  "text": "And for the first time, it says, most of them work outside Huawei.",
+  "start": 298.677,
+  "speechEnd": 303.496,
+  "next": 304.118,
+  "voice": "n"
+ },
+ {
+  "text": "Is that a lot of developers?",
+  "start": 304.118,
+  "speechEnd": 307.764,
+  "next": 308.467,
+  "voice": "q"
+ },
+ {
+  "text": "Put it beside Nvidia's own count. Eleven million against five thousand two hundred.",
+  "start": 308.467,
+  "speechEnd": 311.794,
+  "next": 312.216,
+  "voice": "n"
+ },
+ {
+  "text": "The two companies count in different ways. Still, one bar is about two thousand times taller.",
+  "start": 312.216,
+  "speechEnd": 317.997,
+  "next": 318.794,
+  "voice": "n"
+ },
+ {
+  "text": "So Huawei is betting on size.",
+  "start": 318.794,
+  "speechEnd": 320.881,
+  "next": 321.454,
+  "voice": "n"
+ },
+ {
+  "text": "Its SuperPoD wires thousands of Ascend chips together so they work like one giant machine, Huawei says.",
+  "start": 321.454,
+  "speechEnd": 330.237,
+  "next": 330.65,
+  "voice": "n"
+ },
+ {
+  "text": "Huawei's rotating chairman, Eric Xu, says that starting next year, a lot of AI training will run on Ascend 950 SuperPoDs.",
+  "start": 330.65,
+  "speechEnd": 336.139,
+  "next": 336.577,
+  "voice": "n"
+ },
+ {
+  "text": "And Huawei moved its next training chip, the Ascend 960, forward to early 2027.",
+  "start": 336.577,
+  "speechEnd": 342.737,
+  "next": 343.226,
+  "voice": "n"
+ },
+ {
+  "text": "But can Huawei make enough of them?",
+  "start": 343.226,
+  "speechEnd": 346.561,
+  "next": 346.989,
+  "voice": "q"
+ },
+ {
+  "text": "By Huawei's own account, no. Eric Xu says it can't even meet demand inside China.",
+  "start": 346.989,
+  "speechEnd": 351.53,
+  "next": 352.538,
+  "voice": "n"
+ },
+ {
+  "text": "That leaves the software problem on someone else's desk. China's AI labs.",
+  "start": 352.538,
+  "speechEnd": 357.62,
+  "next": 357.62,
+  "voice": "n"
+ },
+ {
+  "text": "On September thirtieth, DeepSeek did something unusual for an AI lab. It shipped tools for Huawei's chips.",
+  "start": 358.22,
+  "speechEnd": 365.416,
+  "next": 365.857,
+  "voice": "n"
+ },
+ {
+  "text": "The free package copies tools DeepSeek had built for Nvidia. Now they run on Ascend.",
+  "start": 365.857,
+  "speechEnd": 371.406,
+  "next": 372.126,
+  "voice": "n"
+ },
+ {
+  "text": "It adds Ascend support for TileLang, a programming language DeepSeek calls simpler than CUDA.",
+  "start": 372.126,
+  "speechEnd": 378.057,
+  "next": 378.548,
+  "voice": "n"
+ },
+ {
+  "text": "The lab that went back to Nvidia is now writing Huawei's missing software.",
+  "start": 378.548,
+  "speechEnd": 383.615,
+  "next": 384.268,
+  "voice": "n"
+ },
+ {
+  "text": "Then the Shenzhen government announced a bigger result.",
+  "start": 384.268,
+  "speechEnd": 387.691,
+  "next": 388.31,
+  "voice": "n"
+ },
+ {
+  "text": "It says a Huawei-led team finished post-training DeepSeek's newest large model on more than a thousand Ascend chips.",
+  "start": 388.31,
+  "speechEnd": 394.813,
+  "next": 395.419,
+  "voice": "n"
+ },
+ {
+  "text": "Post-training is the polishing stage. It isn't the same as building a model from scratch.",
+  "start": 395.419,
+  "speechEnd": 399.95,
+  "next": 400.794,
+  "voice": "n"
+ },
+ {
+  "text": "Nobody outside the team has checked that result. DeepSeek hasn't commented.",
+  "start": 400.794,
+  "speechEnd": 404.879,
+  "next": 405.83,
+  "voice": "n"
+ },
+ {
+  "text": "So has anyone built a top model from scratch on Huawei?",
+  "start": 405.83,
+  "speechEnd": 410.044,
+  "next": 410.621,
+  "voice": "q"
+ },
+ {
+  "text": "Not publicly. But in November, a Chinese financial paper reported DeepSeek's next plan.",
+  "start": 410.621,
+  "speechEnd": 416.663,
+  "next": 417.467,
+  "voice": "n"
+ },
+ {
+  "text": "It says DeepSeek wants to build its V5 model on Huawei's Ascend 950 chips. From scratch.",
+  "start": 417.467,
+  "speechEnd": 422.99,
+  "next": 423.455,
+  "voice": "n"
+ },
+ {
+  "text": "Some reports put the order at a hundred and sixty thousand chips, in a data center in Inner Mongolia.",
+  "start": 423.455,
+  "speechEnd": 430.317,
+  "next": 431.302,
+  "voice": "n"
+ },
+ {
+  "text": "DeepSeek and Huawei haven't confirmed it. And earlier, Bloomberg reported the opposite plan.",
+  "start": 431.302,
+  "speechEnd": 435.868,
+  "next": 437.056,
+  "voice": "n"
+ },
+ {
+  "text": "If that run works, it would be the first big crack in CUDA's wall inside China.",
+  "start": 437.056,
+  "speechEnd": 441.96,
+  "next": 441.96,
+  "voice": "n"
+ },
+ {
+  "text": "So who's winning? It depends which number you look at.",
+  "start": 442.56,
+  "speechEnd": 445.641,
+  "next": 446.245,
+  "voice": "n"
+ },
+ {
+  "text": "Look at shipments, and Huawei is closing in. Nvidia's China shipments fell forty-four percent in a year, IDC says.",
+  "start": 446.245,
+  "speechEnd": 453.058,
+  "next": 453.562,
+  "voice": "n"
+ },
+ {
+  "text": "Huawei's climbed by well over half. Fast.",
+  "start": 453.562,
+  "speechEnd": 456.494,
+  "next": 457.32,
+  "voice": "n"
+ },
+ {
+  "text": "Huawei goes further. It says Ascend has already passed Nvidia in China. But it gave no figures.",
+  "start": 457.32,
+  "speechEnd": 462.73,
+  "next": 463.472,
+  "voice": "n"
+ },
+ {
+  "text": "Now look at the hardest work: training. The South China Morning Post found top labs still do most of it on Nvidia.",
+  "start": 463.472,
+  "speechEnd": 469.924,
+  "next": 470.384,
+  "voice": "n"
+ },
+ {
+  "text": "Nvidia's CUDA chief, Ian Buck, says AI coding agents are actually speeding up CUDA's spread.",
+  "start": 470.384,
+  "speechEnd": 476.715,
+  "next": 477.688,
+  "voice": "n"
+ },
+ {
+  "text": "Wait. Couldn't an AI write the Huawei code instead?",
+  "start": 477.688,
+  "speechEnd": 481.387,
+  "next": 481.933,
+  "voice": "q"
+ },
+ {
+  "text": "That's the other reading. ByteDance and Tsinghua University built an AI that writes and speeds up chip code by itself.",
+  "start": 481.933,
+  "speechEnd": 489.481,
+  "next": 490.218,
+  "voice": "n"
+ },
+ {
+  "text": "If machines can rewrite code cheaply, twenty years of habits matter less.",
+  "start": 490.218,
+  "speechEnd": 494.073,
+  "next": 495.045,
+  "voice": "n"
+ },
+ {
+  "text": "Meanwhile, Washington's export rules keep Nvidia's most advanced chips out of China.",
+  "start": 495.045,
+  "speechEnd": 499.421,
+  "next": 500.186,
+  "voice": "n"
+ },
+ {
+  "text": "That pushes every Chinese lab toward Huawei, ready or not.",
+  "start": 500.186,
+  "speechEnd": 502.921,
+  "next": 503.942,
+  "voice": "n"
+ },
+ {
+  "text": "Both readings can be true. Today, CUDA keeps China's best labs on Nvidia. Tomorrow, AI tools may wear the wall down.",
+  "start": 503.942,
+  "speechEnd": 512.13,
+  "next": 512.13,
+  "voice": "n"
+ },
+ {
+  "text": "Three things will show which reading wins.",
+  "start": 512.73,
+  "speechEnd": 515.908,
+  "next": 516.534,
+  "voice": "n"
+ },
+ {
+  "text": "First, DeepSeek's V5. A top model built from scratch on Ascend would be the proof Huawei hasn't shown yet.",
+  "start": 516.534,
+  "speechEnd": 522.978,
+  "next": 523.798,
+  "voice": "n"
+ },
+ {
+  "text": "Second, the SuperPoDs. Huawei says big training moves onto them next year. Watch whether they ship on time.",
+  "start": 523.798,
+  "speechEnd": 530.983,
+  "next": 531.769,
+  "voice": "n"
+ },
+ {
+  "text": "Third, the developers. Five thousand two hundred a month is a start. Watch whether that number climbs.",
+  "start": 531.769,
+  "speechEnd": 538.17,
+  "next": 539.394,
+  "voice": "n"
+ },
+ {
+  "text": "And where does that leave Nvidia?",
+  "start": 539.394,
+  "speechEnd": 541.297,
+  "next": 542.102,
+  "voice": "q"
+ },
+ {
+  "text": "Nvidia already plans for zero data-center sales in China. Its bigger risk is different. Chinese engineers learning CANN instead of CUDA.",
+  "start": 542.102,
+  "speechEnd": 552.54,
+  "next": 553.578,
+  "voice": "n"
+ },
+ {
+  "text": "Back to that researcher in Shanghai. Today, moving his code costs him half again in time and money.",
+  "start": 553.578,
+  "speechEnd": 559.302,
+  "next": 560.076,
+  "voice": "n"
+ },
+ {
+  "text": "If that cost falls to almost nothing, Huawei's chips stop being the backup. They become the default.",
+  "start": 560.076,
+  "speechEnd": 565.877,
+  "next": 567.093,
+  "voice": "n"
+ },
+ {
+  "text": "Whether that takes two years or ten, nobody can say for sure.",
+  "start": 567.093,
+  "speechEnd": 570.901,
+  "next": 571.72,
+  "voice": "n"
+ },
+ {
+  "text": "Until then, much of China's best AI still runs on Nvidia's code.",
+  "start": 571.72,
+  "speechEnd": 575.75,
+  "next": 575.75,
+  "voice": "n"
+ }
+]

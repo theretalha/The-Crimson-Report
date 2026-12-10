@@ -1,0 +1,9 @@
+Narrator: On September thirtieth, DeepSeek did something unusual for an AI lab. It shipped tools for Huawei's chips. The free package copies tools DeepSeek had built for Nvidia. Now they run on Ascend. It adds Ascend support for TileLang, a programming language DeepSeek calls simpler than CUDA. The lab that went back to Nvidia is now writing Huawei's missing software.
+
+Narrator: Then the Shenzhen government announced a bigger result. It says a Huawei-led team finished post-training DeepSeek's newest large model on more than a thousand Ascend chips. Post-training is the polishing stage. It isn't the same as building a model from scratch. Nobody outside the team has checked that result. DeepSeek hasn't commented.
+
+Listener: So has anyone built a top model from scratch on Huawei?
+
+Narrator: Not publicly. But in November, a Chinese financial paper reported DeepSeek's next plan. It says DeepSeek wants to build its V5 model on Huawei's Ascend 950 chips. From scratch. Some reports put the order at a hundred and sixty thousand chips, in a data center in Inner Mongolia. DeepSeek and Huawei haven't confirmed it. And earlier, Bloomberg reported the opposite plan. <short pause>
+
+Narrator: If that run works, it would be the first big crack in CUDA's wall inside China.

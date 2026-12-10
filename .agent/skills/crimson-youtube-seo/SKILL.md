@@ -43,7 +43,7 @@ Examples: `Hormuz Tankers Hit Mines: What It Means for Oil Prices` (54) · `Warr
 
 ### Long-form description (order)
 1. **Lines 1-2 (~150 characters):** the search phrase and the stake, as a real sentence. No links, no hashtags here.
-2. **What the video covers:** 2-3 short sentences in the Investigative Cinema voice, with the hedges ("Iran says", "according to reports").
+2. **What the video covers:** 2-3 short sentences in the Investigative Cinema voice, naming who claims each allegation once ("Iran says", "US intelligence believes"); never an allegation as fact (DIRECTOR-NOTES 71).
 3. **Chapters:** `0:00 The claim` first, then one per chapter (at least 3, each at least 10 s), names in sentence case with natural keywords. Times from the final render, never estimates.
 4. **Sources:** outlet, title, date. Primary documents first.
 5. **Attribution note:** one line that claims are attributed and what is not independently verified.

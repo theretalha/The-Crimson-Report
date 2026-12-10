@@ -18,5 +18,19 @@ lo, hi = np.percentile(db[db > -70], 25), np.percentile(db, 98)
 lv = np.clip((db - lo) / max(1e-6, hi - lo), 0, 1)
 lv[db < -50] = 0
 out = [int(round(v * 9)) for v in lv]
+# two voices (DIRECTOR-NOTES 72): the host is the narrator, so his mouth stays shut while the Listener speaks
+import os
+tp = f'src/data/ep{ep}-timing.json'
+if os.path.exists(tp):
+    for r in json.load(open(tp, encoding='utf-8')):
+        if r.get('voice') == 'q':
+            for f in range(int(r['start'] * fps), min(n, int(r['speechEnd'] * fps) + 1)): out[f] = 0
+qout = [0] * n
+if os.path.exists(tp):
+    base = [int(round(v * 9)) for v in lv]
+    for r in json.load(open(tp, encoding='utf-8')):
+        if r.get('voice') == 'q':
+            for f in range(int(r['start'] * fps), min(n, int(r['speechEnd'] * fps) + 1)): qout[f] = base[f]
+    if any(qout): json.dump(qout, open(f'src/data/ep{ep}-mouthq.json', 'w'), separators=(',', ':'))
 json.dump(out, open(f'src/data/ep{ep}-mouth.json', 'w'), separators=(',', ':'))
 print(f'ep{ep}: {n} frames ({n / fps:.1f} s), open {sum(1 for v in out if v > 1) / n:.0%}')

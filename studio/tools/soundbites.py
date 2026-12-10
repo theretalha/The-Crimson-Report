@@ -27,6 +27,8 @@ import os as _os, sys as _sys
 if _os.name == 'nt' and not _sys.flags.utf8_mode and __name__ == '__main__':   # Windows: default encoding is cp1252, our files are UTF-8
     _sys.exit(__import__('subprocess').call([_sys.executable, '-X', 'utf8', *_sys.argv]))
 import json, pathlib, re, shutil, subprocess, sys, tempfile, urllib.parse
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import voices as VOICES
 
 HERE = pathlib.Path(__file__).resolve().parent; STUDIO = HERE.parent; EPISODES = STUDIO.parent / 'episodes'
 MARK = re.compile(r'^\[SOUNDBITE\s+([A-Za-z0-9_-]+)\s*\]$', re.I)
@@ -231,9 +233,13 @@ def tts(n):
         if m: cur = int(m.group(1)); chapters[cur] = []; continue
         if cur is None or not s or MARK.match(s): continue
         chapters[cur].append(s)
+    two = any(VOICES.split(l)[0] == 'q' for ls in chapters.values() for l in ls)   # `Q:` lines -> two-speaker script (DIRECTOR-NOTES 72)
     for k, lines in chapters.items():
-        (out / f'ch{k:02d}.txt').write_text('\n\n'.join(lines) + '\n', encoding='utf-8')
-    print(f'{len(chapters)} chapter files -> {out.relative_to(STUDIO.parent)} (no [SOUNDBITE] lines; paste one per AI Studio run)')
+        body = VOICES.tts_chapter(lines) if two else '\n\n'.join(lines) + '\n'
+        (out / f'ch{k:02d}.txt').write_text(body, encoding='utf-8')
+    if two: (out / 'two-voice-setup.txt').write_text(VOICES.SETUP, encoding='utf-8')
+    print(f'{len(chapters)} chapter files -> {out.relative_to(STUDIO.parent)} (no [SOUNDBITE] lines; paste one per AI Studio run)'
+          + ('; TWO-SPEAKER script: see tts/two-voice-setup.txt' if two else ''))
 
 
 # ---------------------------------------------------------------- selftest

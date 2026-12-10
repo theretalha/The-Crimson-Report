@@ -67,7 +67,7 @@ export const Frame: React.FC<Props> = ({scene, index, startFrame, totalFrames, p
         : <Headline text={scene.title} sub={scene.sub} fg={m.fg} muted={m.muted} v={v} />)}
 
       {/* source line */}
-      {scene.source && (
+      {scene.source && !(scene as any).srcOwn && (
         <div style={{position: 'absolute', left: 64, right: 64, bottom: v ? 450 : 64, fontFamily: FONT_MONO, fontSize: v ? 22 : 18, color: m.muted,
           opacity: interpolate(f, [8, 16], [0, 1], clamp), borderLeft: `4px solid ${C.crimson}`, paddingLeft: 12}}>
           SOURCE · {scene.source}

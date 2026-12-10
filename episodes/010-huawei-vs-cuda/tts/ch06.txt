@@ -1,0 +1,9 @@
+Narrator: So who's winning? It depends which number you look at. Look at shipments, and Huawei is closing in. Nvidia's China shipments fell forty-four percent in a year, IDC says. Huawei's climbed by well over half. Fast. Huawei goes further. It says Ascend has already passed Nvidia in China. But it gave no figures.
+
+Narrator: Now look at the hardest work: training. The South China Morning Post found top labs still do most of it on Nvidia. Nvidia's CUDA chief, Ian Buck, says AI coding agents are actually speeding up CUDA's spread.
+
+Listener: Wait. Couldn't an AI write the Huawei code instead?
+
+Narrator: That's the other reading. ByteDance and Tsinghua University built an AI that writes and speeds up chip code by itself. If machines can rewrite code cheaply, twenty years of habits matter less. Meanwhile, Washington's export rules keep Nvidia's most advanced chips out of China. That pushes every Chinese lab toward Huawei, ready or not.
+
+Narrator: Both readings can be true. Today, CUDA keeps China's best labs on Nvidia. Tomorrow, AI tools may wear the wall down.

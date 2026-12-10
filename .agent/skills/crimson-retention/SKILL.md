@@ -5,7 +5,7 @@ description: |
   so a viewer stays for the whole video. Use for any new episode script (stage 1 of the pipeline in AGENTS.md), any Short
   script, and any request to make narration less dry. Combines the `humanizer` skill with the house style and the channel's
   Audience Retention Rules: opening formula, stakes before statistics, open loops, physical-action-only lines, spoken rhythm,
-  Charon TTS performance, and on-screen hedging.
+  Charon TTS performance, and attribute-once accuracy (DIRECTOR-NOTES 71).
 license: MIT
 ---
 
@@ -25,8 +25,10 @@ The narrator is an intelligent storyteller uncovering a fascinating, consequenti
 - **Final principle:** do not make the narration louder. Make the story more interesting.
 
 ### A. The opening formula
-Physical scene -> unexpected event -> contradiction -> personal or geopolitical stakes -> central investigation.
-- Start on a specific physical scene, a surprising event or a stark contradiction, and tie it at once to a meaningful question or consequence.
+Title promise -> stakes or contrast -> physical scene -> contradiction -> central investigation (DIRECTOR-NOTES 70, Dec 10, 2026).
+- **Sentence 1 delivers what the title and thumbnail promise:** the title's subject and its conflict or number, inside 5 s. EP 009 ("China's three biggest tech companies are reportedly moving billions of dollars away from Nvidia.") kept 52.9% at 0:29; EP 008 (atmosphere first) and EP 003 (a 10 s scene first) lost viewers at 0:28 and 0:10.
+- The physical scene, anecdote or atmosphere comes right AFTER it (sentences 2-4) and ties to a meaningful question or consequence. A concrete contrast or number lands before 0:25.
+- Side stories (personal details, background) wait until the title's question is on the table, or go in the title if they are the real hook. Shorts: frame 0 states the title's claim.
 - No generic introduction, channel greeting or long background. Do not reveal the conclusion; leave a genuine unanswered question.
 - This sits with rule 2 below: the contradiction or the stakes still land inside 5 s (DIRECTOR-NOTES 28/46).
 
@@ -77,7 +79,7 @@ A line that names a new physical thing (tanker, cable, missile battery, wafer) i
 
 ### 2. Open loops (target every 30-45 s, never more than 90 s apart)
 Plant an unanswered mystery or contradiction often enough that there is always one thing the viewer is waiting to learn, and pay each one off later.
-- Cold open: **line 1 is the paradox or the stakes** (inside 5 s, DIRECTOR-NOTES 28), built with the opening formula (A). Not atmosphere, not a date, not background.
+- Cold open: **line 1 is the paradox or the stakes** (inside 5 s, DIRECTOR-NOTES 28), and delivers the title's promise (A, DIRECTOR-NOTES 70). Not atmosphere, not a date, not background.
   Bad: "In May 2025, a car factory in Chicago stopped building the Ford Explorer." (the why arrives 6 s later)
   Good: "One small magnet stopped a Ford factory in Chicago." (the contradiction is the first sentence)
 - Plant loop 1 on line 1 or 2 (`script_lint.py` warns after 8 s, errors after 25 s).
@@ -95,15 +97,27 @@ Plant an unanswered mystery or contradiction often enough that there is always o
 - Tags from `studio/TTS-TAGS.md` instead of dots or punctuation tricks: `<short pause>` after a key number or date, `<long pause>` before a reveal, contradiction or twist, `<whispers>` for "nobody can say for sure". Max about one tag per 2-3 sentences. No laughter, no shouting.
 
 ### 4. Accuracy on the page
-- Every allegation is hedged **in the line** ("reportedly", "according to the New York Times") AND shown on screen with `ACCORDING TO REPORTS` plus the source line. The shot list carries `SRC:` and `HEDGE:` for that line.
-- Allegation words (spy, affair, bribe, smuggled, fraud, secret deal, illegal, accused...) never appear in a line without a hedge.
+- **Attribute once, then tell it straight (DIRECTOR-NOTES 71).** Each allegation (spy, affair, bribe, smuggled, fraud, secret deal ...) is attributed once per chapter, in the line where it first appears, by naming who claims it: "American intelligence believed she was working for Beijing." That line gets the one on-screen tag (`ACCORDING TO REPORTS` / `UNCONFIRMED` + source); the shot list carries `SRC:` and `HEDGE:` there only.
+- After that, tell it with confidence: no "reportedly" on every line, no stacked qualifiers. "For two years, nobody told him." not "Reportedly, for what may have been two years, he was allegedly not told."
+- Hard line: never state an unproven allegation about a real person as fact ("she was a spy"); name the accuser in that same line ("the woman US intelligence calls a spy"). Confirmed facts (testimony, admissions, filings, convictions) are said plainly.
+- Voiced lines for people in the story use their real words only (soundbites, testimony, letters).
 - Balanced: give the other side's view in one line. Verify numbers against a primary source; unverified numbers are listed in `fact-check.md`, never stated as fact.
 - No sexual detail. No invented documents, quotes or photos.
+
+### 5. Two voices (DIRECTOR-NOTES 72)
+- A line starting `Q:` is the second voice, the Listener. It says what the viewer is thinking, in 12 words or fewer: a doubt, a "wait, what?", a "so why not just...?". The very next line is the narrator answering with a NEW fact.
+- About one every 45-90 s, at the places a "why" pivot would go. Never two in a row, never the first line, never across a chapter break.
+- Never a recap prompt ("Q: So what does this mean?" + summary): recaps lose viewers. The answer always moves the story forward.
+- The Listener only asks: no allegation, no number, no fact in a Q line.
+- Good: "Q: Wait. The chips never left Malaysia?" -> "They didn't. Only the work crossed the sea." Bad: "Q: So the US intelligence report says she was a spy?" (allegation in a Q line).
+
+### 6. Visual rhythm in the shot list (DIRECTOR-NOTES 73)
+Write the first minute so it can be cut every 4-6 s: each line names a new thing, place or number the picture can jump to. In the shot list, mark full picture changes with `SEE: CUT: ...` (or `cut@<s>` in TIMING) and give every 2-3 s a beat (`word@time`). After 1:00: a cut every 8-12 s, a beat every 3-5 s, a pattern break every 45-60 s. A new scene with the same layout is not a cut. `HOLD: <reason>` only for a soundbite or a revelation pause.
 
 ## TTS performance (Google AI Studio, voice Charon)
 Paste this in the "Style instructions" box of every long-form chapter and every Short (also in `studio/TTS-TAGS.md`):
 
-> Speak like a warm, grounded investigative documentary storyteller revealing a consequential mystery to an intelligent friend. Maintain a calm, confident, conversational tone with controlled cinematic tension. Never sound like a news anchor or a sensational YouTube narrator. Move slightly faster through chronological explanations; slow down on important revelations, contradictions and short statements. Give slightly more weight to contrast words such as but, however, except, and nobody. Pause briefly before major revelations and let important questions breathe. Sound curious and engaged, never monotonous, robotic, excessively dramatic, or artificially excited.
+> Speak like a warm, grounded investigative documentary storyteller revealing a consequential mystery to an intelligent friend. Maintain a calm, confident, conversational tone with controlled cinematic tension. Never sound like a news anchor or a sensational YouTube narrator. Vary the pace like a real storyteller, never one constant speed: move briskly through setup, background and chronology, then slow down clearly for key numbers, reveals, contradictions and short punch sentences, with a beat of silence before them. Give slightly more weight to contrast words such as but, however, except, and nobody. Pause briefly before major revelations and let important questions breathe. Sound curious and engaged, never monotonous, robotic, excessively dramatic, or artificially excited.
 
 **TTS paste format (owner, Dec 3, 2026):** `narration-tts.txt` stays one line per shot (the shot list and gates need it), but the files the owner pastes into Google AI Studio (`tts/chNN.txt`, plus `narration-paragraphs.txt`) are short paragraphs of 3-5 sentences, broken at a beat, a question or a pause tag. Google AI Studio pauses at every line break, so one-line-per-sentence pastes sound choppy and dry.
 

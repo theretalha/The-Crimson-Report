@@ -2,6 +2,8 @@
 # Offline self-tests for the studio tooling (no render, no network). Run from studio/:  bash tools/test_all.sh
 set -e
 python3 tools/test_director_rules.py
+python3 tools/test_voices.py
+python3 tools/rhythm.py --selftest
 python3 tools/fetch_assets.py --selftest
 python3 tools/soundbites.py --selftest
 python3 tools/script_lint.py tools/fixtures/lint_good

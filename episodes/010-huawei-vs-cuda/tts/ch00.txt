@@ -1,0 +1,7 @@
+Narrator: Huawei now sells almost as many AI chips in China as Nvidia. Yet China still can't break free of Nvidia's software. That software is called CUDA. <short pause> It's twenty years old, and it's free to download. In the first half of this year, Huawei shipped about five hundred and seventy thousand AI chips in China, IDC estimates. Nvidia shipped about six hundred and eighty thousand. A year earlier, Nvidia's bar was about four times taller.
+
+Narrator: So Huawei's chips are arriving. <long pause> But China's top AI labs still build their biggest models on Nvidia hardware. One AI researcher in Shanghai told the South China Morning Post why. His team's code runs on CUDA. Moving it to Huawei, he says, would add at least fifty percent to his team's time and cost.
+
+Listener: Then why not just rewrite the code?
+
+Narrator: Because CUDA isn't one program. It's twenty years of tools that millions of engineers learned by heart. So how did a free download from California become the hardest wall in China's chip war? <long pause> It starts with a graphics card built for video games.

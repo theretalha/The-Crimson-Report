@@ -1,0 +1,11 @@
+Narrator: November 2006. Nvidia announces CUDA, a way to program its graphics chips for science. Until then, a graphics card did one job. It drew the pixels in your games. CUDA changed that. A chemist or a physicist could hand that card any math problem. And Nvidia put it on its cheap consumer cards too, so millions of home computers could run it.
+
+Listener: Wait. Gaming cards?
+
+Narrator: Gaming cards. In 2012, a team in Toronto used two of them to build an image-recognition network called AlexNet. It won a famous image contest by a huge margin. <short pause> After that win, researchers everywhere bought Nvidia cards. And they all learned CUDA. Today Nvidia says more than eleven million developers build on CUDA, with over a thousand software libraries.
+
+Narrator: That's Nvidia's own count, and it's changed a lot. Still, most AI code you can download assumes CUDA is there. Here's the catch for China. CUDA only runs on Nvidia chips. In 2024, reporters spotted a line in Nvidia's license terms. It bars translating CUDA's output to run on other chips. So a Chinese lab can buy Huawei chips. Its old CUDA code won't simply follow them.
+
+Listener: How hard can rewriting code really be?
+
+Narrator: Ask the engineers who tried it. <short pause>

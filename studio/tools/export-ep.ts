@@ -25,8 +25,9 @@ if (!num || !/^\d{3}$/.test(num)) { console.error('usage: npx tsx tools/export-e
     const n = s.photos?.length ?? s.points?.length ?? s.cards?.length ?? s.parts?.length ?? s.pins?.length ?? 0;
     const R: any = s.template === 'recipe' ? RECIPES[s.recipe] : null;
     const first = R?.firstReveal ? +R.firstReveal(s).toFixed(2) : null;
-    const items = s.template === 'recipe' && s.recipe === 'compose'
-      ? (s.items ?? []).map((it: any) => ({
+    const srcItems: any[] | null = s.template === 'recipe' && s.recipe === 'compose' ? (s.items ?? []) : (s.template === 'component' && Array.isArray(s.stops)) ? s.stops.flatMap((st: any) => st.scene.items ?? []) : null;
+    const items = srcItems
+      ? srcItems.map((it: any) => ({
           p: it.p, kind: it.kind ?? null, name: it.name ?? null, role: it.role ?? null, suspense: !!it.suspense, text: it.text ?? null, label: it.label ?? null, at: it.at ?? null,
           custom: CUSTOM[it.p] ? {id: it.p, evidence: CUSTOM[it.p].evidence, describes: CUSTOM[it.p].describes} : null,
         }))
@@ -39,10 +40,10 @@ if (!num || !/^\d{3}$/.test(num)) { console.error('usage: npx tsx tools/export-e
     const cue = {
       i, firstReveal: first, start: +t.toFixed(3), dur: +s.seconds.toFixed(3), template: s.template, mood: s.mood, chapter: s.chapter,
       fx: s.fx ?? null, line: s.line, part: s.part, n, glitch: !!s.glitch, cleanVideo: !!s.cleanVideo, caption: s.caption ?? '', source: s.source ?? null, why: (s as any).why ?? null, title: s.title ?? null, items, keyframe, hasCustom,
-      events: s.template === 'recipe' ? R.events(s) : s.template === 'chart' ? chartEvents(s, Math.round(s.seconds * FPS))
+      events: s.template === 'recipe' ? R.events(s) : (s.template === 'component' && Array.isArray((s as any).stops)) ? (s as any).stops.flatMap((st: any) => RECIPES.compose.events(st.scene).map((e: any) => ({...e, t: e.t + st.t0}))) : s.template === 'chart' ? chartEvents(s, Math.round(s.seconds * FPS))
         : s.template === 'stat' ? statEvents(s) : s.template === 'timeline' ? timelineEvents(s) : s.template === 'entities' ? entityEvents(s) : [],
     };
-    if (s.template === 'component') delete (cue as any).items;   // technique scenes are hand-built: no compose items to audit
+    if (s.template === 'component' && !Array.isArray(s.stops)) delete (cue as any).items;   // technique scenes are hand-built: no compose items to audit
     t += s.seconds;
     return cue;
   });

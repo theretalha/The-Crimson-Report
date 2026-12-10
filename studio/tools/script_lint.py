@@ -5,7 +5,7 @@
 
 Reads <episode>/narration-tts.txt and <episode>/retention-map.md. Exit 1 on any ERROR.
 Checks: sentence length (8-15 avg, hard cap 22), contractions, banned abstract phrases, picture-word coverage (every line drawable),
-TTS tags (only those in TTS-TAGS.md, none of the laughing/shouting ones, density), no dot-tricks, hedged allegations, and the OPEN/CLOSE
+TTS tags (only those in TTS-TAGS.md, none of the laughing/shouting ones, density), no dot-tricks, allegations attributed once per chapter and never stated as fact (DIRECTOR-NOTES 71), and the OPEN/CLOSE
 loop map (an open loop at least every 90 s, every loop paid off).
 
 retention-map.md format, one per line (L = narration line number, 0-based, as in the shot list):
@@ -14,6 +14,10 @@ retention-map.md format, one per line (L = narration line number, 0-based, as in
   L9  | OPEN  | Who signed the order?
 """
 import os as _os, sys as _sys
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from hedge import statuses as hedge_statuses
+import voices as VOICES
 if _os.name == 'nt' and not _sys.flags.utf8_mode and __name__ == '__main__':   # Windows: default encoding is cp1252, our files are UTF-8
     _sys.exit(__import__('subprocess').call([_sys.executable, '-X', 'utf8', *_sys.argv]))
 import argparse, collections, json, pathlib, re, sys
@@ -55,7 +59,9 @@ def lines_of(path):
         m = re.match(r'\[CHAPTER\s+(\d+)\s*[—-]\s*(.*)\]', s)
         if m: chapter, started = m.group(2), True; continue
         if started and s and re.match(r'^\[SOUNDBITE\s+[\w-]+\s*\]$', s, re.I): continue   # soundbite marker (tools/soundbites.py), not narration
-        if started and s: out.append({'chapter': chapter, 'text': s})
+        if started and s:
+            voice, s = VOICES.split(s)   # `Q:` = the second voice (DIRECTOR-NOTES 72)
+            out.append({'chapter': chapter, 'text': s, 'voice': voice})
     return out
 
 
@@ -72,7 +78,7 @@ def main():
     if not narr.exists(): print(f'ERROR: {narr} not found'); sys.exit(1)
     lines = lines_of(narr)
     rules = json.load(open(ROOT / 'director/reuse-rules.json')); lex = json.load(open(ROOT / 'director/lexicon.json'))
-    allege = re.compile(rules['allegation_re'], re.I); hedge = re.compile(rules['hedge_re'], re.I)
+    hs = hedge_statuses(lines, rules)   # attribute once per chapter, then tell it straight (DIRECTOR-NOTES 71)
     E, W = [], []
     if not lines: print('ERROR: no narration lines (need [CHAPTER n - NAME] markers)'); sys.exit(1)
 
@@ -104,7 +110,9 @@ def main():
             elif tg in TONE_BREAKERS: E.append(f'L{i}: <{tg}> breaks the serious documentary tone')
         if CONTRACTION.search(pt): contr_lines += 1
         if EXPANDED.search(pt): expanded += 1
-        if allege.search(pt) and not hedge.search(pt): E.append(f'L{i}: allegation word "{allege.search(pt).group(0)}" without a hedge (reportedly / according to ...)')
+        st, word = hs[i]
+        if st == 'fact': E.append(f'L{i}: "{word}" states an unproven allegation as fact: say who claims it in this line (DIRECTOR-NOTES 71)')
+        elif st == 'missing': E.append(f'L{i}: allegation "{word}" first appears in this chapter with no attribution: say who claims it (American intelligence believes / the Times reported ...)')
         hits = [e for e in lex['entries'] + lex.get('custom_entries', []) if re.search(e['re'], pt, re.I)]
         if not hits and len(words(pt)) > 4 and not re.search(r'\b(he|she|they|nobody|officials?|agents?|board|company|president|minister)\b', pt, re.I): pictureless.append(i)
     avg = sum(sent_lens) / max(1, len(sent_lens))
@@ -147,7 +155,11 @@ def main():
 
     fk, ease = readability(sent_words)
     if fk > 8.0: W.append(f'Flesch-Kincaid grade {fk} (> 8.0): simplify wording for spoken retention (target 4-7)')
-    print(f'{ep.name}: {len(lines)} lines, ~{total / 60:.1f} min, avg {avg:.1f} words/sentence, FK grade {fk} (ease {ease}), contractions {contr_lines}/{len(lines)}, tags {tags_n}, open loops {len(opens)}')
+    print(f'{ep.name}: {len(lines)} lines, ~{total / 60:.1f} min, avg {avg:.1f} words/sentence, FK grade {fk} (ease {ease}), contractions {contr_lines}/{len(lines)}, tags {tags_n}, open loops {len(opens)}, Q lines {sum(1 for ln in lines if ln.get("voice") == "q")}')
+    qE, qW = VOICES.check(lines, rules, T)   # two-voice rules (DIRECTOR-NOTES 72)
+    E += qE; W += qW
+    nq = sum(1 for ln in lines if ln.get('voice') == 'q')
+    if nq == 0 and total > 300: W.append('two voices: no Q: lines; long-form uses the Listener about every 45-90 s (DIRECTOR-NOTES 72)')
     for m in E: print('ERROR', m)
     for m in W: print('WARN ', m)
     if not E and not W: print('clean')

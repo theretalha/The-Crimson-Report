@@ -14,6 +14,7 @@ import {THUMBS_SHORTS_EP006} from './ThumbsShortsEp006';
 import {ThumbE8A, ThumbE8B, ThumbE8C, ThumbE8Aflow, ThumbE8Bflow, ThumbE8Cflow} from './ThumbsEp008';
 import {FontSheet} from './ThumbFonts009';
 import {ThumbE9A, ThumbE9B, ThumbE9C, ThumbE9D, ThumbE9E, ThumbE9F} from './ThumbsEp009';
+import {ThumbE10A, ThumbE10B, ThumbE10C, ThumbE10D, ThumbE10E, ThumbE10F, ThumbE10H, ThumbE10I, ThumbE10J, ThumbE10K} from './ThumbsEp010';
 import {CurioTest, CurioTest2} from './stickman/CurioTest';
 import {CurioFilm} from './stickman/CurioFilm';
 import {SHORTS_EP003} from './data/shorts-ep003';
@@ -30,6 +31,7 @@ import {build as buildEp005} from './data/ep005';
 import {build as buildEp006} from './data/ep006';
 import {build as buildEp008} from './data/ep008';
 import {build as buildEp009} from './data/ep009';
+import {build as buildEp010} from './data/ep010';
 import {EP005_BOARD_FRAMES, Ep005Board} from './Ep005Board';
 import {ShortStyleDemo, DEMO_FRAMES} from './demo/ShortStyleDemo';
 import {SOUNDBITE_DEMO} from './demo/SoundbiteDemo';
@@ -41,6 +43,7 @@ const EP005 = buildEp005();
 const EP006 = buildEp006();
 const EP008 = buildEp008();
 const EP009 = buildEp009();
+const EP010 = buildEp010();
 import {FPS, H, W} from './theme';
 
 export const Root: React.FC = () => (
@@ -86,6 +89,7 @@ export const Root: React.FC = () => (
     <Composition id="EP005-Board" component={Ep005Board} durationInFrames={EP005_BOARD_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="EP008" component={Episode} durationInFrames={totalFrames(EP008)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP008, audio: 'audio/ep008-mix.wav', sfx: false}} />
     <Composition id="EP009" component={Episode} durationInFrames={totalFrames(EP009)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP009, audio: 'audio/ep009-mix.wav', sfx: false}} />
+    <Composition id="EP010" component={Episode} durationInFrames={totalFrames(EP010)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP010, audio: 'audio/ep010-mix.wav', sfx: false}} />
     <Composition id="EP006" component={Episode} durationInFrames={totalFrames(EP006)} fps={FPS} width={W} height={H} defaultProps={{scenes: EP006, audio: 'audio/ep006-mix.wav', sfx: false}} />
     <Composition id="Thumb-D2" component={ThumbD2} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Thumb-D" component={ThumbD} durationInFrames={1} fps={FPS} width={W} height={H} />
@@ -123,6 +127,16 @@ export const Root: React.FC = () => (
     <Composition id="Thumb-E9D" component={ThumbE9D} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Thumb-E9E" component={ThumbE9E} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Thumb-E9F" component={ThumbE9F} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10A" component={ThumbE10A} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10B" component={ThumbE10B} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10C" component={ThumbE10C} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10D" component={ThumbE10D} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10E" component={ThumbE10E} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10F" component={ThumbE10F} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10H" component={ThumbE10H} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10I" component={ThumbE10I} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10J" component={ThumbE10J} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10K" component={ThumbE10K} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="FontSheet009" component={FontSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     {THUMBS_SHORTS_EP006.map((t) => <Composition key={t.id} id={`Thumb-ShortE6-${t.id}`} component={t.C} durationInFrames={1} fps={FPS} width={H} height={W} />)}
     {/* Nvidia video repackage (Nov 29, 2026 audit): new thumbnails for Test & compare */}

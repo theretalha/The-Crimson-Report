@@ -1,0 +1,9 @@
+TWO-VOICE SETUP for Google AI Studio (DIRECTOR-NOTES 72)
+Generate speech -> switch to the TWO-SPEAKER (multi-speaker) mode.
+  Speaker 1 name: Narrator   voice: Charon
+  Speaker 2 name: Listener   voice: Puck (owner, Dec 10, 2026; the same on every episode and Short)
+Paste each chNN.txt as it is (the "Narrator:" / "Listener:" labels stay in). One run per chapter, saved as ch00.wav, ch01.wav ...
+
+Style instructions box:
+Narrator: the Investigative Cinema narrator from TTS-TAGS.md (calm, grounded, confident storyteller revealing a consequential mystery to an intelligent friend; never a news anchor or a sensational YouTube narrator).
+Listener: a curious, quietly suspenseful viewer who asks a short, genuinely puzzled question or doubt. Slow, deliberate pace with a small hesitation before the key word, as if sensing something is off. Low, hushed, intrigued, never theatrical, never mocking, never louder than the narrator. The narrator answers right after, unhurried.

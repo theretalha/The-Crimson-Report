@@ -1,0 +1,125 @@
+THE CRIMSON FORECAST - EP 010 - "Huawei vs Nvidia CUDA: Why China Still Can't Break Free"
+NARRATION ONLY - two voices (Narrator = Charon, Listener = Puck), one chapter per run
+Target: ~10 min (~1,350 words), 8 chapters. House style: Investigative Cinema. Lines starting Q: are the Listener (DIRECTOR-NOTES 72).
+
+=====================================================================
+STYLE INSTRUCTIONS (paste in the "Style instructions" box, not in the text):
+
+Speak like a warm, grounded investigative documentary storyteller revealing a consequential mystery to an intelligent friend. Maintain a calm, confident, conversational tone with controlled cinematic tension. Never sound like a news anchor or a sensational YouTube narrator. Move slightly faster through chronological explanations; slow down on important revelations, contradictions and short statements. Give slightly more weight to contrast words such as but, however, except, and nobody. Pause briefly before major revelations and let important questions breathe. Sound curious and engaged, never monotonous, robotic, excessively dramatic, or artificially excited.
+
+Use the paste files in tts/ (two-speaker format, from tools/soundbites.py tts 010), not this one-line-per-shot file.
+=====================================================================
+
+[CHAPTER 0 - THE WALL]
+Huawei now sells almost as many AI chips in China as Nvidia. Yet China still can't break free of Nvidia's software.
+That software is called CUDA. <short pause> It's twenty years old, and it's free to download.
+In the first half of this year, Huawei shipped about five hundred and seventy thousand AI chips in China, IDC estimates.
+Nvidia shipped about six hundred and eighty thousand. A year earlier, Nvidia's bar was about four times taller.
+So Huawei's chips are arriving. <long pause> But China's top AI labs still build their biggest models on Nvidia hardware.
+One AI researcher in Shanghai told the South China Morning Post why. His team's code runs on CUDA.
+Moving it to Huawei, he says, would add at least fifty percent to his team's time and cost.
+Q: Then why not just rewrite the code?
+Because CUDA isn't one program. It's twenty years of tools that millions of engineers learned by heart.
+So how did a free download from California become the hardest wall in China's chip war? <long pause>
+It starts with a graphics card built for video games.
+
+[CHAPTER 1 - THE GAMBLE]
+November 2006. Nvidia announces CUDA, a way to program its graphics chips for science.
+Until then, a graphics card did one job. It drew the pixels in your games.
+CUDA changed that. A chemist or a physicist could hand that card any math problem.
+And Nvidia put it on its cheap consumer cards too, so millions of home computers could run it.
+Q: Wait. Gaming cards?
+Gaming cards. In 2012, a team in Toronto used two of them to build an image-recognition network called AlexNet.
+It won a famous image contest by a huge margin. <short pause>
+After that win, researchers everywhere bought Nvidia cards. And they all learned CUDA.
+Today Nvidia says more than eleven million developers build on CUDA, with over a thousand software libraries.
+That's Nvidia's own count, and it's changed a lot. Still, most AI code you can download assumes CUDA is there.
+Here's the catch for China. CUDA only runs on Nvidia chips.
+In 2024, reporters spotted a line in Nvidia's license terms. It bars translating CUDA's output to run on other chips.
+So a Chinese lab can buy Huawei chips. Its old CUDA code won't simply follow them.
+Q: How hard can rewriting code really be?
+Ask the engineers who tried it. <short pause>
+
+[CHAPTER 2 - THE REWRITE]
+A big AI lab runs its training on thousands of chips at once. Every one obeys CUDA code.
+That code tells each chip how to split the math and pass results to the chip next to it.
+Huawei's chips speak a different language. Its toolkit is called CANN.
+The Shanghai researcher says CUDA code can't run directly on Huawei's chips. It needs extensive rewriting.
+Even the tools that find slow spots in the code were built for Nvidia first.
+For a big closed model, the bill grows.
+One engineer estimated that moving Moonshot AI's Kimi model would take about ten engineers and more than six months.
+Open models are easier. Engineers can borrow each other's fixes, so a move might take a few weeks.
+Q: So did anyone try a full switch?
+The most famous AI lab in China did. DeepSeek.
+
+[CHAPTER 3 - THE CRASH TEST]
+In January 2025, DeepSeek released a cheap, powerful model that shook Wall Street.
+Nvidia lost nearly six hundred billion dollars of market value in one day. <short pause>
+DeepSeek's next model, R2, was supposed to prove something bigger. That China could build it on Chinese chips.
+The Financial Times reported that Chinese authorities urged DeepSeek to use Huawei's Ascend chips for training.
+Huawei sent its own engineers into DeepSeek's office to help.
+Even so, DeepSeek couldn't finish a single successful training run on Ascend. Not one.
+The paper's sources described unstable chips, slower links between them, and gaps in Huawei's CANN software.
+So DeepSeek went back to Nvidia for training. Huawei's chips got the lighter job of running the finished model.
+Q: So the chips were the whole problem?
+Only part of it. One complaint was Huawei's software, the exact layer CUDA had spent twenty years polishing.
+That left Huawei with a hard question. <long pause> Could it build its own CUDA in a few years?
+
+[CHAPTER 4 - HUAWEI'S ANSWER]
+Huawei's first move was to give its software away.
+In August 2025, it promised to open up CANN. Any outside developer could read and change the code.
+CUDA is free to use, but Nvidia keeps its core code private.
+Then it gave a number. About five thousand two hundred developers now use CANN every month, Huawei says.
+And for the first time, it says, most of them work outside Huawei.
+Q: Is that a lot of developers?
+Put it beside Nvidia's own count. Eleven million against five thousand two hundred. <short pause>
+The two companies count in different ways. Still, one bar is about two thousand times taller.
+So Huawei is betting on size.
+Its SuperPoD wires thousands of Ascend chips together so they work like one giant machine, Huawei says.
+Huawei's rotating chairman, Eric Xu, says that starting next year, a lot of AI training will run on Ascend 950 SuperPoDs.
+And Huawei moved its next training chip, the Ascend 960, forward to early 2027.
+Q: But can Huawei make enough of them?
+By Huawei's own account, no. Eric Xu says it can't even meet demand inside China.
+That leaves the software problem on someone else's desk. China's AI labs.
+
+[CHAPTER 5 - THE ALLIES]
+On September thirtieth, DeepSeek did something unusual for an AI lab. It shipped tools for Huawei's chips.
+The free package copies tools DeepSeek had built for Nvidia. Now they run on Ascend.
+It adds Ascend support for TileLang, a programming language DeepSeek calls simpler than CUDA.
+The lab that went back to Nvidia is now writing Huawei's missing software.
+Then the Shenzhen government announced a bigger result.
+It says a Huawei-led team finished post-training DeepSeek's newest large model on more than a thousand Ascend chips.
+Post-training is the polishing stage. It isn't the same as building a model from scratch.
+Nobody outside the team has checked that result. DeepSeek hasn't commented.
+Q: So has anyone built a top model from scratch on Huawei?
+Not publicly. But in November, a Chinese financial paper reported DeepSeek's next plan.
+It says DeepSeek wants to build its V5 model on Huawei's Ascend 950 chips. From scratch.
+Some reports put the order at a hundred and sixty thousand chips, in a data center in Inner Mongolia.
+DeepSeek and Huawei haven't confirmed it. And earlier, Bloomberg reported the opposite plan. <short pause>
+If that run works, it would be the first big crack in CUDA's wall inside China.
+
+[CHAPTER 6 - TWO READINGS]
+So who's winning? It depends which number you look at.
+Look at shipments, and Huawei is closing in. Nvidia's China shipments fell forty-four percent in a year, IDC says.
+Huawei's climbed by well over half. Fast.
+Huawei goes further. It says Ascend has already passed Nvidia in China. But it gave no figures.
+Now look at the hardest work: training. The South China Morning Post found top labs still do most of it on Nvidia.
+Nvidia's CUDA chief, Ian Buck, says AI coding agents are actually speeding up CUDA's spread.
+Q: Wait. Couldn't an AI write the Huawei code instead?
+That's the other reading. ByteDance and Tsinghua University built an AI that writes and speeds up chip code by itself.
+If machines can rewrite code cheaply, twenty years of habits matter less.
+Meanwhile, Washington's export rules keep Nvidia's most advanced chips out of China.
+That pushes every Chinese lab toward Huawei, ready or not.
+Both readings can be true. Today, CUDA keeps China's best labs on Nvidia. Tomorrow, AI tools may wear the wall down.
+
+[CHAPTER 7 - WHAT TO WATCH]
+Three things will show which reading wins.
+First, DeepSeek's V5. A top model built from scratch on Ascend would be the proof Huawei hasn't shown yet.
+Second, the SuperPoDs. Huawei says big training moves onto them next year. Watch whether they ship on time.
+Third, the developers. Five thousand two hundred a month is a start. Watch whether that number climbs.
+Q: And where does that leave Nvidia?
+Nvidia already plans for zero data-center sales in China. Its bigger risk is different. Chinese engineers learning CANN instead of CUDA.
+Back to that researcher in Shanghai. Today, moving his code costs him half again in time and money.
+If that cost falls to almost nothing, Huawei's chips stop being the backup. They become the default.
+<whispers> Whether that takes two years or ten, nobody can say for sure.
+Until then, much of China's best AI still runs on Nvidia's code.

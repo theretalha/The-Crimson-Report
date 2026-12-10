@@ -217,7 +217,7 @@ const Analyst: React.FC<{p: HostPose}> = ({p}) => {
   );
 };
 
-const Desk: React.FC<{f: number}> = ({f}) => (
+const Desk: React.FC<{f: number; lampX?: number}> = ({f, lampX = 230}) => (
   <g>
     {/* lamp light pool */}
     <path d="M 300 680 L 160 930 L 560 930 Z" fill={KC.cream} opacity={0.07 + 0.01 * Math.sin(f / 9)} />
@@ -225,7 +225,7 @@ const Desk: React.FC<{f: number}> = ({f}) => (
     <rect x={0} y={880} width={1920} height={18} fill="#9A6C49" />
     {Array.from({length: 6}).map((_, i) => <path key={i} d={`M ${i * 340 + 40} 930 Q ${i * 340 + 200} ${940 + (i % 2) * 12} ${i * 340 + 320} 930`} fill="none" stroke={WOOD_D} strokeWidth={4} opacity={0.6} />)}
     {/* crimson desk lamp */}
-    <g transform="translate(230 880)">
+    <g transform={`translate(${lampX} 880)`}>
       <ellipse cx={0} cy={-6} rx={70} ry={14} fill={INK} />
       <path d="M 0 -10 L -40 -130 L 50 -210" fill="none" stroke={INK} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
       <path d="M 0 -10 L -40 -130 L 50 -210" fill="none" stroke={KC.crimson} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
@@ -260,11 +260,12 @@ const Mic: React.FC = () => (
 );
 
 /** The whole set + the analyst. `hostX` places him on the desk (default 760). */
-export const AnalystHost: React.FC<{pose: HostPose; set: HostSet; hostX?: number}> = ({pose, set, hostX = 760}) => (
+export const AnalystHost: React.FC<{pose: HostPose; set: HostSet; hostX?: number; beside?: React.ReactNode}> = ({pose, set, hostX = 760, beside}) => (
   <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
     <Office {...set} />
     <g transform={`translate(${hostX} 600)`}><Analyst p={pose} /></g>
-    <Desk f={set.f} />
+    {beside}
+    <Desk f={set.f} lampX={beside ? 1540 : 230} />
     <g transform={`translate(${hostX - 760} 0)`}><Mic /></g>
   </svg>
 );

@@ -77,7 +77,7 @@ The idea must land in about **half a second on a phone** (half our audience is m
 - Large, bold, clean sans-serif (the studio's display font `F.display` or a similar condensed grotesk), uppercase preferred, one line where possible, high contrast (white or amber on dark, crimson only for the one key word), proper spacing, a soft shadow rather than an outline glow.
 - Triggers: contradiction, scale, secrecy, immediate threat, uncertainty, consequence, an unexpected turn. Examples: THE TRAP · WHO DID IT? · NO WAY OUT · OIL SHOCK · NOBODY SAW IT · 90 DAYS LEFT · THE REAL COST.
 - No BREAKING / SHOCKING / UNBELIEVABLE / EXPOSED unless the story truly is that (it almost never is).
-- Allegations stay questions or carry a hedge stamp. A number on the thumbnail must be in `fact-check.md`; an estimate gets `~` or `?`.
+- Allegations can be bold but stay questions (SPY?) or name the accuser; never a flat fact about a real person (DIRECTOR-NOTES 71). A number on the thumbnail must be in `fact-check.md`; an estimate gets `~` or `?`.
 - **Never repeat the title.**
 
 ## 5. The three mandatory concepts
@@ -173,7 +173,7 @@ Compare CTR only within the same traffic source; Browse and Suggested CTR are na
 - [ ] Text is 0-4 words and readable on a phone.
 - [ ] Investigative Cinema palette, lighting and restraint; looks like a professional documentary thumbnail, not clipart or generic AI.
 - [ ] Geography and physical detail are accurate; no fabricated event, evidence, map, loss or quote.
-- [ ] Allegations shown as questions or hedged; every number is in `fact-check.md`.
+- [ ] Allegations shown as questions or with the accuser named, never as fact (DIRECTOR-NOTES 71); every number is in `fact-check.md`.
 - [ ] Named people are their real free-licence photos, credited.
 - [ ] Distinct from the other two concepts.
 - [ ] Speaks to a US viewer's stake where that is true.

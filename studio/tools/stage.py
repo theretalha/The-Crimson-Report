@@ -125,6 +125,17 @@ def stage_check(n):
         print('motion design (technique scenes) in chapters:', ', '.join(tech) or 'NONE')
         if len(tech) < 3: bad.append(f'motion-design quota: technique scenes (canvas/map/parallax) in only {len(tech)} chapter(s), need at least 3 (DIRECTOR-NOTES 62)')
         if not any(c in tech for c in order[:2]): bad.append('motion-design quota: the first chapter has no technique scene (DIRECTOR-NOTES 62)')
+        if int(n) >= 10:   # DIRECTOR-NOTES 74 (Dec 10, 2026): the quota is a floor; the real target is a share of the runtime, and no long static stretch
+            tot = sum(x.get('seconds', 0) for x in sc) or 1
+            techs = sum(x.get('seconds', 0) for x in sc if x.get('template') == 'component' and not str(x.get('component', '')).endswith('.host'))   # host scenes are not camera-driven technique scenes
+            share = 100 * techs / tot
+            run = worst = 0.0
+            for x in sc:
+                run = 0.0 if (x.get('template') == 'component' and not str(x.get('component', '')).endswith('.host')) else run + x.get('seconds', 0)
+                worst = max(worst, run)
+            print(f'motion design share: {share:.0f}% of the runtime (target >= 40%) | longest stretch without a technique scene: {worst:.0f} s (limit 45 s)')
+            if share < 40: bad.append(f'motion-design share: {share:.0f}% of the runtime is camera-driven technique scenes, need at least 40% (DIRECTOR-NOTES 74)')
+            if worst > 45: bad.append(f'motion-design spread: {worst:.0f} s in a row with no technique scene, limit 45 s (DIRECTOR-NOTES 74)')
     sh(NPX, 'remotion', 'bundle', 'src/index.ts', '--out-dir=out/_bundle', '--log=error')
     sh(NPX, 'tsx', 'tools/probe.ts', 'out/probe-frames.txt', f'EP{n}')
     if not DRY and pathlib.Path('out/probe-report.json').exists() and json.load(open('out/probe-report.json')): bad.append('probe.ts found clipped or overlapping text (out/probe-report.json)')
@@ -135,6 +146,9 @@ def stage_check(n):
 
 def stage_stills(n):
     stage_check(n)
+    if n.isdigit() and int(n) >= 10:   # visual rhythm (DIRECTOR-NOTES 73): render the first 60 s small and measure the real picture changes
+        r = sh(PY, 'tools/rhythm.py', 'preview', n, check=False)
+        if r.returncode and not DRY: sys.exit('GATE FAILED: the first minute changes the picture too slowly (DIRECTOR-NOTES 73). Add cuts, then run stills again.')
     out = f'out/ep{n}/stills'
     shutil.rmtree(out, ignore_errors=True) if not DRY else None
     sh(NPX, 'tsx', 'tools/stills.ts', f'EP{n}', f'out/ep{n}-cues.json', out)
@@ -168,6 +182,7 @@ def stage_ship(n):
         sh(NPX, 'remotion', 'render', 'src/index.ts', s['comp'], sil, '--muted', '--crf=20', '--log=error')
         sh('ffmpeg', '-v', 'error', '-y', '-i', sil, '-i', s['wav'], '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-cutoff', '18000', '-shortest', s['out'])
     print(f'\nDONE: out/ep{n}/EP{n}.mp4')
+    if not DRY: sh(PY, 'tools/rhythm.py', 'measure', f'out/ep{n}/EP{n}.mp4', check=False)   # report the real rhythm (DIRECTOR-NOTES 73)
     # DIRECTOR-NOTES 64: SEO is finished the moment the render exists (keyword file names, SRT, chapter times, checklist)
     if not DRY: sh(PY, 'tools/finish_seo.py', n, '--write', check=False)
 

@@ -79,8 +79,7 @@ sb = collections.Counter(i['rule'] for i in sl)
 assert any(i['rule'] == 'R-REUSE' and i['line'] == 0 for i in sl), sl            # crates planned for a destroyer line
 assert any(i['rule'] == 'R-NOCUSTOM' and i['line'] == 0 for i in sl), sl
 assert any(i['rule'] == 'R-SHOT-MISSING' and i['line'] == 3 for i in sl), sl     # line 3 has no entry
-assert any(i['rule'] == 'R-HEDGE-LINE' and i['line'] == 4 for i in sl), sl        # 'spy' with no hedge in the line
-assert any(i['rule'] == 'R-HEDGE-SCREEN' and i['line'] == 4 for i in sl), sl
+assert any(i['rule'] == 'R-HEDGE-FACT' and i['line'] == 4 for i in sl), sl        # 'was a spy' stated as fact, no attribution (DIRECTOR-NOTES 71)
 assert not any(i['line'] in (1, 2) for i in sl), [i for i in sl if i['line'] in (1, 2)]
 
 # a [NEW] custom prop that is not coded yet blocks the render stage
@@ -108,5 +107,15 @@ sl3 = D.check_shotlist(str(tmp / 's3.md'), lines[:4], lex, props, rules, custom)
 assert not any(i['rule'] == 'R-REUSE' and i['line'] in (2, 3) for i in sl3), sl3
 assert any(i['rule'] == 'R-REUSE' and i['line'] == 0 and "'crates'" in i['msg'] for i in sl3), sl3
 D.CARRY = 0
+
+# ATTRIBUTE ONCE, THEN TELL IT STRAIGHT (DIRECTOR-NOTES 71): one attribution per allegation per chapter; never as fact
+import hedge as H
+HL = [{'chapter': 'A', 'text': 'American intelligence believed she was working for Beijing as a spy.'},
+      {'chapter': 'A', 'text': 'For two years, the spy story stayed inside one building.'},
+      {'chapter': 'A', 'text': 'Then the chips were smuggled through Malaysia.'},
+      {'chapter': 'A', 'text': 'She was a Chinese spy.'},
+      {'chapter': 'B', 'text': 'The spy story reached the board.'}]
+hst = [s for s, _ in H.statuses(HL, rules)]
+assert hst == ['first', 'carried', 'missing', 'fact', 'missing'], hst
 
 print('director anti-reuse self-test: OK', dict(by), dict(sb))

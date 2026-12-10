@@ -1,0 +1,7 @@
+Narrator: Three things will show which reading wins. First, DeepSeek's V5. A top model built from scratch on Ascend would be the proof Huawei hasn't shown yet. Second, the SuperPoDs. Huawei says big training moves onto them next year. Watch whether they ship on time. Third, the developers. Five thousand two hundred a month is a start. Watch whether that number climbs.
+
+Listener: And where does that leave Nvidia?
+
+Narrator: Nvidia already plans for zero data-center sales in China. Its bigger risk is different. Chinese engineers learning CANN instead of CUDA. Back to that researcher in Shanghai. Today, moving his code costs him half again in time and money. If that cost falls to almost nothing, Huawei's chips stop being the backup. They become the default. <whispers> Whether that takes two years or ten, nobody can say for sure.
+
+Narrator: Until then, much of China's best AI still runs on Nvidia's code.

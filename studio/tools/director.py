@@ -13,10 +13,15 @@
    one of its evidence words (director/reuse-rules.json); a physical thing no built-in prop draws (tanker, submarine cable, missile battery,
    wafer ... = lexicon `custom_entries`) needs a CUSTOM prop from src/props/custom/epNNN/ (R-REUSE, R-NOCUSTOM, R-CUSTOM-MISSING, R-CUSTOM-QUALITY).
 6. --shotlist <shot-list.md>: checks the 1:1 shot list BEFORE anything is built (R-SHOT-MISSING, R-SHOT-INCOMPLETE, R-REUSE, R-NOCUSTOM,
-   R-CUSTOM-MISSING, R-HEDGE-LINE, R-HEDGE-SCREEN). Works with --narration alone (no audio yet).
+   R-CUSTOM-MISSING, R-HEDGE-LINE, R-HEDGE-SCREEN, R-HEDGE-FACT, R-QCUE, R-RHYTHM from EP 010). Works with --narration alone (no audio yet).
 No AI is called here: the thinking part (choosing the final shot list) is done by the producer session using this analysis; this script keeps it honest.
 """
 import os as _os, sys as _sys
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from hedge import statuses as hedge_statuses
+import voices as VOICES
+import rhythm as RHYTHM
 if _os.name == 'nt' and not _sys.flags.utf8_mode and __name__ == '__main__':   # Windows: default encoding is cp1252, our files are UTF-8
     _sys.exit(__import__('subprocess').call([_sys.executable, '-X', 'utf8', *_sys.argv]))
 import argparse, json, re, sys, collections, pathlib
@@ -44,7 +49,9 @@ def load_lines(narr_path):
         if started and s and re.match(r'^\[SOUNDBITE\s+[\w-]+\s*\]$', s, re.I): continue   # a real person's clip, not a narration line (tools/soundbites.py)
         if started and s:
             s = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()   # TTS tags (<short pause>) are not words
-            if s: out.append({'chapter': chapter, 'text': s})
+            if s:
+                voice, s = VOICES.split(s)   # `Q:` = the second voice (DIRECTOR-NOTES 72)
+                out.append({'chapter': chapter, 'text': s, 'voice': voice})
     return out
 
 def find_hits(text, lex):
@@ -314,19 +321,20 @@ def parse_shotlist(path):
         m = re.match(r'^#{2,4}\s*L(\d+)\b', raw.strip())
         if m: cur = blocks.setdefault(int(m.group(1)), {}); key = None; continue
         if cur is None: continue
-        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT|WHY)\s*:\s*(.*)$', raw, re.I)
+        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT|WHY|HOLD)\s*:\s*(.*)$', raw, re.I)
         if m: key = m.group(1).upper(); cur[key] = m.group(2).strip(); continue
         if key and raw.startswith('  ') and raw.strip(): cur[key] += ' ' + raw.strip()
     return blocks
 
 PROP_TOKEN = re.compile(r'([A-Za-z0-9._:-]+)\s*\[\s*(built|partial|missing|new|custom)\b\s*([A-Za-z0-9._-]+)?\s*\]', re.I)
 
-def check_shotlist(path, lines, lex, props, rules, custom, planned=None):
+def check_shotlist(path, lines, lex, props, rules, custom, planned=None, rhythm=False):
     planned = planned or {}
     lines_a = [{'line': k, 'chapter': l.get('chapter'), 'text': l['text']} for k, l in enumerate(lines)]
     issues = []; blocks = parse_shotlist(path)
     P = props['props']; compose = rules['compose']
-    allege = re.compile(rules['allegation_re'], re.I); hedge = re.compile(rules['hedge_re'], re.I); onscreen = re.compile(rules['on_screen_hedge_re'])
+    onscreen = re.compile(rules['on_screen_hedge_re'])
+    hs = hedge_statuses(lines_a, rules)   # attribute once per chapter, then tell it straight (DIRECTOR-NOTES 71)
     for i, ln in enumerate(lines):
         text = ln['text']; b = blocks.get(i)
         if b is None:
@@ -360,11 +368,17 @@ def check_shotlist(path, lines, lex, props, rules, custom, planned=None):
         for h in find_hits(text, lex):
             if h.get('custom') and not any(ev_match((custom.get(c) or planned[c])['evidence'], h['word']) for c in used_custom):
                 issues.append({'rule': 'R-NOCUSTOM', 'line': i, 'msg': f"line names '{h['word']}' ({h['custom']}): PROP must include a [CUSTOM epNNN.{h['custom']}] prop that draws it"})
-        if allege.search(text):
-            if not hedge.search(text):
-                issues.append({'rule': 'R-HEDGE-LINE', 'line': i, 'msg': f"allegation word '{allege.search(text).group(0)}' with no hedge in the line (reportedly / according to ...)"})
-            if not b.get('SRC') or not onscreen.search(b.get('HEDGE', '')):
-                issues.append({'rule': 'R-HEDGE-SCREEN', 'line': i, 'msg': 'allegation line needs SRC: <outlet, date> and HEDGE: ACCORDING TO REPORTS (or UNCONFIRMED/ALLEGED) shown on screen'})
+        if ln.get('voice') == 'q' and not re.search(r"\?|\bhost\b|question", (b.get('SEE', '') + ' ' + b.get('PROP', '')), re.I):
+            issues.append({'rule': 'R-QCUE', 'line': i, 'msg': "Q line (second voice) needs a question cue on screen: the host listening, or a '?' tag (qTag in src/kit/voices.ts); never a caption (DIRECTOR-NOTES 72)"})
+        st, word = hs[i]
+        if st == 'fact':
+            issues.append({'rule': 'R-HEDGE-FACT', 'line': i, 'msg': f"'{word}' states an unproven allegation as fact: say who claims it in this line (DIRECTOR-NOTES 71)"})
+        elif st == 'missing':
+            issues.append({'rule': 'R-HEDGE-LINE', 'line': i, 'msg': f"allegation '{word}' first appears in this chapter with no attribution: say who claims it (American intelligence believes / the New York Times reported ...)"})
+        if st in ('first', 'missing') and (not b.get('SRC') or not onscreen.search(b.get('HEDGE', ''))):
+            issues.append({'rule': 'R-HEDGE-SCREEN', 'line': i, 'msg': 'first appearance of an allegation in this chapter needs SRC: <outlet, date> and one on-screen tag HEDGE: ACCORDING TO REPORTS (or UNCONFIRMED/ALLEGED)'})
+    if rhythm:   # visual change rhythm (DIRECTOR-NOTES 73): CUT every 6 s / beat every 3 s in the first minute, 12 s / 5 s after
+        issues += RHYTHM.shotlist_issues(path, blocks, len(lines))
     for n in sorted(set(blocks) - set(range(len(lines)))):
         issues.append({'rule': 'R-SHOT-MISSING', 'line': n, 'msg': f'shot-list entry L{n} has no narration line (script has {len(lines)} lines)'})
     return issues
@@ -435,7 +449,10 @@ def main():
             issues += [{'rule': 'R-SOUNDBITE', 'at': 0, 'msg': e} for e in _E]
     except FileNotFoundError: pass
     if a.shotlist:
-        issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom, load_plan(pathlib.Path(a.shotlist).parent / 'custom-props.md'))
+        rhythm = (a.ep or '').isdigit() and int(a.ep) >= RHYTHM.APPLY_FROM_EP   # EP 010 on; older episodes are already shipped
+        issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom, load_plan(pathlib.Path(a.shotlist).parent / 'custom-props.md'), rhythm)
+        _rs = RHYTHM.summary(a.shotlist, parse_shotlist(a.shotlist))
+        if _rs and rhythm: print('visual rhythm (shot list): first minute cut every %.1f s, beat every %.1f s | after 1:00 cut every %.1f s, beat every %.1f s' % (_rs['cut_gap_intro'], _rs['beat_gap_intro'], _rs['cut_gap_rest'], _rs['beat_gap_rest']))
     demand = prop_demand(analysis, props)
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump({'stats': stats, 'issues': issues, 'prop_demand': demand, 'custom_props': {k: {'evidence': v['evidence'], 'describes': v['describes']} for k, v in custom.items()}, 'lines': analysis}, open(a.out, 'w'), indent=1)
