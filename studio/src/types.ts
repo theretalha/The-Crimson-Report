@@ -52,7 +52,8 @@ type Base = {
   motion?: boolean; // EP 005: items enter from alternating sides, float and sway, the stage drifts (Compose motion mode)
   quiet?: boolean; // EP 005: only stamps, slams and impacts make sound (DIRECTOR-NOTES 33-35)
   smooth?: boolean; // EP 005 simulations: no punch-in, fade-in or slow push on this scene, so a shot that spans several scenes stays continuous
-  captions?: false; // false = no burnt-in karaoke captions (DIRECTOR-NOTES 48: long-form uses the SRT); omitted = shown, as before
+  acted?: boolean; // acted cartoon scene (DIRECTOR-NOTES 76): counts toward the acted share that stage.py gates from EP 011
+  captions?: boolean; // false = no burnt-in karaoke captions (DIRECTOR-NOTES 48: long-form uses the SRT); omitted = shown, as before
   footageFit?: 'contain'; // owner-supplied clip shown whole (not cropped), played once at footageRate, no loop
   footageRate?: number;
   footage?: string; // dossier backdrop only: a graded Pixabay loop name (public/assets/epNNN/footage/<name>.mp4)

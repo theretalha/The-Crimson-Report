@@ -114,6 +114,7 @@ Plant an unanswered mystery or contradiction often enough that there is always o
 - Good: "Q: Wait. The chips never left Malaysia?" -> "They didn't. Only the work crossed the sea." Bad: "Q: So the US intelligence report says she was a spy?" (allegation in a Q line).
 
 ### 6. Visual rhythm in the shot list (DIRECTOR-NOTES 73)
+From EP 011 every acted line also gets an `ACT:` row (set, who, action, `TEXT:` words on the objects), at least half the lines; format in `studio/src/cast/README.md` (director.py R-ACTED).
 Write the first minute so it can be cut every 4-6 s: each line names a new thing, place or number the picture can jump to. In the shot list, mark full picture changes with `SEE: CUT: ...` (or `cut@<s>` in TIMING) and give every 2-3 s a beat (`word@time`). After 1:00: a cut every 8-12 s, a beat every 3-5 s, a pattern break every 45-60 s. A new scene with the same layout is not a cut. `HOLD: <reason>` only for a soundbite or a revelation pause.
 
 **From EP 011 (DIRECTOR-NOTES 76):** a CUT every 5 s and a BEAT every 3 s for the WHOLE video, and about 60% of the lines are written as acted moments: who does what, where, with their hands and face ("He slid the folder across the table."), so the cartoon cast can play them. A big number gets a picture metaphor in the shot list. Open with a handwritten-line card that states the hook, and plan one every 2-3 minutes at a turn of the story.

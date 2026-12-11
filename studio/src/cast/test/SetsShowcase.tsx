@@ -42,3 +42,13 @@ export const SetsShowcase: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// Data-driven acted scene check (component 'cast.acted', src/cast/README.md): composition "Test-ActedData".
+import {ActedScene, ActedSceneData} from '../ActedScene';
+export const ACTED_DATA_DEMO: ActedSceneData & {line: number} = {
+  set: 'server', seconds: 6, line: 0, t: {monitor: 'PORT TO ASCEND', monitor2: 'errors: 214'},
+  cam: [{at: 0, x: 960, y: 540, zoom: 1}, {at: 2.5, x: 820, y: 470, zoom: 1.7}, {at: 4.5, x: 1500, y: 640, zoom: 1.9}],
+  cast: [{look: 'engineer', x: 820, y: 800, poses: [{at: 0, face: {look: [0.8, 0]}, arms: 'point'}, {at: 2.8, face: {worry: 0.8, sweat: 1}, arms: 'head'}]}],
+  tags: [{at: 0.3, until: 2.4, kind: 'source', text: 'Example source'}],
+};
+export const ActedDataDemo: React.FC = () => <ActedScene scene={ACTED_DATA_DEMO} />;

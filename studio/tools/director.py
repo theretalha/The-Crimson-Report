@@ -13,7 +13,7 @@
    one of its evidence words (director/reuse-rules.json); a physical thing no built-in prop draws (tanker, submarine cable, missile battery,
    wafer ... = lexicon `custom_entries`) needs a CUSTOM prop from src/props/custom/epNNN/ (R-REUSE, R-NOCUSTOM, R-CUSTOM-MISSING, R-CUSTOM-QUALITY).
 6. --shotlist <shot-list.md>: checks the 1:1 shot list BEFORE anything is built (R-SHOT-MISSING, R-SHOT-INCOMPLETE, R-REUSE, R-NOCUSTOM,
-   R-CUSTOM-MISSING, R-HEDGE-LINE, R-HEDGE-SCREEN, R-HEDGE-FACT, R-QCUE, R-RHYTHM from EP 010). Works with --narration alone (no audio yet).
+   R-CUSTOM-MISSING, R-HEDGE-LINE, R-HEDGE-SCREEN, R-HEDGE-FACT, R-QCUE, R-RHYTHM from EP 010, R-ACTED from EP 011). Works with --narration alone (no audio yet).
 No AI is called here: the thinking part (choosing the final shot list) is done by the producer session using this analysis; this script keeps it honest.
 """
 import os as _os, sys as _sys
@@ -332,14 +332,33 @@ def parse_shotlist(path):
         m = re.match(r'^#{2,4}\s*L(\d+)\b', raw.strip())
         if m: cur = blocks.setdefault(int(m.group(1)), {}); key = None; continue
         if cur is None: continue
-        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT|WHY|HOLD)\s*:\s*(.*)$', raw, re.I)
+        m = re.match(r'^\s*(SEE|PROP|TIMING|SRC|HEDGE|SOUND|CALLOUT|WHY|HOLD|ACT)\s*:\s*(.*)$', raw, re.I)
         if m: key = m.group(1).upper(); cur[key] = m.group(2).strip(); continue
         if key and raw.startswith('  ') and raw.strip(): cur[key] += ' ' + raw.strip()
     return blocks
 
 PROP_TOKEN = re.compile(r'([A-Za-z0-9._:-]+)\s*\[\s*(built|partial|missing|new|custom)\b\s*([A-Za-z0-9._-]+)?\s*\]', re.I)
 
-def check_shotlist(path, lines, lex, props, rules, custom, planned=None, rhythm=False):
+ACT_SETS = {'office', 'boardroom', 'restaurant', 'server', 'warehouse', 'trading', 'fab', 'gov', 'topdown', 'bespoke'}
+
+def acted_issues(blocks, n_lines):
+    """EP 011 on (DIRECTOR-NOTES 76): ACT: <set> · <who> · <action> · TEXT: <words on objects>. At least half the lines are acted;
+    every ACT names a known set (src/cast/README.md) and the words written on its objects (76 I)."""
+    out = []; acted = 0
+    for i in range(n_lines):
+        act = (blocks.get(i) or {}).get('ACT', '')
+        if not act: continue
+        acted += 1
+        first = re.split(r'[·|,]', act)[0].strip().lower().split()[0] if act.strip() else ''
+        if first not in ACT_SETS:
+            out.append({'rule': 'R-ACTED', 'line': i, 'msg': f"ACT: must start with a set name ({', '.join(sorted(ACT_SETS))}), got '{first}'"})
+        if not re.search(r'\bTEXT\s*:', act, re.I):
+            out.append({'rule': 'R-ACTED', 'line': i, 'msg': 'ACT: needs TEXT: <the words written on papers, screens, signs, mugs> (DIRECTOR-NOTES 76 I)'})
+    if n_lines and acted / n_lines < 0.5:
+        out.append({'rule': 'R-ACTED', 'line': '-', 'msg': f'only {acted} of {n_lines} lines have an ACT: entry; at least half the video is acted cartoon scenes (aim 60%, DIRECTOR-NOTES 76)'})
+    return out
+
+def check_shotlist(path, lines, lex, props, rules, custom, planned=None, rhythm=False, ep=''):
     planned = planned or {}
     lines_a = [{'line': k, 'chapter': l.get('chapter'), 'text': l['text']} for k, l in enumerate(lines)]
     issues = []; blocks = parse_shotlist(path)
@@ -388,6 +407,8 @@ def check_shotlist(path, lines, lex, props, rules, custom, planned=None, rhythm=
             issues.append({'rule': 'R-HEDGE-LINE', 'line': i, 'msg': f"allegation '{word}' first appears in this chapter with no attribution: say who claims it (American intelligence believes / the New York Times reported ...)"})
         if st in ('first', 'missing') and (not b.get('SRC') or not onscreen.search(b.get('HEDGE', ''))):
             issues.append({'rule': 'R-HEDGE-SCREEN', 'line': i, 'msg': 'first appearance of an allegation in this chapter needs SRC: <outlet, date> and one on-screen tag HEDGE: ACCORDING TO REPORTS (or UNCONFIRMED/ALLEGED)'})
+    if ep.isdigit() and int(ep) >= 11:
+        issues += acted_issues(blocks, len(lines))
     if rhythm:   # visual change rhythm (DIRECTOR-NOTES 73): CUT every 6 s / beat every 3 s in the first minute, 12 s / 5 s after
         issues += RHYTHM.shotlist_issues(path, blocks, len(lines))
     for n in sorted(set(blocks) - set(range(len(lines)))):
@@ -462,7 +483,7 @@ def main():
     if a.shotlist:
         rhythm = (a.ep or '').isdigit() and int(a.ep) >= RHYTHM.APPLY_FROM_EP   # EP 010 on; older episodes are already shipped
         RHYTHM.use_ep(a.ep or '')   # EP 011 on: cut every 5 s, beat every 3 s, whole video (DIRECTOR-NOTES 76)
-        issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom, load_plan(pathlib.Path(a.shotlist).parent / 'custom-props.md'), rhythm)
+        issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom, load_plan(pathlib.Path(a.shotlist).parent / 'custom-props.md'), rhythm, a.ep or '')
         _rs = RHYTHM.summary(a.shotlist, parse_shotlist(a.shotlist))
         if _rs and rhythm: print('visual rhythm (shot list): first minute cut every %.1f s, beat every %.1f s | after 1:00 cut every %.1f s, beat every %.1f s' % (_rs['cut_gap_intro'], _rs['beat_gap_intro'], _rs['cut_gap_rest'], _rs['beat_gap_rest']))
     demand = prop_demand(analysis, props)

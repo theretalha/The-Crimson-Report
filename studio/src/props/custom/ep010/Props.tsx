@@ -356,7 +356,7 @@ export const AiModel: Comp = ({f, t0, fg, it}) => {
           const d = `M -130 ${y} L -90 ${y - 30} L 150 ${y - 30} L 110 ${y} Z`;
           return (
             <g key={i} opacity={prog(f, a, 8)}>
-              <path d={d} fill={bp ? 'none' : i % 2 ? KC.black3 : '#27303B'} stroke={bp ? KC.crimson : INK} strokeWidth={5} strokeDasharray={bp ? '16 10' : undefined} strokeLinejoin="round" {...(bp ? {} : drawOn(f, a, 12))} />
+              <path d={d} fill={bp ? 'none' : i % 2 ? KC.black3 : '#27303B'} stroke={bp ? KC.crimson : INK} strokeWidth={5} strokeLinejoin="round" {...(bp ? {strokeDasharray: '16 10'} : drawOn(f, a, 12))} />
               {!bp && <path d={`M -110 ${y - 8} L 90 ${y - 8}`} stroke={GREEN} strokeWidth={4} strokeLinecap="round" opacity={0.7} />}
             </g>
           );

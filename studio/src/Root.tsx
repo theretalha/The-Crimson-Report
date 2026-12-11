@@ -2,7 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Episode, totalFrames} from './Episode';
 import {ActedTest, ACTED_TEST_FRAMES} from './cast/test/ActedTest';
-import {SetsShowcase, SETS_FRAMES} from './cast/test/SetsShowcase';
+import {SetsShowcase, SETS_FRAMES, ActedDataDemo} from './cast/test/SetsShowcase';
 import {EP002_HOOK} from './data/ep002-hook';
 import {SHORT_001} from './data/short-001-taiwan';
 import {PREVIEW} from './data/preview';
@@ -144,6 +144,7 @@ export const Root: React.FC = () => (
     <Composition id="Thumb-E10N" component={ThumbE10N} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Test-Acted" component={ActedTest} durationInFrames={ACTED_TEST_FRAMES} fps={FPS} width={W} height={H} defaultProps={{withAudio: true}} />
     <Composition id="Test-Sets" component={SetsShowcase} durationInFrames={SETS_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="Test-ActedData" component={ActedDataDemo} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="FontSheet009" component={FontSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     {THUMBS_SHORTS_EP006.map((t) => <Composition key={t.id} id={`Thumb-ShortE6-${t.id}`} component={t.C} durationInFrames={1} fps={FPS} width={H} height={W} />)}
     {/* Nvidia video repackage (Nov 29, 2026 audit): new thumbnails for Test & compare */}
