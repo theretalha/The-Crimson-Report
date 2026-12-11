@@ -202,3 +202,28 @@ const SignTag: React.FC<{t: string; x: number; y: number; bg?: string; fg?: stri
     <div style={{width: 0, height: 0, borderLeft: '14px solid transparent', borderRight: '14px solid transparent', borderTop: '22px solid #000', margin: '0 0 0 36px'}} />
   </div>
 );
+
+// Set 3 (packaging.md "Set 3"): one huge face + one object + a number. Plates plate-l/m/n.jpg (no text); words added here, positions tuned once the plates exist.
+const Row: React.FC<{parts: [string, string, number?][]; x: number; y: number; size: number}> = ({parts, x, y, size}) => (
+  <div style={{position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'baseline', gap: 26, transform: 'rotate(-2deg)', fontFamily: FONT, fontSize: size, lineHeight: 1, letterSpacing: 2, whiteSpace: 'nowrap'}}>
+    {parts.map(([t, c, k = 1], i) => <span key={i} style={{color: c, fontSize: size * k, ...outline(16)}}>{t}</span>)}
+  </div>
+);
+export const ThumbE10N: React.FC = () => (
+  <AbsoluteFill style={{background: '#0b0b10', overflow: 'hidden'}}>
+    <Plate src="plate-n.jpg" />
+    <Row parts={[['11M', WHITE, 1.15], ['vs', WHITE, 0.55], ['5,200?', YEL, 1.15]]} x={70} y={20} size={190} />
+  </AbsoluteFill>
+);
+export const ThumbE10L: React.FC = () => (
+  <AbsoluteFill style={{background: '#0b0b10', overflow: 'hidden'}}>
+    <Plate src="plate-l.jpg" />
+    <Block lines={[['REWRITE', WHITE], ['ALL?', YEL, 1.3]]} size={200} x={60} y={20} />
+  </AbsoluteFill>
+);
+export const ThumbE10M: React.FC = () => (
+  <AbsoluteFill style={{background: '#0b0b10', overflow: 'hidden'}}>
+    <Plate src="plate-m.jpg" />
+    <Row parts={[['IT', WHITE], ['CRASHED?', YEL, 1.1]]} x={60} y={20} size={190} />
+  </AbsoluteFill>
+);

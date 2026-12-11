@@ -10,6 +10,8 @@ Targets (from Ask Studio on EP 009's retention, Dec 10, 2026; EP 009 lost half i
 with one full change every ~23 s, Crayon Capital's 804K-view video changes every ~2 s):
   0:00-1:00   a CUT at least every 6 s, a BEAT at least every 3 s
   after 1:00  a CUT at least every 12 s, a BEAT at least every 5 s
+From EP 011 (DIRECTOR-NOTES 76, Paper Billions review, Dec 11, 2026): a CUT at least every 5 s and a BEAT at least
+every 3 s for the WHOLE video (use_ep(n) switches the limits; EP 010 keeps the old ones).
 A shot-list entry with `HOLD: <reason>` may hold longer on purpose (a soundbite, a revelation pause).
 
 Shot-list syntax (checked by director.py as R-RHYTHM, episodes 010 and later):
@@ -31,6 +33,15 @@ FULL_FRAC, SMALL_FRAC = 0.08, 0.03   # pixel-share thresholds that work on dark 
 FULL_DIFF = 25           # mean 0-255 pixel change at 64x36 that counts as a full picture change
 SMALL_DIFF = 8
 APPLY_FROM_EP = 10
+FAST_FROM_EP = 11        # DIRECTOR-NOTES 76: cut every 5 s, beat every 3 s, whole video
+CUT_FAST, BEAT_FAST = (5.0, 5.0), (3.0, 3.0)
+
+
+def use_ep(ep):
+    """Pick the limits for an episode number (EP 011 on: the faster whole-video rhythm)."""
+    global CUT_MAX, BEAT_MAX
+    fast = str(ep).isdigit() and int(ep) >= FAST_FROM_EP
+    CUT_MAX, BEAT_MAX = (CUT_FAST, BEAT_FAST) if fast else ((6.0, 12.0), (3.0, 5.0))
 
 HEAD = re.compile(r'^#{2,4}\s*L(\d+)\b.*?([\d.]+)\s*s\b')
 TIME = re.compile(r'([A-Za-z0-9\'’._-]+)@([\d.]+)')
@@ -86,7 +97,7 @@ def shotlist_issues(path, blocks, n_lines, end=None):
                 else 'visual beat (a TIMING word@time: something draws on, counts, zooms or highlights)')
         out.append({'rule': 'R-RHYTHM', 'line': g['line'],
                     'msg': f"{g['to'] - g['from']:.1f} s with no {what} from {g['from']:.1f} s; the limit is {lim:.0f} s "
-                           f"{'in the first minute' if g['from'] < INTRO else 'after 1:00'} (DIRECTOR-NOTES 73). Add one, or HOLD: <reason> for a deliberate hold"})
+                           f"{'in the first minute' if g['from'] < INTRO else 'after 1:00'} (DIRECTOR-NOTES 73/76). Add one, or HOLD: <reason> for a deliberate hold"})
     return sorted(out, key=lambda x: x['line'])
 
 
@@ -134,6 +145,7 @@ def report(m):
 
 
 def preview(ep):
+    use_ep(ep)
     out = f'out/ep{ep}/rhythm-60s.mp4'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     npx = 'npx.cmd' if os.name == 'nt' else 'npx'
@@ -157,6 +169,8 @@ def selftest():
     assert {x['msg'].split(' with no ')[1].split(' ')[0] for x in b} == {'full', 'visual'}, b
     # L2's 12->30 s beat gap is exempt: HOLD: soundbite
     assert limit('cut', 10) == 6 and limit('cut', 70) == 12 and limit('beat', 70) == 5
+    use_ep(11); assert limit('cut', 10) == 5 and limit('cut', 70) == 5 and limit('beat', 70) == 3
+    use_ep(10); assert limit('cut', 70) == 12
     print('rhythm selftest: OK')
 
 

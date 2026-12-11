@@ -63,6 +63,9 @@ Not the giants: channels with 177 to 42K subscribers whose videos got 30K to 770
 ## 2e. Chibi / caricature style is allowed for the feed (owner, Dec 5, 2026; DIRECTOR-NOTES 66)
 Our dark photographic plates cannot compete with the home-feed thumbnails, which are bright 3D-chibi / cartoon caricatures. So thumbnails may use that style: big head, oversized eyes, an exaggerated shocked or worried face, glossy saturated colours, one story object, 2-4 huge words (added in the studio, never generated). Rules that stay: caricatures are generic, trait-based characters (hair, suit, tie, the role), never a claim; no real person shown committing a crime or in a made-up event as if real; no sexual content; accuracy of the words and numbers still beats CTR. This replaces the "no cartoon" line in the mandatory negatives for chibi concepts. Video scenes keep the 2D explainer look. If the generator refuses a named real person, describe the character by traits only.
 
+## 2f. Face + object + number (owner, Dec 11, 2026; DIRECTOR-NOTES 76)
+From the Paper Billions review: the lead concept is one HUGE emotional face (40-60% of the frame: sweat, shock, a tight mouth), one glowing story object in the hand or on the table, a cinematic lit room behind, and a real number or a short clash as the text (`11M vs 5,200?`, `-$400B`). Small characters in a wide scene lose on the feed. The number comes from `fact-check.md`; a claimed or estimated figure gets `?` or `~`; allegations stay attributed or a question (71).
+
 ## 3. Composition (mobile first)
 The idea must land in about **half a second on a phone** (half our audience is mobile; TV is most watch time, so it must also hold up large).
 - **Three meaningful focal elements maximum, fewer is better.** Example: (1) background: satellite map of the Strait of Hormuz; (2) main subject: one oil tanker; (3) support: a crimson-marked chokepoint or the short text.

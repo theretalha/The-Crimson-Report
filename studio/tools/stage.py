@@ -136,6 +136,15 @@ def stage_check(n):
             print(f'motion design share: {share:.0f}% of the runtime (target >= 40%) | longest stretch without a technique scene: {worst:.0f} s (limit 45 s)')
             if share < 40: bad.append(f'motion-design share: {share:.0f}% of the runtime is camera-driven technique scenes, need at least 40% (DIRECTOR-NOTES 74)')
             if worst > 45: bad.append(f'motion-design spread: {worst:.0f} s in a row with no technique scene, limit 45 s (DIRECTOR-NOTES 74)')
+        if int(n) >= 11:   # DIRECTOR-NOTES 75-76 (Dec 11, 2026, Paper Billions review): acted scenes, few charts, captions on
+            tot = sum(x.get('seconds', 0) for x in sc) or 1
+            acted = 100 * sum(x.get('seconds', 0) for x in sc if x.get('acted')) / tot
+            charts = 100 * sum(x.get('seconds', 0) for x in sc if x.get('template') == 'chart' or x.get('chart')) / tot
+            nocap = [i for i, x in enumerate(sc) if not x.get('captions')]
+            print(f'acted scenes: {acted:.0f}% of the runtime (target 60%, floor 50%) | charts and maps: {charts:.0f}% (aim <= 20%) | scenes without captions: {len(nocap)}')
+            if acted < 50: bad.append(f'acted share: {acted:.0f}% of the runtime is acted cartoon scenes (scene field acted: true), need at least 50% (DIRECTOR-NOTES 76)')
+            if charts > 30: bad.append(f'chart share: {charts:.0f}% of the runtime is charts/maps, keep it near 20% (DIRECTOR-NOTES 76)')
+            if nocap: bad.append(f'captions: {len(nocap)} scene(s) without captions: true, first index {nocap[0]} (DIRECTOR-NOTES 75)')
     sh(NPX, 'remotion', 'bundle', 'src/index.ts', '--out-dir=out/_bundle', '--log=error')
     sh(NPX, 'tsx', 'tools/probe.ts', 'out/probe-frames.txt', f'EP{n}')
     if not DRY and pathlib.Path('out/probe-report.json').exists() and json.load(open('out/probe-report.json')): bad.append('probe.ts found clipped or overlapping text (out/probe-report.json)')

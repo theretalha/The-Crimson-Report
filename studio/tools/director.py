@@ -269,6 +269,17 @@ def R_by_kind(rules, k):
 
 def check_items(cues, analysis, rules, custom):
     issues = []
+    # CARICATURE AFTER THE PHOTO (DIRECTOR-NOTES 76): a named person may be acted by a cartoon caricature (item field
+    # `caricature: '<full name>'`), but only after their real photo card (card kind 'photo', same name) has been shown once.
+    shown = set()
+    for c in sorted(cues, key=lambda x: x.get('start', 0)):
+        its = c.get('items') or []
+        shown |= {(it.get('name') or '').strip().lower() for it in its if it.get('p') == 'card' and it.get('kind') == 'photo'}
+        for it in its:
+            who = (it.get('caricature') or '').strip()
+            if who and who.lower() not in shown:
+                issues.append({'rule': 'R-REALPIC', 'at': round(c.get('start', 0), 1), 'line': c.get('line'),
+                               'msg': f"caricature of '{who}' appears before their real photo card: show the photo card (kind 'photo', name '{who}') at the introduction first"})
     for c in cues:
         items = c.get('items') or []
         if not items: continue
@@ -450,6 +461,7 @@ def main():
     except FileNotFoundError: pass
     if a.shotlist:
         rhythm = (a.ep or '').isdigit() and int(a.ep) >= RHYTHM.APPLY_FROM_EP   # EP 010 on; older episodes are already shipped
+        RHYTHM.use_ep(a.ep or '')   # EP 011 on: cut every 5 s, beat every 3 s, whole video (DIRECTOR-NOTES 76)
         issues += check_shotlist(a.shotlist, lines, lex, props, rules, custom, load_plan(pathlib.Path(a.shotlist).parent / 'custom-props.md'), rhythm)
         _rs = RHYTHM.summary(a.shotlist, parse_shotlist(a.shotlist))
         if _rs and rhythm: print('visual rhythm (shot list): first minute cut every %.1f s, beat every %.1f s | after 1:00 cut every %.1f s, beat every %.1f s' % (_rs['cut_gap_intro'], _rs['beat_gap_intro'], _rs['cut_gap_rest'], _rs['beat_gap_rest']))

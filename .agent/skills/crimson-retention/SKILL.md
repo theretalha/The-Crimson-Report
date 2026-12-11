@@ -30,6 +30,7 @@ Title promise -> stakes or contrast -> physical scene -> contradiction -> centra
 - The physical scene, anecdote or atmosphere comes right AFTER it (sentences 2-4) and ties to a meaningful question or consequence. A concrete contrast or number lands before 0:25.
 - Side stories (personal details, background) wait until the title's question is on the table, or go in the title if they are the real hook. Shorts: frame 0 states the title's claim.
 - No generic introduction, channel greeting or long background. Do not reveal the conclusion; leave a genuine unanswered question.
+- One number in the first 20 s, the strongest one; the rest wait until a scene needs them (DIRECTOR-NOTES 77).
 - This sits with rule 2 below: the contradiction or the stakes still land inside 5 s (DIRECTOR-NOTES 28/46).
 
 ### B. Stakes before statistics
@@ -85,6 +86,7 @@ Plant an unanswered mystery or contradiction often enough that there is always o
 - Plant loop 1 on line 1 or 2 (`script_lint.py` warns after 8 s, errors after 25 s).
 - Shorts: the first words are the claim and frame 0 shows the conflict with its on-screen text. No intro pause, logo or ambience.
 - Pay one loop off right when you plant the next ("That answers the boxes. It doesn't answer who signed the order.").
+- Never stack open questions: one at a time, given room before the next (a `Q:` line counts) (DIRECTOR-NOTES 77).
 - Never leave a loop open with no payoff, except the last one, which is the "nobody can say for sure" closer.
 - Write the loops into `episodes/<NNN-slug>/retention-map.md` (format in AGENTS.md). `tools/script_lint.py` checks the gaps.
 
@@ -113,6 +115,8 @@ Plant an unanswered mystery or contradiction often enough that there is always o
 
 ### 6. Visual rhythm in the shot list (DIRECTOR-NOTES 73)
 Write the first minute so it can be cut every 4-6 s: each line names a new thing, place or number the picture can jump to. In the shot list, mark full picture changes with `SEE: CUT: ...` (or `cut@<s>` in TIMING) and give every 2-3 s a beat (`word@time`). After 1:00: a cut every 8-12 s, a beat every 3-5 s, a pattern break every 45-60 s. A new scene with the same layout is not a cut. `HOLD: <reason>` only for a soundbite or a revelation pause.
+
+**From EP 011 (DIRECTOR-NOTES 76):** a CUT every 5 s and a BEAT every 3 s for the WHOLE video, and about 60% of the lines are written as acted moments: who does what, where, with their hands and face ("He slid the folder across the table."), so the cartoon cast can play them. A big number gets a picture metaphor in the shot list. Open with a handwritten-line card that states the hook, and plan one every 2-3 minutes at a turn of the story.
 
 ## TTS performance (Google AI Studio, voice Charon)
 Paste this in the "Style instructions" box of every long-form chapter and every Short (also in `studio/TTS-TAGS.md`):

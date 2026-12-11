@@ -1,6 +1,8 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Episode, totalFrames} from './Episode';
+import {ActedTest, ACTED_TEST_FRAMES} from './cast/test/ActedTest';
+import {SetsShowcase, SETS_FRAMES} from './cast/test/SetsShowcase';
 import {EP002_HOOK} from './data/ep002-hook';
 import {SHORT_001} from './data/short-001-taiwan';
 import {PREVIEW} from './data/preview';
@@ -14,7 +16,7 @@ import {THUMBS_SHORTS_EP006} from './ThumbsShortsEp006';
 import {ThumbE8A, ThumbE8B, ThumbE8C, ThumbE8Aflow, ThumbE8Bflow, ThumbE8Cflow} from './ThumbsEp008';
 import {FontSheet} from './ThumbFonts009';
 import {ThumbE9A, ThumbE9B, ThumbE9C, ThumbE9D, ThumbE9E, ThumbE9F} from './ThumbsEp009';
-import {ThumbE10A, ThumbE10B, ThumbE10C, ThumbE10D, ThumbE10E, ThumbE10F, ThumbE10H, ThumbE10I, ThumbE10J, ThumbE10K} from './ThumbsEp010';
+import {ThumbE10A, ThumbE10B, ThumbE10C, ThumbE10D, ThumbE10E, ThumbE10F, ThumbE10H, ThumbE10I, ThumbE10J, ThumbE10K, ThumbE10L, ThumbE10M, ThumbE10N} from './ThumbsEp010';
 import {CurioTest, CurioTest2} from './stickman/CurioTest';
 import {CurioFilm} from './stickman/CurioFilm';
 import {SHORTS_EP003} from './data/shorts-ep003';
@@ -137,6 +139,11 @@ export const Root: React.FC = () => (
     <Composition id="Thumb-E10I" component={ThumbE10I} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Thumb-E10J" component={ThumbE10J} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Thumb-E10K" component={ThumbE10K} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10L" component={ThumbE10L} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10M" component={ThumbE10M} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Thumb-E10N" component={ThumbE10N} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Test-Acted" component={ActedTest} durationInFrames={ACTED_TEST_FRAMES} fps={FPS} width={W} height={H} defaultProps={{withAudio: true}} />
+    <Composition id="Test-Sets" component={SetsShowcase} durationInFrames={SETS_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="FontSheet009" component={FontSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     {THUMBS_SHORTS_EP006.map((t) => <Composition key={t.id} id={`Thumb-ShortE6-${t.id}`} component={t.C} durationInFrames={1} fps={FPS} width={H} height={W} />)}
     {/* Nvidia video repackage (Nov 29, 2026 audit): new thumbnails for Test & compare */}
